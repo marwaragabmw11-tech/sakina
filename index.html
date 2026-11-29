@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سكينة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;600&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, calm and private: a personal reflection book
+   IDEA a mirror set in a mihrab-shaped arch, opening onto the sky of the hour
+   PICTURE the arch window at the top of "اليوم", its sky changing from dawn to night, with the verse of the day beside it
+   COLOUR white ground, deep plum fields, dusty-rose panels, turquoise for actions and progress
+   TYPE IBM Plex Sans Arabic for the interface, Noto Naskh Arabic / Literata for reading, Amiri for Quran
+   LAYOUT plum band with arch and verse, then working cards in two columns; bottom tab bar on phones */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#150f17);--ink:light-dark(#22141f,#f3eaf0);--muted:light-dark(#6e5a69,#b7a5b2);
+--deep:light-dark(#4a2545,#2b1729);--deep2:light-dark(#5d3157,#3a2037);--rose:light-dark(#f7ebef,#221822);
+--card:light-dark(#ffffff,#1d1420);--line:light-dark(#ead9e1,#3a2a37);--teal:light-dark(#11806f,#46c3ae);
+--tealbg:light-dark(#e3f4f0,#15302b);--gold:#e2b45a;--warn:light-dark(#b23a3a,#ff8f8f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+button,input,textarea,select{font:inherit;color:inherit}
+h1,h2,h3{line-height:1.2;margin:0;text-wrap:balance}
+h2{font-size:clamp(22px,3vw,28px)}
+h3{font-size:18px}
+a{color:var(--teal)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(4vw,16px);background:var(--deep);color:#fff}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px}
+.brand svg{width:28px;height:28px}
+#sync{font-size:13px;opacity:.85;text-align:start}
+nav.tabs{position:fixed;inset:auto 0 0 0;z-index:20;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0)}
+nav.tabs button{border:0;background:none;padding:8px 2px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;white-space:nowrap;color:var(--muted);cursor:pointer;min-height:58px}
+nav.tabs button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs button[aria-current=page]{color:var(--deep2);font-weight:700}
+:root[data-theme=dark] nav.tabs button[aria-current=page]{color:#e8b9dc}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) nav.tabs button[aria-current=page]{color:#e8b9dc}}
+@media(min-width:900px){body{padding-bottom:0}nav.tabs{position:sticky;inset:auto;top:0;grid-template-columns:repeat(6,auto);justify-content:start;gap:4px;padding:0 max(4vw,16px);border-top:0;border-bottom:1px solid var(--line)}nav.tabs button{flex-direction:row;gap:8px;font-size:15px;padding:12px 16px;min-height:52px}nav.tabs button[aria-current=page]{box-shadow:inset 0 -3px 0 var(--teal)}}
+.band{padding-block:clamp(20px,3.5vw,44px);padding-inline:max(4vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.view[hidden]{display:none}
+.hero{background:var(--deep);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(18px,4vw,48px);align-items:center}
+.arch{width:100%;max-width:420px;aspect-ratio:4/3.3;justify-self:center}
+.arch svg{width:100%;height:100%;display:block}
+.greet{font-size:clamp(30px,4.4vw,46px);font-weight:700;letter-spacing:-.01em;line-height:1.1}
+.dates{opacity:.85;margin-top:6px;font-size:15px}
+.verse{font-family:Amiri,"Noto Naskh Arabic",serif;font-size:clamp(22px,2.6vw,28px);line-height:1.9;margin:18px 0 4px}
+.ref{font-size:14px;opacity:.8}
+@media(max-width:700px){.hero .wrap{grid-template-columns:1fr}.arch{max-width:300px;order:-1}}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.grid .span{grid-column:1/-1}
+.grid.sec{align-items:stretch}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card.tint{background:var(--rose);border-color:transparent}
+.card h3{margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.hint{font-size:14px;color:var(--muted);margin:4px 0 10px}
+textarea,input[type=text],input[type=search],input[type=date],select{width:100%;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);min-height:46px}
+textarea{min-height:110px;resize:vertical;line-height:1.7}
+textarea:focus,input:focus,select:focus,button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:999px;padding:10px 18px;min-height:44px;background:var(--teal);color:#fff;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--teal);border:1.5px solid var(--teal)}
+.btn.soft{background:var(--tealbg);color:var(--teal)}
+.btn.small{min-height:36px;padding:6px 14px;font-size:14px}
+.btn.danger{background:transparent;color:var(--warn);border:1.5px solid currentColor}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 14px;min-height:40px;cursor:pointer;font-size:15px}
+.chip[aria-pressed=true]{background:var(--deep2);border-color:var(--deep2);color:#fff}
+.moods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.mood{border:1.5px solid var(--line);background:var(--bg);border-radius:14px;padding:8px 2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;min-height:64px}
+.mood i{width:22px;height:22px;border-radius:50%;display:block}
+.mood[aria-pressed=true]{border-color:var(--deep2);box-shadow:0 0 0 2px var(--deep2) inset}
+.checks label{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.checks label:last-child{border-bottom:0}
+.checks input{width:22px;height:22px;accent-color:var(--teal);flex:none}
+.prompt{font-family:"Noto Naskh Arabic",serif;font-size:21px;line-height:1.7;margin:2px 0 12px}
+.grat{display:grid;gap:8px}
+.daybar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.daybar input{max-width:200px}
+.dots{display:flex;gap:5px;flex-wrap:wrap}
+.dots button{width:26px;height:26px;border-radius:7px;border:0;cursor:pointer;background:var(--line);font-size:11px;color:transparent}
+.dots button.on{background:var(--teal)}
+.dots button.cur{outline:2px solid var(--deep2);outline-offset:1px}
+.saved{font-size:13px;color:var(--muted)}
+/* library */
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px}
+.book{border:0;background:none;padding:0;text-align:start;cursor:pointer;display:flex;flex-direction:column;gap:8px}
+.cover{aspect-ratio:2/3;border-radius:6px 14px 14px 6px;padding:16px 14px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;box-shadow:0 6px 14px -8px rgba(0,0,0,.45)}
+.cover::before{content:"";position:absolute;inset:0 auto 0 0;width:12px;background:rgba(0,0,0,.18)}
+[dir=rtl] .cover::before{inset:0 0 0 auto}
+.cover b{font-size:19px;line-height:1.25;position:relative}
+.cover small{font-size:13px;opacity:.85;position:relative}
+.cover svg{position:absolute;inset:auto -20% -12% auto;width:90%;opacity:.18}
+.bmeta{font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:6px}
+.prog{height:5px;background:var(--line);border-radius:3px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--teal)}
+/* reader */
+#reader{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column}
+#reader[hidden]{display:none}
+.rhead{display:flex;gap:8px;align-items:center;padding:8px max(3vw,12px);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.rhead .t{flex:1;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:120px}
+.rhead select{width:auto;max-width:180px;min-height:40px;padding:6px 8px}
+.ibtn{border:1px solid var(--line);background:var(--card);border-radius:10px;min-width:44px;min-height:40px;cursor:pointer;font-weight:700}
+#rbody{flex:1;overflow-y:auto;padding:24px max(5vw,16px) 40px}
+#rbody article{max-width:680px;margin:0 auto;font-family:"Noto Naskh Arabic",serif;line-height:2}
+#rbody article[dir=ltr]{font-family:Literata,Georgia,serif;line-height:1.8}
+#rbody h2{margin:0 0 18px;font-family:"IBM Plex Sans Arabic",sans-serif}
+#rbody pre{background:var(--rose);padding:12px 14px;border-radius:10px;overflow-x:auto;direction:ltr;text-align:left;font:14px/1.6 ui-monospace,Menlo,monospace}
+.rfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px max(3vw,12px) calc(10px + env(safe-area-inset-bottom,0));border-top:1px solid var(--line)}
+/* ideas */
+.ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.idea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.idea.pin{border-color:var(--deep2);background:var(--rose)}
+.idea .b{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+.tag{display:inline-block;font-size:12px;padding:2px 10px;border-radius:999px;background:var(--tealbg);color:var(--teal);font-weight:700}
+.idea .acts{display:flex;gap:6px;margin-top:auto;flex-wrap:wrap;align-items:center}
+.idea .acts span{margin-inline-start:auto;font-size:12px;color:var(--muted)}
+.empty{padding:30px;text-align:center;color:var(--muted);border:1.5px dashed var(--line);border-radius:14px}
+/* games */
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.gcard{border:0;cursor:pointer;text-align:start;border-radius:16px;padding:18px;color:#fff;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.gcard b{font-size:20px}
+.gcard span{font-size:14px;opacity:.9}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center;margin:16px 0}
+.vbtn{border:2px solid var(--line);background:var(--card);border-radius:18px;min-height:110px;font-size:clamp(20px,3vw,26px);font-weight:700;cursor:pointer;padding:12px}
+.vbtn:hover{border-color:var(--teal)}
+.wheelbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}
+@media(max-width:700px){.wheelbox{grid-template-columns:1fr}}
+.wheel{max-width:340px;width:100%;margin:auto;position:relative}
+.wheel svg{width:100%;display:block}
+#wheelG{transition:transform 3.2s cubic-bezier(.17,.67,.2,1);transform-origin:0 0}
+.timer{font-size:clamp(48px,9vw,72px);font-weight:700;color:var(--teal);line-height:1}
+.words{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.wbtn{border:1.5px solid var(--line);background:var(--card);border-radius:12px;min-height:52px;font-size:17px;cursor:pointer;padding:6px}
+.wbtn.sel{border-color:var(--deep2);background:var(--rose)}
+.wbtn.ok{background:var(--tealbg);border-color:var(--teal);color:var(--teal);cursor:default}
+.wbtn.no{border-color:var(--warn)}
+.wbtn[lang=en]{direction:ltr;font-family:Literata,Georgia,serif}
+/* self */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px}
+.tile{background:var(--rose);border-radius:14px;padding:14px}
+.tile b{display:block;font-size:clamp(28px,5vw,38px);line-height:1.1;color:var(--deep2)}
+:root[data-theme=dark] .tile b{color:#e8b9dc}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tile b{color:#e8b9dc}}
+.tile span{font-size:14px;color:var(--muted)}
+.fig{position:relative;min-height:240px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg{direction:ltr}
+svg text{paint-order:stroke;stroke:var(--card);stroke-width:4px}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:minmax(6em,38%) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.bar .tr{height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar .tr i{display:block;height:100%;background:var(--teal);border-radius:6px}
+.bar em{font-style:normal;text-align:end;white-space:nowrap;color:var(--muted)}
+.sl{display:grid;grid-template-columns:7em minmax(0,1fr) 2em;gap:10px;align-items:center;font-size:15px}
+.sl input{accent-color:var(--teal);height:32px}
+.radar{max-width:380px;margin:auto}
+.radar svg{width:100%;display:block}
+.qopt{display:block;width:100%;text-align:start;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;margin:8px 0;cursor:pointer;min-height:48px;font-size:16px}
+.qopt:hover{border-color:var(--teal)}
+#aiOut{white-space:pre-wrap;line-height:1.9;font-size:16px;margin-top:12px}
+/* modal & toast */
+#modal{position:fixed;inset:0;z-index:80;background:rgba(20,10,20,.5);display:grid;place-items:center;padding:16px}
+#modal[hidden]{display:none}
+#modal .card{max-width:420px;width:100%}
+#toast{position:fixed;inset:auto 16px 96px 16px;z-index:90;display:flex;justify-content:center;pointer-events:none}
+#toast span{background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:15px;opacity:0;transition:opacity .25s}
+#toast span.on{opacity:1}
+@media(prefers-reduced-motion:reduce){#wheelG{transition:none}#toast span{transition:none}}
+.note{font-size:13px;color:var(--muted)}
+.studio{display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:860px){.studio{grid-template-columns:1fr}}
+.tools{display:grid;gap:14px}
+@media(min-width:861px){.tools{position:sticky;top:64px}}
+.tbar{display:flex;flex-wrap:wrap;gap:6px}
+.tool{min-width:44px;min-height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;font-size:14px}
+@media(max-width:500px){.tool span{display:none}.tools{padding:12px;gap:10px}.sw{gap:5px}}
+.tool[aria-pressed=true]{border-color:var(--teal);background:var(--tealbg);color:var(--teal);font-weight:700}
+.tool svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sw{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px}
+.sw button{aspect-ratio:1;border-radius:50%;border:2px solid rgba(0,0,0,.15);cursor:pointer;min-height:30px;padding:0}
+.sw button[aria-pressed=true]{outline:3px solid var(--teal);outline-offset:2px}
+.cwrap{position:relative;width:100%;max-width:640px;margin-inline:auto;aspect-ratio:800/1131;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cwrap canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#lineCv{pointer-events:none}
+.pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px}
+.pg{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:8px;display:flex;flex-direction:column;gap:6px}
+.pg img{width:100%;aspect-ratio:800/1131;display:block;background:#fff;border-radius:6px}
+.pg b{font-size:14px}
+.pg .row{gap:6px}
+.pg .btn{flex:1;padding:6px 8px}
+@media(max-width:700px){.chips.scrollx{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.chips.scrollx .chip{flex:none}.cover{aspect-ratio:3/4}}
+.libtop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.cover .au{font-size:13px;opacity:.9;position:relative}
+#rbody p{white-space:pre-line}
+#rbody h3{font-family:"IBM Plex Sans Arabic",sans-serif;margin:26px 0 12px;font-size:1.1em}
+.sec{margin-top:26px}
+.sec>h2{margin-bottom:12px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 30V14a10 10 0 0 1 20 0v16z" fill="none" stroke="#e2b45a" stroke-width="2.2"/><path d="M10 30V15a6 6 0 0 1 12 0v15z" fill="#e2b45a" opacity=".35"/></svg>سكينة</div>
+  <div id="sync">يُحفظ على هذا الجهاز</div>
+</header>
+<nav class="tabs" aria-label="الأقسام">
+  <button data-v="today"><svg viewBox="0 0 24 24"><path d="M5 21V10a7 7 0 0 1 14 0v11z"/><path d="M9 21v-6a3 3 0 0 1 6 0v6"/></svg>اليوم</button>
+  <button data-v="library"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h5v17H6a2 2 0 0 0-2 2z"/><path d="M20 5a2 2 0 0 0-2-2h-5v17h5a2 2 0 0 1 2 2z"/></svg>المكتبة</button>
+  <button data-v="ideas"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg>أفكاري</button>
+  <button data-v="studio"><svg viewBox="0 0 24 24"><path d="M14.5 4.5l5 5L9 20H4v-5z"/><path d="M12.5 6.5l5 5"/></svg>مرسمي</button>
+  <button data-v="games"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg>ألعاب</button>
+  <button data-v="self"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>نفسي</button>
+</nav>
+
+<main>
+<!-- TODAY -->
+<section class="view" id="v-today">
+  <div class="hero band"><div class="wrap">
+    <div>
+      <div class="greet" id="greet">أهلًا بكِ</div>
+      <div class="dates" id="dates"></div>
+      <div class="verse" id="verse"></div>
+      <div class="ref" id="vref"></div>
+    </div>
+    <div class="arch" id="arch"></div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="daybar">
+      <div class="row"><label for="day" class="hint" style="margin:0">اليوم المعروض</label><input type="date" id="day"></div>
+      <div class="dots" id="dots" aria-label="آخر أسبوعين"></div>
+    </div>
+    <p class="saved" id="savedNote">تُحفظ كتابتك تلقائيًا أثناء الكتابة.</p>
+    <div class="grid">
+      <div class="card tint span">
+        <h3>سؤال للتأمل <button class="btn soft small" id="newPrompt">سؤال آخر</button></h3>
+        <p class="prompt" id="prompt"></p>
+        <textarea id="answer" placeholder="اكتبي بحرية، لا أحد يقرأ غيرك..."></textarea>
+      </div>
+      <div class="card">
+        <h3>كيف حالك اليوم؟</h3>
+        <div class="moods" id="moods"></div>
+        <p class="hint" style="margin-top:14px">ما المشاعر التي مرّت بكِ؟</p>
+        <div class="chips" id="tags"></div>
+      </div>
+      <div class="card">
+        <h3>نية اليوم</h3>
+        <input type="text" id="intent" placeholder="اليوم أنوي أن...">
+        <h3 style="margin-top:18px">ثلاث نعم أشكر الله عليها</h3>
+        <div class="grat"><input type="text" id="g0" placeholder="الحمد لله على..."><input type="text" id="g1" placeholder="الحمد لله على..."><input type="text" id="g2" placeholder="الحمد لله على..."></div>
+      </div>
+      <div class="card">
+        <h3>محاسبة المساء</h3>
+        <div class="checks" id="checks"></div>
+      </div>
+      <div class="card">
+        <h3>يومياتي</h3>
+        <textarea id="notes" style="min-height:220px" placeholder="ما الذي حدث اليوم؟ ما الذي تعلمتِه؟ ماذا ستفعلين غدًا؟"></textarea>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- LIBRARY -->
+<section class="view" id="v-library" hidden>
+  <div class="band"><div class="wrap">
+    <div class="libtop"><div><h2>المكتبة</h2><p class="hint" style="margin:4px 0 0">كتب حقيقية كاملة في الملكية العامة، بالعربية والإنجليزية، تُقرأ هنا مباشرة.</p></div><input type="search" id="libQ" placeholder="ابحثي بالعنوان أو المؤلف" style="max-width:280px"></div>
+    <div class="card tint" id="zipCard" style="margin-bottom:16px" hidden><div class="row" style="justify-content:space-between"><div><b id="zipTitle"></b><div class="hint" style="margin:2px 0 0">ملف المكتبة (sakina-library.zip) الذي أرسلته لكِ في المحادثة. نزّليه ثم اختاريه هنا، وستبقى الكتب محفوظة على هذا الجهاز للقراءة بلا إنترنت. على جهاز آخر استورديه مرة أخرى.</div><div class="note" id="zipStat"></div></div><label class="btn" for="libZip">استيراد ملف المكتبة</label><input type="file" id="libZip" accept=".zip,application/zip" hidden></div></div>
+    <div class="row" style="margin-bottom:10px"><div class="chips" id="langF"></div></div>
+    <div class="chips scrollx" id="fieldF" style="margin-bottom:20px"></div>
+    <div class="lib" id="lib"></div>
+    <div class="sec">
+      <h2>كتبي المضافة</h2>
+      <div class="card tint" style="margin-bottom:16px">
+        <div class="row" style="justify-content:space-between">
+          <div><b>أضيفي كتابًا من جهازك</b><div class="hint" style="margin:2px 0 0">ملفات EPUB أو TXT أو HTML. يُحفظ النص داخل مكتبتك ويُقرأ هنا مباشرة.</div></div>
+          <label class="btn" for="bookFile">اختيار ملف</label>
+          <input type="file" id="bookFile" accept=".epub,.txt,.md,.html,.htm" hidden>
+        </div>
+        <p class="note" style="margin:10px 0 0">مصادر مجانية قانونية: <a href="https://www.hindawi.org/books/" target="_blank" rel="noopener">مؤسسة هنداوي</a> (آلاف الكتب العربية بصيغة EPUB) و<a href="https://www.gutenberg.org/" target="_blank" rel="noopener">Project Gutenberg</a> (كلاسيكيات إنجليزية). ملفات PDF غير مدعومة حاليًا؛ اختاري EPUB.</p>
+      </div>
+      <div class="lib" id="mylib"></div>
+    </div>
+    <p class="note sec">مصادر الكتب: النصوص العربية من مشروع <a href="https://github.com/OpenITI" target="_blank" rel="noopener">OpenITI</a> (رخصة CC BY-NC-SA 4.0 للاستخدام غير التجاري)، والإنجليزية من <a href="https://standardebooks.org" target="_blank" rel="noopener">Standard Ebooks</a> (ملكية عامة). قد تحتوي بعض النصوص العربية على أخطاء رقمنة يسيرة.</p>
+  </div></div>
+</section>
+
+<!-- IDEAS -->
+<section class="view" id="v-ideas" hidden>
+  <div class="band"><div class="wrap">
+    <h2>أفكاري</h2>
+    <p class="hint">مكان لكل فكرة وخاطرة واقتباس وسؤال ومشروع قبل أن يطير.</p>
+    <div class="card tint" id="composer">
+      <input type="text" id="iTitle" placeholder="عنوان قصير (اختياري)">
+      <textarea id="iBody" style="margin-top:8px" placeholder="ما الذي يدور في ذهنك؟"></textarea>
+      <div class="row" style="margin-top:10px;justify-content:space-between">
+        <div class="chips" id="iTypes"></div>
+        <div class="row"><button class="btn ghost small" id="iCancel" hidden>إلغاء</button><button class="btn" id="iSave">حفظ الفكرة</button></div>
+      </div>
+    </div>
+    <div class="row" style="margin:20px 0 12px;justify-content:space-between">
+      <div class="chips" id="iFilter"></div>
+      <input type="search" id="iSearch" placeholder="بحث في أفكارك" style="max-width:260px">
+    </div>
+    <div class="ideas" id="ideaList"></div>
+  </div></div>
+</section>
+
+<!-- STUDIO -->
+<section class="view" id="v-studio" hidden>
+  <div class="band"><div class="wrap">
+    <h2>مرسمي</h2>
+    <p class="hint">ارسمي على ورقة بيضاء، أو اختاري صفحة تلوين من الأسفل ولوّنيها بالفرشاة أو بالدلو، ثم احفظيها أو نزّليها للطباعة.</p>
+    <div class="studio">
+      <div class="tools card">
+        <div class="tbar" id="toolBtns">
+          <button class="tool" data-t="brush" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M14.5 4.5l5 5L9 20H4v-5z"/></svg><span>فرشاة</span></button>
+          <button class="tool" data-t="fill"><svg viewBox="0 0 24 24"><path d="M5 11l7-7 8 8-7 7z"/><path d="M20 15s2 2.5 2 4a2 2 0 0 1-4 0c0-1.5 2-4 2-4z"/></svg><span>دلو</span></button>
+          <button class="tool" data-t="eraser"><svg viewBox="0 0 24 24"><path d="M4 16l9-9 6 6-7 7H7z"/><path d="M10 20h10"/></svg><span>ممحاة</span></button>
+          <button class="tool" id="undoB" aria-label="تراجع"><svg viewBox="0 0 24 24"><path d="M9 14l-5-5 5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+          <button class="tool" id="redoB" aria-label="إعادة"><svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+        </div>
+        <div class="sw" id="swatches"></div>
+        <div class="row"><label for="customColor" class="note">لون آخر</label><input type="color" id="customColor" value="#e2574c" style="width:48px;height:40px;border:0;background:none;padding:0">
+          <label class="note" for="bsize" style="margin-inline-start:8px">الحجم</label><input type="range" id="bsize" min="2" max="60" value="14" style="flex:1;accent-color:var(--teal)"></div>
+      </div>
+      <div><div class="cwrap"><canvas id="paintCv" aria-label="لوحة الرسم"></canvas><canvas id="lineCv" aria-hidden="true"></canvas></div><p class="note" id="cvNote" style="text-align:center"></p>
+        <div class="row" style="justify-content:center"><button class="btn small" id="saveArt">حفظ في لوحاتي</button><button class="btn ghost small" id="dlPng">تنزيل صورة</button><button class="btn ghost small" id="dlPdf">PDF للطباعة</button></div>
+        <div class="row" style="justify-content:center;margin-top:8px"><button class="btn soft small" id="newBlank">ورقة بيضاء</button><button class="btn danger small" id="clearCv">مسح الألوان</button></div>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="libtop"><div><h2>صفحات التلوين</h2><p class="hint" style="margin:4px 0 0">16 رسمة أصلية: ماندالا، زخارف إسلامية، فانوس، مسجد، زهور، حيوانات وغيرها.</p></div><button class="btn soft" id="dlAll">كل الصفحات للطباعة (PDF)</button></div>
+      <div class="pages" id="pages"></div>
+    </div>
+    <div class="sec"><h2>لوحاتي</h2><div class="pages" id="gallery"></div></div>
+  </div></div>
+</section>
+
+<!-- GAMES -->
+<section class="view" id="v-games" hidden>
+  <div class="band"><div class="wrap">
+    <h2>ألعاب</h2>
+    <p class="hint">ألعاب قصيرة تساعدك على التأمل وتقوية إنجليزيتك. للرسم والتلوين افتحي «مرسمي».</p>
+    <div class="games" id="gameHub">
+      <button class="gcard" data-g="wheel" style="background:#11806f"><b>عجلة الأسئلة</b><span>أديري العجلة وأجيبي عن سؤال من الذكريات أو الأحلام أو الإيمان.</span></button>
+      <button class="gcard" data-g="grat" style="background:#b5532f"><b>دقيقة امتنان</b><span>كم نعمة تستطيعين أن تعدّي في ستين ثانية؟</span></button>
+      <button class="gcard" data-g="words" style="background:#22406e"><b>Word Match</b><span>طابقي الكلمة الإنجليزية بمعناها العربي واسمعي نطقها.</span></button>
+    </div>
+    <div id="gameBox" class="card sec" hidden></div>
+  </div></div>
+</section>
+
+<!-- SELF -->
+<section class="view" id="v-self" hidden>
+  <div class="band"><div class="wrap">
+    <h2>اكتشفي نفسك</h2>
+    <p class="hint">صورة عن أيامك من واقع ما كتبتِه، وأدوات للتأمل الذاتي. هذه الأدوات للتأمل فقط، وليست تشخيصًا نفسيًا.</p>
+    <div class="tiles" id="tiles"></div>
+    <div class="grid sec">
+      <div class="card span"><h3>مزاجك في آخر 30 يومًا</h3><div class="fig" id="moodFig"><svg id="moodSvg" role="img" aria-label="رسم المزاج"></svg></div></div>
+      <div class="card"><h3>أكثر المشاعر تكرارًا</h3><div class="bars" id="tagBars"></div></div>
+      <div class="card"><h3>محاسبة المساء خلال الشهر</h3><div class="bars" id="chkBars"></div></div>
+    </div>
+
+    <div class="sec">
+      <h2>عجلة الحياة</h2>
+      <div class="grid">
+        <div class="card"><p class="hint">قيّمي رضاكِ عن كل جانب من 1 إلى 10، ثم احفظي الصورة لتقارنيها لاحقًا.</p><div id="wheelSl" style="display:grid;gap:6px"></div>
+          <div class="row" style="margin-top:12px"><button class="btn" id="wSave">حفظ صورة اليوم</button><span class="note" id="wNote"></span></div></div>
+        <div class="card"><div class="radar" id="radar"></div><p class="note" id="wLow"></p></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2>اختبارات للتأمل الذاتي</h2>
+      <div class="grid" id="quizCards"></div>
+      <div class="card sec" id="quizBox" hidden></div>
+    </div>
+
+
+    <div class="sec" id="aiSec" hidden>
+      <h2>قراءة تأملية بمساعدة Claude</h2>
+      <div class="card tint">
+        <p class="hint">يقرأ Claude يومياتك وأفكارك في الفترة التي تختارينها، ويكتب لكِ الأنماط ونقاط القوة وخطوات صغيرة. يُرسل النص إلى Claude عند الضغط فقط، والنتيجة ليست تشخيصًا.</p>
+        <div class="row"><select id="aiRange" style="width:auto"><option value="7">آخر 7 أيام</option><option value="14" selected>آخر 14 يومًا</option><option value="30">آخر 30 يومًا</option></select><button class="btn" id="aiGo">اقرئي أيامي</button></div>
+        <div id="aiOut"></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2>بياناتك</h2>
+      <div class="card">
+        <p class="hint">احتفظي بنسخة احتياطية من يومياتك وأفكارك ونتائجك (دون ملفات الكتب المضافة).</p>
+        <div class="row"><button class="btn soft" id="exportBtn">تنزيل نسخة احتياطية</button><label class="btn ghost" for="importFile">استيراد نسخة</label><input type="file" id="importFile" accept=".json" hidden></div>
+      </div>
+    </div>
+  </div></div>
+</section>
+</main>
+
+<div id="reader" hidden>
+  <div class="rhead">
+    <button class="ibtn" id="rBack" aria-label="رجوع">→</button>
+    <div class="t" id="rTitle"></div>
+    <select id="rToc" aria-label="الفهرس"></select>
+    <button class="ibtn" id="rMinus" aria-label="تصغير الخط">أ−</button>
+    <button class="ibtn" id="rPlus" aria-label="تكبير الخط">أ+</button>
+  </div>
+  <div id="rbody"><article id="rArt"></article></div>
+  <div class="rfoot"><button class="btn ghost small" id="rPrev">السابق</button><span class="note" id="rPos"></span><button class="btn small" id="rNext">التالي</button></div>
+</div>
+<div id="modal" hidden><div class="card"><p id="mText" style="margin-top:0"></p><div class="row" style="justify-content:flex-end"><button class="btn ghost small" id="mNo">إلغاء</button><button class="btn small" id="mYes">تأكيد</button></div></div></div>
+<div id="toast"><span id="toastT"></span></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="catalog.js"></script>
+<script src="coloring.js"></script>
+<script>
+{
+/* ---------- content ---------- */
+const VERSES=[
+["إِنَّ اللَّهَ لَا يُغَيِّرُ مَا بِقَوْمٍ حَتَّىٰ يُغَيِّرُوا مَا بِأَنفُسِهِمْ","الرعد: 11"],
+["قَدْ أَفْلَحَ مَن زَكَّاهَا ۝ وَقَدْ خَابَ مَن دَسَّاهَا","الشمس: 9–10"],
+["وَفِي أَنفُسِكُمْ ۚ أَفَلَا تُبْصِرُونَ","الذاريات: 21"],
+["يَا أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللَّهَ وَلْتَنظُرْ نَفْسٌ مَّا قَدَّمَتْ لِغَدٍ","الحشر: 18"],
+["لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ","إبراهيم: 7"],
+["فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا","الشرح: 5–6"],
+["لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا","البقرة: 286"],
+["وَالَّذِينَ جَاهَدُوا فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا","العنكبوت: 69"],
+["أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ","الرعد: 28"],
+["وَلَا تَيْأَسُوا مِن رَّوْحِ اللَّهِ","يوسف: 87"],
+["وَأَن لَّيْسَ لِلْإِنسَانِ إِلَّا مَا سَعَىٰ","النجم: 39"],
+["وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ","الطلاق: 3"]];
+const HADITH=[["أَحَبُّ الأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا وَإِنْ قَلَّ","متفق عليه"],["احْرِصْ عَلَى مَا يَنْفَعُكَ، وَاسْتَعِنْ بِاللَّهِ وَلَا تَعْجَزْ","رواه مسلم"],["إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ","متفق عليه"]];
+const PROMPTS=["ما الشيء الذي أخذ معظم تفكيري اليوم؟ ولماذا؟","ما اللحظة التي شعرتُ فيها بالسلام اليوم؟","لو كتبتُ رسالة لنفسي قبل خمس سنوات، ماذا سأقول لها؟","ما العادة الصغيرة التي لو التزمتُ بها لتغيّر شهري؟","ما الذي أؤجله، وما الخوف الكامن وراء التأجيل؟","من الشخص الذي أثّر فيّ هذا الأسبوع؟ وكيف؟","ما النعمة التي اعتدتُها حتى نسيتُ أنها نعمة؟","متى شعرتُ بأنني أكون نفسي حقًّا؟","ما القرار الذي أحتاج أن أتخذه، وما الذي يمنعني؟","ما الذي تعلمته من خطأ وقعتُ فيه مؤخرًا؟","ما الكلمة التي أحتاج أن أسمعها اليوم؟ قوليها لنفسك.","ما الحدّ الذي أحتاج أن أضعه في حياتي؟","ما الأثر الذي أحب أن أتركه في حياة من حولي؟","ما الذي يستنزف طاقتي، وما الذي يملؤها؟","ما الدعاء الذي يتردد في قلبي هذه الأيام؟","ما الحلم الذي تخليتُ عنه، وهل ما زال يناديني؟","كيف تعاملتُ مع موقف صعب اليوم؟ وكيف أتمنى أن أتعامل معه؟","ما الشيء الذي أنا فخورة به ولم أخبر به أحدًا؟","ما الذي أحتاجه الآن أكثر: الراحة أم الحركة أم الحديث أم الصمت؟","ما الصفة التي أريد أن أنمّيها في نفسي هذا الشهر؟","لو كان لديّ يوم كامل حر، كيف سأقضيه؟","ما الفكرة التي أرددها كثيرًا عن نفسي؟ وهل هي صحيحة؟","ما الآية أو الحديث الذي لامس قلبي مؤخرًا؟","ما الذي أتعلمه الآن، ولماذا يهمني؟","من أحتاج أن أسامحه، حتى لو كنتُ أنا؟","ما الذي يجعلني أبتسم دون سبب؟","ما الخطوة الأصغر التي أستطيع فعلها غدًا نحو هدفي؟","ما الذي غيّر رأيي مؤخرًا؟","ما المخاوف التي كبرت في رأسي أكثر من حجمها الحقيقي؟","كيف أريد أن تبدو صباحاتي؟","ما الذي أفتقده؟ وهل يمكن أن أستعيد شيئًا منه؟","ما الذي أقول له «نعم» وأنا أريد أن أقول «لا»؟","ما أجمل شيء رأيته أو سمعته اليوم؟","ما الذي أحتاج أن أتركه ليرتاح قلبي؟","ماذا يعني النجاح بالنسبة لي، بكلماتي أنا؟","في أي المواقف أشعر بالقوة؟","ما الذي تعلّمته ممن هم أصغر مني سنًّا؟","ما الذي أشكر الله عليه في هذه الساعة تحديدًا؟","ما الذي سيختلف لو وثقتُ بنفسي أكثر؟","لو كان لهذا اليوم عنوان، فماذا سيكون؟"];
+const MOODS=[[1,"مثقلة","#7b5c8f"],[2,"متعبة","#9a8fb8"],[3,"عادية","#b9b0a0"],[4,"طيبة","#58b39a"],[5,"مشرقة","#e2a93b"]];
+const TAGS=["ممتنة","هادئة","متحمسة","فخورة","متفائلة","مشتاقة","قلقة","حزينة","غاضبة","مرهقة","وحيدة","مرتبكة"];
+const CHECKS=[["salah","صليتُ الصلوات في أوقاتها"],["quran","قرأتُ وردي من القرآن"],["kind","أحسنتُ إلى أحد"],["learn","تعلّمتُ شيئًا جديدًا"],["tongue","حفظتُ لساني"],["body","اعتنيتُ بجسدي: نوم وحركة وماء"]];
+const ITYPES=["فكرة","خاطرة","اقتباس","سؤال","مشروع"];
+const AREAS=["الإيمان","الصحة","الأسرة","العلاقات","العمل","التعلّم","المال","الراحة والهوايات"];
+const WHEEL=[
+["ذكريات","#4a2545",["ما أجمل ذكرى من طفولتك؟ وما الذي يجعلها جميلة؟","من الشخص الذي كان له أثر كبير في صغرك؟","ما اللحظة التي شعرتِ فيها بالفخر لأول مرة؟","ما الدرس الذي تعلمتِه متأخرًا وتتمنين لو عرفتِه مبكرًا؟","ما الرائحة أو الصوت الذي يعيدك فورًا إلى زمن جميل؟"]],
+["أحلام","#11806f",["لو ضمنتِ ألا تفشلي، ما الذي ستبدئينه غدًا؟","أين ترين نفسك بعد خمس سنوات؟","ما المهارة التي تحلمين بإتقانها؟","ما المكان الذي تحلمين بزيارته؟ ولماذا هو تحديدًا؟","ما الأثر الذي تحبين أن تتركيه في العالم؟"]],
+["علاقات","#b5532f",["من الشخص الذي تشعرين معه بالأمان؟","ما الذي تحتاجينه من أقرب الناس إليك ولم تطلبيه بعد؟","من تشتاقين إليه الآن؟ وهل يمكنك التواصل معه؟","ما صفة الصديقة التي تجعلك تثقين بها؟","ما العلاقة التي تحتاج منك اعتذارًا أو كلمة طيبة؟"]],
+["إيمان","#7a5a12",["متى شعرتِ بقرب الله أكثر من أي وقت؟","ما الاسم من أسماء الله الحسنى الأقرب إلى قلبك الآن؟ ولماذا؟","ما العبادة التي تريحك أكثر؟","ما الدعاء الذي استجابه الله لك ولم تنسَيه؟","ما الآية التي تتمنين أن تعيشي بها كل يوم؟"]],
+["عمل","#22406e",["ما الجزء من عملك الذي يمنحك معنى؟","ما المهمة التي تستنزفك، وكيف يمكن تخفيفها؟","ما الإنجاز المهني الذي تفخرين به؟","لو بدأتِ مشروعًا جديدًا اليوم، ماذا سيكون؟","ما المهارة التي لو تعلمتِها لتغيّر عملك؟"]],
+["مرح","#c2417a",["ما الشيء الذي يضحكك دائمًا؟","لو كانت لك قوة خارقة واحدة، فماذا تختارين؟","ما الطبق الذي يمكن أن تأكليه كل يوم دون ملل؟","ما الهواية التي تريدين تجربتها ولو مرة واحدة؟","لو كتبتِ كتابًا عن حياتك، ماذا سيكون عنوانه؟"]],
+["مخاوف","#5a6472",["ما الخوف الذي يمنعك من خطوة تريدينها؟","ما أسوأ ما قد يحدث لو جربتِ؟ وكيف ستتصرفين؟","ما الخوف الذي تغلبتِ عليه سابقًا؟ وكيف؟","ما الذي تقلقين بشأنه ولا تملكين تغييره؟","ماذا ستقولين لصديقة تخاف الخوف نفسه؟"]],
+["امتنان","#3b7a3a",["ما النعمة الصغيرة التي حدثت اليوم؟","من الشخص الذي تشعرين بالامتنان لوجوده؟","ما الشيء في جسدك الذي تشكرين الله عليه؟","ما الصعوبة التي صارت نعمة لاحقًا؟","ما الذي تملكينه اليوم وكنتِ تتمنينه قبل سنوات؟"]]];
+const WORDS=[["grateful","ممتنّ"],["calm","هادئ"],["anxious","قلِق"],["proud","فخور"],["hope","أمل"],["patience","صبر"],["goal","هدف"],["habit","عادة"],["growth","نموّ"],["kindness","لطف"],["courage","شجاعة"],["honest","صادق"],["forgive","يسامح"],["effort","جهد"],["reflect","يتأمل"],["achieve","يحقق"],["focus","تركيز"],["rest","راحة"],["balance","توازن"],["value","قيمة"],["trust","ثقة"],["fear","خوف"],["joy","فرح"],["sadness","حزن"],["anger","غضب"],["lonely","وحيد"],["confident","واثق"],["curious","فضولي"],["wisdom","حكمة"],["knowledge","معرفة"],["mistake","خطأ"],["lesson","درس"],["progress","تقدّم"],["challenge","تحدٍّ"],["strength","قوة"],["weakness","ضعف"],["dream","حلم"],["purpose","غاية"],["peace","سلام"],["gratitude","امتنان"],["support","دعم"],["listen","يستمع"],["understand","يفهم"],["improve","يحسّن"],["overcome","يتغلب على"],["decision","قرار"],["journal","دفتر يوميات"],["mindful","منتبه وواعٍ"]];
+const QUIZZES={
+stress:{title:"كيف تتعاملين مع الضغط؟",desc:"ثمانية مواقف تكشف أسلوبك المعتاد حين تشتد الأمور.",keys:["P","S","F","A"],
+ qs:[["حين يواجهني موقف صعب مفاجئ، أول ما أفعله:",["أكتب الخطوات وأبدأ بالحل","أتصل بشخص أثق به","أتوضأ أو أصلي أو أهدأ بالذكر","أنشغل بشيء آخر حتى أنسى"]],
+ ["عندما تتراكم المهام:",["أضع قائمة أولويات","أطلب المساعدة ممن حولي","أذكّر نفسي أن الله لا يكلف نفسًا إلا وسعها وأبدأ بهدوء","أؤجل كل شيء وأتصفح الهاتف"]],
+ ["بعد خلاف مع شخص قريب:",["أفكر في حل عملي للمشكلة","أتحدث مع صديقة لأفهم الموقف","أدعو وأراجع نفسي بهدوء","أتجنب الشخص والموضوع"]],
+ ["حين أقلق بشأن المستقبل:",["أضع خطة بديلة","أشارك قلقي مع من أحب","أتوكل على الله وأفعل ما بوسعي","أحاول ألا أفكر في الأمر إطلاقًا"]],
+ ["حين أشعر بالإرهاق:",["أعيد تنظيم يومي","أطلب من أحدهم أن يشاركني الحمل","أختلي بنفسي قليلًا للتأمل والصلاة","أنام طويلًا أو أهرب إلى المسلسلات"]],
+ ["إن فشلتُ في أمر مهم:",["أحلل الأسباب وأحاول مجددًا","أبحث عن تشجيع من حولي","أتذكر أن الخيرة فيما اختاره الله وأتعلم","أتوقف عن المحاولة لفترة طويلة"]],
+ ["في مساء يوم سيئ:",["أكتب ما سأغيّره غدًا","أتحدث مع أحد أفراد أسرتي","أقرأ وردي وأستغفر","أبقى مستيقظة على الهاتف"]],
+ ["نصيحتي لصديقة مضغوطة:",["ابدئي بالأهم ورتّبي أمورك","لا تحملي الهمّ وحدك","اقتربي من الله يهدأ قلبك","خذي استراحة طويلة وانسي الأمر"]]],
+ res:{P:["المواجهة العملية","تميلين إلى تحويل الضغط إلى خطوات وحلول، وهذه قوة تجعلك تتقدمين حين يتوقف غيرك.","ليس كل شيء قابلًا للحل فورًا؛ امنحي مشاعرك وقتًا قبل الانتقال إلى الخطة."],
+  S:["طلب السند","تستمدين قوتك من الناس الذين تثقين بهم، وتعرفين أن الحمل يخف حين يُقتسم.","نوّعي مصادر دعمك، واحتفظي بمساحة تسمعين فيها صوتك الداخلي قبل آراء الآخرين."],
+  F:["السكينة والإيمان","تلجئين إلى الله والهدوء الداخلي، فيمنحك ذلك ثباتًا وطمأنينة وسط العاصفة.","اجمعي بين التوكل والأخذ بالأسباب: بعد الصلاة والدعاء، اكتبي خطوة عملية واحدة."],
+  A:["الابتعاد المؤقت","تحتاجين أحيانًا إلى الابتعاد لتهدئي، وهذا مفيد إذا كان قصيرًا.","إذا طال الابتعاد تراكم الضغط؛ جرّبي قاعدة: استراحة قصيرة ثم خطوة صغيرة واحدة."]}},
+energy:{title:"ما الذي يملأ طاقتك؟",desc:"ثمانية أسئلة عن مصادر الشحن والاستنزاف في يومك.",keys:["Q","N","D","C"],
+ qs:[["يوم العطلة المثالي:",["بيت هادئ وكتاب","لقاء العائلة والصديقات","إنهاء مشروع مؤجل","رسم أو طبخ أو كتابة أو تصوير"]],
+ ["بعد أسبوع متعب يعيدني:",["ساعات وحدي","ضحكة مع من أحب","شطب المهام من قائمتي","صنع شيء جميل بيدي"]],
+ ["أكثر ما يزعجني:",["الضجيج المستمر","الوحدة الطويلة","الفوضى وتضييع الوقت","الروتين الممل"]],
+ ["في الصباح أحب:",["الصمت والقرآن وكوب دافئ","الرسائل والمكالمات","خطة واضحة لليوم","تجربة شيء جديد"]],
+ ["أكون في أفضل حالاتي حين:",["أفهم نفسي بعمق","أشعر بالانتماء","أرى نتائج جهدي","أعبّر عن أفكاري بطريقتي"]],
+ ["في التعلّم أفضّل:",["القراءة وحدي","النقاش في مجموعة","التطبيق العملي بأهداف واضحة","المشاريع الإبداعية"]],
+ ["الهدية التي تسعدني:",["دفتر جميل ووقت خاص","يوم مع من أحب","أداة تسهّل عملي","أدوات فنية أو تجربة جديدة"]],
+ ["إن غاب هذا عني طويلًا أذبل:",["الخلوة","التواصل","الإنجاز","الإبداع"]]],
+ res:{Q:["الهدوء والخلوة","تمتلئ طاقتك في الصمت والتأمل والوقت الخاص، ومنه تخرجين أصفى وأقوى.","احجزي لنفسك وقتًا ثابتًا للخلوة كل يوم، ولو عشر دقائق، وعامليه كموعد مهم."],
+  N:["الناس والتواصل","تشحنك العلاقات الدافئة والأحاديث والضحك المشترك.","خططي للقاءات منتظمة مع من يرفعون طاقتك، وقللي من العلاقات المستنزفة."],
+  D:["الإنجاز","يمنحك التقدم الملموس ورؤية النتائج شعورًا عميقًا بالرضا.","قسّمي أهدافك إلى مهام صغيرة تُشطب يوميًا، واحتفلي بالتقدم لا بالنهاية فقط."],
+  C:["الإبداع والجمال","تتجدد روحك حين تصنعين شيئًا جديدًا أو تعبّرين بطريقتك الخاصة.","خصصي مساحة أسبوعية لمشروع إبداعي بلا هدف إلا المتعة."]}}};
+const QKEYNAMES={P:"المواجهة العملية",S:"طلب السند",F:"السكينة والإيمان",A:"الابتعاد المؤقت",Q:"الهدوء والخلوة",N:"الناس والتواصل",D:"الإنجاز",C:"الإبداع والجمال"};
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const keyOf=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const dateOf=k=>{const[a,b,c]=k.split("-").map(Number);return new Date(a,b-1,c)};
+const todayKey=()=>keyOf(new Date());
+const addDays=(k,n)=>{const d=dateOf(k);d.setDate(d.getDate()+n);return keyOf(d)};
+const dayNum=k=>Math.floor(dateOf(k).getTime()/864e5);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fmtDate=(k,opt)=>{try{return dateOf(k).toLocaleDateString("ar-EG",opt||{weekday:"long",day:"numeric",month:"long"})}catch(e){return k}};
+let toastTimer;
+function toast(m){const t=$("#toastT");t.textContent=m;t.classList.add("on");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("on"),2600)}
+function ask(msg,yes){return new Promise(res=>{$("#mText").textContent=msg;$("#mYes").textContent=yes||"تأكيد";$("#modal").hidden=false;const done=v=>{$("#modal").hidden=true;$("#mYes").onclick=$("#mNo").onclick=null;res(v)};$("#mYes").onclick=()=>done(true);$("#mNo").onclick=()=>done(false)})}
+
+/* ---------- state & storage ---------- */
+const IN_CLAUDE=!!(window.claude&&window.claude.use)||!(/github\.io$|^localhost$|^127\./.test(location.hostname)||location.protocol==="file:");
+const S={journal:{},ideas:{},books:{},misc:{progress:{},wheel:[],quiz:{},best:{},fs:19,ai:null},art:{}};
+const LS={get(k){try{return JSON.parse(localStorage.getItem("mirati:"+k))}catch(e){return null}},set(k,v){try{localStorage.setItem("mirati:"+k,JSON.stringify(v));return true}catch(e){return false}},del(k){try{localStorage.removeItem("mirati:"+k)}catch(e){}}};
+let mode="local",root=null,ref={};
+const textCache={};
+const queues={},timers={};
+function q(key,fn){queues[key]=(queues[key]||Promise.resolve()).then(fn).catch(dbFail);return queues[key]}
+function later(key,fn,ms){clearTimeout(timers[key]);timers[key]=setTimeout(fn,ms??800)}
+function dbFail(e){console.warn(e);const c=e&&e.code;if(c==="quota_exceeded"){toast("امتلأت المساحة المتاحة. احذفي كتابًا مضافًا لتوفير مساحة.");return}
+ if(c&&c!=="unavailable"&&c!=="resource_exhausted"){mode="local";setSync();toast("تعذّر الحفظ في حسابك، سيُحفظ على هذا الجهاز")}else toast("تعذّر الحفظ الآن، سنحاول لاحقًا")}
+function setSync(){$("#sync").textContent=mode==="db"?"محفوظ في حسابك، خاص بكِ":"يُحفظ على هذا الجهاز فقط"}
+const clone=o=>JSON.parse(JSON.stringify(o));
+const P={
+ journal(day){LS.set("journal",S.journal);if(mode==="db"){const d=S.journal[day];return q("j"+day,()=>d?ref.journal.doc(day).set(clone(d)):ref.journal.doc(day).delete())}},
+ idea(id){LS.set("ideas",S.ideas);if(mode==="db")return q("i"+id,()=>ref.ideas.doc(id).set(clone(S.ideas[id])))},
+ delIdea(id){LS.set("ideas",S.ideas);if(mode==="db")return q("i"+id,()=>ref.ideas.doc(id).delete())},
+ misc(){LS.set("misc",S.misc);if(mode==="db")return q("misc",()=>root.set(clone(S.misc)))},
+ async book(meta,parts){S.books[meta.id]=meta;LS.set("books",S.books);
+  if(mode==="db"){for(let i=0;i<parts.length;i++)await ref.parts.doc(meta.id+"_"+i).set({t:parts[i]});await ref.books.doc(meta.id).set(clone(meta));return true}
+  for(let i=0;i<parts.length;i++)if(!LS.set("bp:"+meta.id+":"+i,parts[i])){for(let j=0;j<=i;j++)LS.del("bp:"+meta.id+":"+j);delete S.books[meta.id];LS.set("books",S.books);throw{code:"local_full"}}
+  return true},
+ async delBook(id){const m=S.books[id];delete S.books[id];LS.set("books",S.books);if(!m)return;
+  for(let i=0;i<m.parts;i++)LS.del("bp:"+id+":"+i);
+  if(mode==="db"){await q("b"+id,async()=>{await ref.books.doc(id).delete();for(let i=0;i<m.parts;i++)await ref.parts.doc(id+"_"+i).delete()})}},
+ art(id){if(mode==="db")return q("a"+id,()=>ref.art.doc(id).set(clone(S.art[id])));return LS.set("art",S.art)},
+ delArt(id){if(mode==="db")return q("a"+id,()=>ref.art.doc(id).delete());LS.set("art",S.art)},
+ async text(id){if(textCache[id])return textCache[id];const m=S.books[id];let out=[];
+  for(let i=0;i<m.parts;i++){let t=LS.get("bp:"+id+":"+i);if(t==null&&mode==="db"){const s=await ref.parts.doc(id+"_"+i).get();t=s.exists?s.data().t:""}out.push(t||"")}
+  return textCache[id]=out.join("")}
+};
+function loadLocal(){S.journal=LS.get("journal")||{};S.ideas=LS.get("ideas")||{};S.books=LS.get("books")||{};S.art=LS.get("art")||{};Object.assign(S.misc,LS.get("misc")||{})}
+
+/* ---------- navigation ---------- */
+const VIEWS=["today","library","ideas","studio","games","self"];
+function show(v){if(!VIEWS.includes(v))v="today";VIEWS.forEach(x=>$("#v-"+x).hidden=x!==v);$$("nav.tabs button").forEach(b=>{if(b.dataset.v===v)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+ if(v==="self")renderSelf();if(v==="library")renderLib();if(v==="ideas")renderIdeas();if(v==="studio")renderStudio();window.scrollTo(0,0)}
+$$("nav.tabs button").forEach(b=>b.onclick=()=>{if(location.hash==="#"+b.dataset.v)show(b.dataset.v);else location.hash=b.dataset.v});
+addEventListener("hashchange",()=>show(location.hash.slice(1)));
+
+/* ---------- TODAY ---------- */
+let curDay=todayKey();
+function skyFor(h){if(h>=4&&h<7)return["#f3b38a","#7d5a8c","dawn"];if(h>=7&&h<16)return["#9fd3e6","#4b8db8","day"];if(h>=16&&h<19)return["#f0a35e","#8a3f5a","dusk"];return["#2a2350","#0d0b22","night"]}
+function drawArch(){const h=new Date().getHours(),[c1,c2,ph]=skyFor(h);let s=7,rnd=()=>(s=s*16807%2147483647)/2147483647;let stars="";
+ if(ph==="night"||ph==="dawn")for(let i=0;i<34;i++)stars+=`<circle cx="${(30+rnd()*340).toFixed(1)}" cy="${(30+rnd()*170).toFixed(1)}" r="${(0.6+rnd()*1.4).toFixed(2)}" fill="#fff" opacity="${(ph==="dawn"?.25:.5+rnd()*.5).toFixed(2)}"/>`;
+ const body=ph==="night"?`<circle cx="270" cy="95" r="26" fill="#f6e7b8"/><circle cx="282" cy="86" r="23" fill="${c1}"/>`:ph==="day"?`<circle cx="260" cy="90" r="30" fill="#fff4c9"/><circle cx="260" cy="90" r="44" fill="#fff4c9" opacity=".25"/>`:`<circle cx="200" cy="${ph==="dawn"?225:215}" r="40" fill="#ffd38a" opacity=".95"/>`;
+ $("#arch").innerHTML=`<svg viewBox="0 0 400 330" role="img" aria-label="نافذة على سماء الآن"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c2}"/><stop offset="1" stop-color="${c1}"/></linearGradient><clipPath id="ac"><path d="M40 330V170C40 80 120 30 200 10C280 30 360 80 360 170V330Z"/></clipPath></defs>
+ <g clip-path="url(#ac)"><rect width="400" height="330" fill="url(#sky)"/>${stars}${body}
+ <path d="M0 250Q90 205 190 238T400 228V330H0Z" fill="#000" opacity=".18"/>
+ <path d="M0 272Q120 236 230 266T400 258V330H0Z" fill="#2b1729" opacity=".55"/>
+ <path d="M0 296Q140 270 260 292T400 286V330H0Z" fill="#1a0e19"/></g>
+ <path d="M40 330V170C40 80 120 30 200 10C280 30 360 80 360 170V330" fill="none" stroke="#e2b45a" stroke-width="5"/>
+ <path d="M58 330V174C58 96 128 52 200 32C272 52 342 96 342 174V330" fill="none" stroke="#e2b45a" stroke-width="1.5" opacity=".6"/></svg>`}
+function renderHero(){const h=new Date().getHours();$("#greet").textContent=h<12&&h>=4?"صباح الخير":"مساء الخير";
+ let hij="";try{hij=new Date().toLocaleDateString("ar-SA-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"})}catch(e){}
+ $("#dates").textContent=fmtDate(todayKey(),{weekday:"long",day:"numeric",month:"long",year:"numeric"})+(hij?" · "+hij:"");
+ const all=VERSES.map(v=>[v[0],v[1],1]).concat(HADITH.map(v=>[v[0],v[1],0]));const v=all[dayNum(todayKey())%all.length];
+ $("#verse").textContent=v[2]?"﴿"+v[0]+"﴾":"«"+v[0]+"»";$("#vref").textContent=v[2]?"سورة "+v[1]:v[1];drawArch()}
+const entry=()=>S.journal[curDay]||(S.journal[curDay]={});
+const hasContent=e=>!!e&&!!(e.intent||e.mood||e.answer||e.notes||(e.grat||[]).some(Boolean)||(e.tags||[]).length||Object.values(e.check||{}).some(Boolean));
+function touch(){const e=entry();e.u=Date.now();const d=curDay;$("#savedNote").textContent="جارٍ الحفظ...";later("j"+d,()=>{Promise.resolve(P.journal(d)).then(()=>{$("#savedNote").textContent="حُفظ ✓"})},800);renderDots()}
+function renderToday(){const e=S.journal[curDay]||{};$("#day").value=curDay;$("#day").max=todayKey();
+ const pi=e.pi??(dayNum(curDay)%PROMPTS.length);$("#prompt").textContent=PROMPTS[pi%PROMPTS.length];
+ $("#answer").value=e.answer||"";$("#notes").value=e.notes||"";$("#intent").value=e.intent||"";
+ [0,1,2].forEach(i=>$("#g"+i).value=(e.grat||[])[i]||"");
+ $("#moods").innerHTML=MOODS.map(([v,l,c])=>`<button class="mood" data-m="${v}" aria-pressed="${e.mood===v}"><i style="background:${c}"></i>${l}</button>`).join("");
+ $("#tags").innerHTML=TAGS.map(t=>`<button class="chip" data-t="${t}" aria-pressed="${(e.tags||[]).includes(t)}">${t}</button>`).join("");
+ $("#checks").innerHTML=CHECKS.map(([k,l])=>`<label><input type="checkbox" data-k="${k}" ${(e.check||{})[k]?"checked":""}>${l}</label>`).join("");
+ $("#savedNote").textContent=curDay===todayKey()?"تُحفظ كتابتك تلقائيًا أثناء الكتابة.":"تعرضين يوم "+fmtDate(curDay)+"، ويمكنك التعديل.";renderDots()}
+function renderDots(){let h="";for(let i=13;i>=0;i--){const k=addDays(todayKey(),-i);h+=`<button data-d="${k}" class="${hasContent(S.journal[k])?"on":""} ${k===curDay?"cur":""}" title="${esc(fmtDate(k))}" aria-label="${esc(fmtDate(k))}">${k.slice(-2)}</button>`}$("#dots").innerHTML=h}
+$("#dots").onclick=ev=>{const b=ev.target.closest("button");if(b){curDay=b.dataset.d;renderToday()}};
+$("#day").onchange=ev=>{if(ev.target.value&&ev.target.value<=todayKey()){curDay=ev.target.value;renderToday()}};
+$("#newPrompt").onclick=()=>{const e=entry();const cur=e.pi??(dayNum(curDay)%PROMPTS.length);let n;do n=Math.floor(Math.random()*PROMPTS.length);while(n===cur);e.pi=n;$("#prompt").textContent=PROMPTS[n];touch()};
+["answer","notes","intent"].forEach(id=>$("#"+id).addEventListener("input",ev=>{entry()[id]=ev.target.value;touch()}));
+[0,1,2].forEach(i=>$("#g"+i).addEventListener("input",ev=>{const e=entry();e.grat=e.grat||["","",""];e.grat[i]=ev.target.value;touch()}));
+$("#moods").onclick=ev=>{const b=ev.target.closest(".mood");if(!b)return;const e=entry(),m=+b.dataset.m;e.mood=e.mood===m?0:m;$$("#moods .mood").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.m===e.mood));touch()};
+$("#tags").onclick=ev=>{const b=ev.target.closest(".chip");if(!b)return;const e=entry();e.tags=e.tags||[];const t=b.dataset.t,i=e.tags.indexOf(t);i<0?e.tags.push(t):e.tags.splice(i,1);b.setAttribute("aria-pressed",i<0);touch()};
+$("#checks").onchange=ev=>{const k=ev.target.dataset.k;if(!k)return;const e=entry();e.check=e.check||{};e.check[k]=ev.target.checked;touch()};
+
+/* ---------- LIBRARY ---------- */
+let libLang="all",libField="all",libQ="";
+const ornament=`<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="32"/><path d="M50 4L60 40L96 50L60 60L50 96L40 60L4 50L40 40Z"/></g></svg>`;
+function progOf(id){const p=S.misc.progress[id];if(!p||!p.n)return 0;return Math.round((p.i+1)/p.n*100)}
+const pagesWord=c=>{const n=Math.max(1,Math.round(c/3200));return "نحو "+n+" صفحة"};
+function renderLib(){const B=window.CATALOG||[];
+ $("#langF").innerHTML=[["all","الكل ("+B.length+")"],["ar","عربي"],["en","English"]].map(([k,l])=>`<button class="chip" data-l="${k}" aria-pressed="${libLang===k}">${l}</button>`).join("");
+ const fields=[...new Set(B.filter(b=>libLang==="all"||b.lang===libLang).map(b=>b.field))];if(libField!=="all"&&!fields.includes(libField))libField="all";
+ $("#fieldF").innerHTML=["all",...fields].map(f=>`<button class="chip" data-f="${esc(f)}" aria-pressed="${libField===f}">${f==="all"?"كل المجالات":esc(f)}</button>`).join("");
+ const q=libQ.trim().toLowerCase();
+ const list=B.filter(b=>(libLang==="all"||b.lang===libLang)&&(libField==="all"||b.field===libField)&&(!q||(b.title+" "+b.author).toLowerCase().includes(q)));
+ $("#lib").innerHTML=list.length?list.map(b=>`<button class="book" data-b="${esc(b.id)}" title="${esc(b.desc)}" style="${(haveBooks.has(b.id)||!IN_CLAUDE||b.local)?"":"opacity:.55"}"><div class="cover" style="background:${esc(b.color)}" dir="${b.lang==="en"?"ltr":"rtl"}">${ornament}<b>${esc(b.title)}</b><span class="au">${esc(b.author)}</span></div><div class="bmeta"><span>${esc(b.field)}</span><span>${(haveBooks.has(b.id)||!IN_CLAUDE||b.local)?pagesWord(b.chars):"غير مستورد"}</span></div><div class="prog"><i style="width:${progOf(b.id)}%"></i></div></button>`).join(""):`<div class="empty">لا توجد كتب مطابقة.</div>`;
+ const mine=Object.values(S.books).sort((a,b)=>b.added-a.added);
+ const miss=B.filter(b=>!b.local&&!haveBooks.has(b.id)).length;$("#zipCard").hidden=!IN_CLAUDE;$("#zipTitle").textContent=miss?"استوردي ملف المكتبة مرة واحدة على هذا الجهاز ("+miss+" كتابًا غير مستورد)":"كل كتب المكتبة موجودة على هذا الجهاز ✓";
+ $("#mylib").innerHTML=mine.length?mine.map(m=>`<div class="book"><button class="book" data-m="${esc(m.id)}" style="width:100%"><div class="cover" style="background:#5d3157" dir="${m.lang==="en"?"ltr":"rtl"}">${ornament}<b>${esc(m.title)}</b><span class="au">${pagesWord(m.chars)}</span></div></button><div class="prog"><i style="width:${progOf(m.id)}%"></i></div><button class="btn danger small" data-del="${esc(m.id)}">حذف</button></div>`).join(""):`<div class="empty">لم تضيفي كتبًا بعد.</div>`}
+$("#langF").onclick=ev=>{const b=ev.target.closest(".chip");if(b){libLang=b.dataset.l;renderLib()}};
+$("#fieldF").onclick=ev=>{const b=ev.target.closest(".chip");if(b){libField=b.dataset.f;renderLib()}};
+$("#libQ").oninput=ev=>{libQ=ev.target.value;renderLib()};
+$("#lib").onclick=ev=>{const b=ev.target.closest("[data-b]");if(b)openCat(b.dataset.b)};
+$("#mylib").onclick=async ev=>{const d=ev.target.closest("[data-del]");if(d){const m=S.books[d.dataset.del];if(await ask("حذف «"+(m?m.title:"")+"» من مكتبتك؟ لا يمكن التراجع.","حذف")){await P.delBook(d.dataset.del);delete S.misc.progress[d.dataset.del];P.misc();renderLib();toast("حُذف الكتاب")}return}
+ const b=ev.target.closest("[data-m]");if(b)openMine(b.dataset.m)};
+/* import */
+function resolvePath(base,href){const parts=(base+href).split("/"),out=[];for(const p of parts){if(p==="..")out.pop();else if(p!==".")out.push(p)}return out.join("/")}
+function htmlToText(html){const d=new DOMParser().parseFromString(html,"text/html");d.querySelectorAll("script,style").forEach(n=>n.remove());if(!d.body)return"";
+ const bl=[...d.body.querySelectorAll("p,h1,h2,h3,h4,h5,h6,li,blockquote,pre")].filter(b=>!b.querySelector("p,li,h1,h2,h3,h4,blockquote"));
+ if(!bl.length)return d.body.textContent.replace(/[ \t]+/g," ").trim();return bl.map(b=>b.textContent.replace(/\s+/g," ").trim()).filter(Boolean).join("\n\n")}
+async function parseEpub(file){if(!window.JSZip)throw{code:"nozip"};const zip=await JSZip.loadAsync(file),dp=new DOMParser();
+ const cf=zip.file("META-INF/container.xml");if(!cf)throw{code:"bad"};const cx=dp.parseFromString(await cf.async("string"),"application/xml");
+ const opfPath=cx.getElementsByTagName("rootfile")[0].getAttribute("full-path");const base=opfPath.includes("/")?opfPath.slice(0,opfPath.lastIndexOf("/")+1):"";
+ const opf=dp.parseFromString(await zip.file(opfPath).async("string"),"application/xml");
+ const tEl=opf.getElementsByTagName("dc:title")[0]||opf.getElementsByTagNameNS("*","title")[0];const man={};
+ for(const it of opf.getElementsByTagName("item"))man[it.getAttribute("id")]=it.getAttribute("href");
+ const out=[];for(const ir of opf.getElementsByTagName("itemref")){const h=man[ir.getAttribute("idref")];if(!h)continue;let p=resolvePath(base,h.split("#")[0]);let f=zip.file(p)||zip.file(decodeURIComponent(p));if(!f)continue;const t=htmlToText(await f.async("string"));if(t)out.push(t)}
+ return{title:tEl?tEl.textContent.trim():"",text:out.join("\n\n")}}
+function normText(t){t=t.replace(/\r\n?/g,"\n");const blanks=(t.match(/\n\s*\n/g)||[]).length,lines=(t.match(/\n/g)||[]).length;
+ if(blanks<lines/12)return t.split("\n").map(s=>s.trim()).filter(Boolean).join("\n\n");
+ return t.split(/\n\s*\n/).map(p=>p.replace(/\s*\n\s*/g," ").trim()).filter(Boolean).join("\n\n")}
+$("#bookFile").onchange=async ev=>{const f=ev.target.files[0];ev.target.value="";if(!f)return;toast("جارٍ قراءة الكتاب...");
+ try{let title=f.name.replace(/\.[^.]+$/,""),text="";const ext=f.name.split(".").pop().toLowerCase();
+  if(ext==="epub"){const r=await parseEpub(f);text=r.text;if(r.title)title=r.title}else if(ext==="html"||ext==="htm"){const h=await f.text();text=htmlToText(h);const m=h.match(/<title>([^<]*)<\/title>/i);if(m&&m[1].trim())title=m[1].trim()}else text=normText(await f.text());
+  text=text.trim();if(text.length<50){toast("لم أجد نصًا كافيًا في هذا الملف");return}
+  const sample=text.slice(0,5000),ar=(sample.match(/[؀-ۿ]/g)||[]).length,lat=(sample.match(/[A-Za-z]/g)||[]).length;
+  const parts=[];for(let i=0;i<text.length;i+=90000)parts.push(text.slice(i,i+90000));
+  const meta={id:"b"+uid(),title:title.slice(0,120),lang:ar>=lat?"ar":"en",parts:parts.length,chars:text.length,added:Date.now()};
+  await P.book(meta,parts);textCache[meta.id]=text;renderLib();toast("أُضيف «"+meta.title+"» إلى مكتبتك")}
+ catch(e){console.warn(e);toast(e&&e.code==="local_full"?"مساحة الجهاز لا تكفي لهذا الكتاب":e&&e.code==="quota_exceeded"?"امتلأت مساحة المكتبة":"تعذّرت قراءة الملف")}};
+/* ---------- device library (IndexedDB) ---------- */
+const IDB={p:null,open(){if(!this.p)this.p=new Promise((res,rej)=>{try{const r=indexedDB.open("mirati-lib",1);r.onupgradeneeded=()=>r.result.createObjectStore("books");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}});return this.p},
+ async req(mode,fn){const d=await this.open();return new Promise((res,rej)=>{const st=d.transaction("books",mode).objectStore("books"),r=fn(st);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})},
+ get(k){return this.req("readonly",s=>s.get(k))},set(k,v){return this.req("readwrite",s=>s.put(v,k))},keys(){return this.req("readonly",s=>s.getAllKeys())}};
+let haveBooks=new Set();
+async function refreshHave(){try{haveBooks=new Set(await IDB.keys())}catch(e){haveBooks=new Set()}if(!$("#v-library").hidden)renderLib()}
+$("#libZip").onchange=async ev=>{const f=ev.target.files[0];ev.target.value="";if(!f)return;if(!window.JSZip){toast("تعذّر تحميل أداة فك الضغط، أعيدي فتح الصفحة");return}
+ try{toast("جارٍ فتح ملف المكتبة...");const zip=await JSZip.loadAsync(f);const items=Object.values(zip.files).filter(z=>/(^|\/)(ar|en)_[^/]+\.txt$/.test(z.name));
+  if(!items.length){toast("هذا ليس ملف المكتبة الصحيح");return}let n=0;
+  for(const z of items){const id=z.name.split("/").pop().replace(/\.txt$/,"");await IDB.set(id,await z.async("string"));n++;$("#zipStat").textContent="تم استيراد "+n+" من "+items.length}
+  await refreshHave();toast("اكتمل استيراد "+n+" كتابًا")}catch(e){console.warn(e);toast("تعذّر الاستيراد: قد تكون مساحة الجهاز غير كافية")}};
+/* reader */
+let R=null;
+async function openCat(id){const b=(window.CATALOG||[]).find(x=>x.id===id);if(!b)return;
+ try{let text=textCache[id];if(!text&&!b.local)text=await IDB.get(id).catch(()=>null);if(!text&&(!IN_CLAUDE||b.local)){toast("جارٍ فتح الكتاب...");const r=await fetch(b.file);if(r.ok)text=await r.text()}if(!text){toast("استوردي ملف المكتبة أولًا لقراءة هذا الكتاب");$("#zipCard").scrollIntoView({behavior:"smooth",block:"center"});return}
+  textCache[id]=text;openText(id,b.title,b.lang,text)}catch(e){console.warn(e);toast("تعذّر فتح الكتاب")}}
+async function openMine(id){const m=S.books[id];if(!m)return;toast("جارٍ فتح الكتاب...");try{openText(id,m.title,m.lang,await P.text(id))}catch(e){console.warn(e);toast("تعذّر فتح الكتاب")}}
+function openText(id,title,lang,text){const paras=text.split(/\n\n+/);const pages=[],toc=[];let cur=[],len=0;
+ const push=()=>{if(cur.length){pages.push(cur);cur=[];len=0}};
+ for(const p of paras){if(p.startsWith("## ")){const h=p.slice(3).trim();if(len>900)push();if(!cur.length)toc.push([pages.length,h]);cur.push({h});continue}
+  cur.push(p);len+=p.length;if(len>3200)push()}
+ push();if(!pages.length)pages.push(["…"]);
+ const en=lang==="en";const useToc=toc.length>=2;
+ R={id,title,lang,pages,toc:useToc?toc:pages.map((x,i)=>[i,(en?"Page ":"صفحة ")+(i+1)])};startReader()}
+function startReader(){const p=S.misc.progress[R.id];R.i=p&&p.i<R.pages.length?p.i:0;$("#rTitle").textContent=R.title;
+ $("#rToc").innerHTML=R.toc.map(([i,t])=>`<option value="${i}">${esc(t.length>60?t.slice(0,58)+"…":t)}</option>`).join("");$("#reader").hidden=false;document.body.style.overflow="hidden";renderPage()}
+function renderPage(){const pg=R.pages[R.i],en=R.lang==="en",a=$("#rArt");a.dir=en?"ltr":"rtl";a.lang=en?"en":"ar";a.style.fontSize=S.misc.fs+"px";
+ a.innerHTML=pg.map(x=>typeof x==="object"?`<h3>${esc(x.h)}</h3>`:`<p>${esc(x)}</p>`).join("");
+ let tv=R.toc[0][0];for(const[i]of R.toc){if(i<=R.i)tv=i;else break}$("#rToc").value=tv;
+ $("#rPos").textContent=(R.i+1)+" / "+R.pages.length;$("#rPrev").disabled=R.i===0;$("#rNext").textContent=R.i===R.pages.length-1?(en?"Done":"انتهيت"):(en?"Next":"التالي");$("#rPrev").textContent=en?"Back":"السابق";
+ $("#rbody").scrollTop=0;S.misc.progress[R.id]={i:R.i,n:R.pages.length};later("misc",()=>P.misc(),1500)}
+function closeReader(){$("#reader").hidden=true;document.body.style.overflow="";R=null;renderLib()}
+$("#rBack").onclick=closeReader;
+$("#rPrev").onclick=()=>{if(R.i>0){R.i--;renderPage()}};
+$("#rNext").onclick=()=>{if(R.i<R.pages.length-1){R.i++;renderPage()}else{toast("أحسنتِ! أتممتِ القراءة");closeReader()}};
+$("#rToc").onchange=ev=>{R.i=+ev.target.value;renderPage()};
+$("#rMinus").onclick=()=>{S.misc.fs=Math.max(15,S.misc.fs-1);$("#rArt").style.fontSize=S.misc.fs+"px";later("misc",()=>P.misc(),1500)};
+$("#rPlus").onclick=()=>{S.misc.fs=Math.min(28,S.misc.fs+1);$("#rArt").style.fontSize=S.misc.fs+"px";later("misc",()=>P.misc(),1500)};
+addEventListener("keydown",ev=>{if($("#reader").hidden||!R)return;if(ev.key==="Escape")closeReader();const en=R.lang==="en";if(ev.key==="ArrowLeft")(en?$("#rPrev"):$("#rNext")).click();if(ev.key==="ArrowRight")(en?$("#rNext"):$("#rPrev")).click()});
+
+/* ---------- IDEAS ---------- */
+let iType="فكرة",iFilt="all",editing=null;
+function renderComposerTypes(){$("#iTypes").innerHTML=ITYPES.map(t=>`<button class="chip" data-t="${t}" aria-pressed="${iType===t}">${t}</button>`).join("")}
+function renderIdeas(){renderComposerTypes();$("#iFilter").innerHTML=["all",...ITYPES].map(t=>`<button class="chip" data-t="${t}" aria-pressed="${iFilt===t}">${t==="all"?"الكل":t}</button>`).join("");
+ const qv=$("#iSearch").value.trim();let list=Object.values(S.ideas).filter(i=>(iFilt==="all"||i.type===iFilt)&&(!qv||(i.title+" "+i.body).includes(qv)));
+ list.sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||b.u-a.u);
+ $("#ideaList").innerHTML=list.length?list.map(i=>`<div class="idea ${i.pin?"pin":""}"><div class="row" style="justify-content:space-between"><span class="tag">${esc(i.type)}</span>${i.pin?'<span class="note">مثبّتة</span>':""}</div>${i.title?`<b>${esc(i.title)}</b>`:""}<div class="b">${esc(i.body)}</div><div class="acts"><button class="btn soft small" data-pin="${esc(i.id)}">${i.pin?"إلغاء التثبيت":"تثبيت"}</button><button class="btn ghost small" data-ed="${esc(i.id)}">تعديل</button><button class="btn danger small" data-rm="${esc(i.id)}">حذف</button><span>${esc(fmtDate(keyOf(new Date(i.c)),{day:"numeric",month:"short"}))}</span></div></div>`).join(""):`<div class="empty">${Object.keys(S.ideas).length?"لا توجد نتائج مطابقة.":"اكتبي أول فكرة في الأعلى، وستظهر هنا."}</div>`}
+$("#iTypes").onclick=ev=>{const b=ev.target.closest(".chip");if(b){iType=b.dataset.t;renderComposerTypes()}};
+$("#iFilter").onclick=ev=>{const b=ev.target.closest(".chip");if(b){iFilt=b.dataset.t;renderIdeas()}};
+$("#iSearch").oninput=()=>renderIdeas();
+function addIdea(title,body,type){const id="i"+uid(),now=Date.now();S.ideas[id]={id,title,body,type,pin:false,c:now,u:now};P.idea(id);return id}
+$("#iSave").onclick=()=>{const title=$("#iTitle").value.trim(),body=$("#iBody").value.trim();if(!title&&!body){toast("اكتبي شيئًا أولًا");return}
+ if(editing&&S.ideas[editing]){Object.assign(S.ideas[editing],{title,body,type:iType,u:Date.now()});P.idea(editing);toast("حُدّثت الفكرة")}else{addIdea(title,body,iType);toast("حُفظت الفكرة")}
+ resetComposer();renderIdeas()};
+function resetComposer(){editing=null;$("#iTitle").value="";$("#iBody").value="";$("#iSave").textContent="حفظ الفكرة";$("#iCancel").hidden=true}
+$("#iCancel").onclick=resetComposer;
+$("#ideaList").onclick=async ev=>{const t=ev.target;
+ if(t.dataset.pin){const i=S.ideas[t.dataset.pin];i.pin=!i.pin;P.idea(i.id);renderIdeas()}
+ else if(t.dataset.ed){const i=S.ideas[t.dataset.ed];editing=i.id;iType=i.type;$("#iTitle").value=i.title;$("#iBody").value=i.body;$("#iSave").textContent="حفظ التعديل";$("#iCancel").hidden=false;renderComposerTypes();$("#composer").scrollIntoView({behavior:"smooth",block:"center"})}
+ else if(t.dataset.rm){if(await ask("حذف هذه الفكرة نهائيًا؟","حذف")){delete S.ideas[t.dataset.rm];P.delIdea(t.dataset.rm);renderIdeas()}}};
+
+/* ---------- GAMES ---------- */
+const GB=$("#gameBox");let gTimer=null;
+function gameHead(t){return `<div class="row" style="justify-content:space-between;margin-bottom:6px"><h3 style="margin:0">${t}</h3><button class="btn ghost small" data-close>إغلاق</button></div>`}
+GB.addEventListener("click",ev=>{if(ev.target.closest("[data-close]")){GB.hidden=true;clearInterval(gTimer);try{speechSynthesis.cancel()}catch(e){}}});
+$("#gameHub").onclick=ev=>{const b=ev.target.closest(".gcard");if(!b)return;clearInterval(gTimer);GB.hidden=false;({wheel:gWheel,grat:gGrat,words:gWords})[b.dataset.g]();GB.scrollIntoView({behavior:"smooth",block:"start"})};
+/* wheel */
+let wRot=0;
+function gWheel(){const n=WHEEL.length,R=100;let seg="";
+ WHEEL.forEach(([l,c],i)=>{const a0=(i*360/n-90)*Math.PI/180,a1=((i+1)*360/n-90)*Math.PI/180,am=((i+.5)*360/n-90);
+  seg+=`<path d="M0 0L${(R*Math.cos(a0)).toFixed(2)} ${(R*Math.sin(a0)).toFixed(2)}A${R} ${R} 0 0 1 ${(R*Math.cos(a1)).toFixed(2)} ${(R*Math.sin(a1)).toFixed(2)}Z" fill="${c}" stroke="#fff" stroke-width="1.5"/><text x="${(64*Math.cos(am*Math.PI/180)).toFixed(1)}" y="${(64*Math.sin(am*Math.PI/180)).toFixed(1)}" text-anchor="middle" dominant-baseline="middle" fill="#fff" font-size="11.5" font-weight="700" style="stroke:none">${l}</text>`});
+ GB.innerHTML=gameHead("عجلة الأسئلة")+`<div class="wheelbox"><div class="wheel"><svg viewBox="-112 -118 224 230" role="img" aria-label="عجلة الأسئلة"><g id="wheelG" style="transform:rotate(${wRot}deg)">${seg}<circle r="16" fill="#fff"/></g><path d="M0 -104L-9 -118H9Z" fill="var(--ink)"/></svg></div>
+ <div><button class="btn" id="spin">أديري العجلة</button><div id="wq" style="margin-top:16px"><p class="hint">اضغطي الزر لتختار العجلة لكِ موضوعًا وسؤالًا.</p></div></div></div>`;
+ $("#spin").onclick=()=>{const i=Math.floor(Math.random()*n),target=360-(i+.5)*360/n,cur=((wRot%360)+360)%360;wRot+=360*5+((target-cur+360)%360);$("#wheelG").style.transform=`rotate(${wRot}deg)`;$("#spin").disabled=true;
+  const reveal=()=>{$("#spin").disabled=false;const[l,,qs]=WHEEL[i],qq=qs[Math.floor(Math.random()*qs.length)];
+   $("#wq").innerHTML=`<span class="tag">${l}</span><p class="prompt" style="margin-top:8px">${qq}</p><textarea id="wa" placeholder="إجابتك..."></textarea><div class="row" style="margin-top:8px"><button class="btn soft" id="wsave">حفظ في أفكاري</button></div>`;
+   $("#wsave").onclick=()=>{const v=$("#wa").value.trim();if(!v){toast("اكتبي إجابتك أولًا");return}addIdea(qq,v,"سؤال");toast("حُفظت في أفكاري");$("#wa").value=""}};
+  matchMedia("(prefers-reduced-motion: reduce)").matches?reveal():setTimeout(reveal,3300)}}
+/* gratitude minute */
+function gGrat(){const best=S.misc.best.grat||0;
+ GB.innerHTML=gameHead("دقيقة امتنان")+`<div class="grid"><div><div class="timer" id="gt">60</div><p class="hint">أفضل نتيجة لكِ: <b id="gbest">${best}</b></p><button class="btn" id="gstart">ابدئي</button></div><div><input type="text" id="gin" placeholder="اكتبي نعمة ثم اضغطي Enter" disabled><div class="chips" id="glist" style="margin-top:10px"></div></div></div><div id="gend"></div>`;
+ let list=[];const add=()=>{const v=$("#gin").value.trim();if(!v)return;list.push(v);$("#gin").value="";$("#glist").innerHTML=list.map(x=>`<span class="chip">${esc(x)}</span>`).join("")};
+ $("#gin").onkeydown=ev=>{if(ev.key==="Enter"){ev.preventDefault();add()}};
+ $("#gstart").onclick=()=>{list=[];$("#glist").innerHTML="";$("#gend").innerHTML="";let t=60;$("#gt").textContent=t;$("#gin").disabled=false;$("#gin").focus();$("#gstart").disabled=true;
+  clearInterval(gTimer);gTimer=setInterval(()=>{t--;$("#gt").textContent=t;if(t<=0){clearInterval(gTimer);add();$("#gin").disabled=true;$("#gstart").disabled=false;$("#gstart").textContent="مرة أخرى";
+   const rec=list.length>(S.misc.best.grat||0);if(rec){S.misc.best.grat=list.length;P.misc();$("#gbest").textContent=list.length}
+   $("#gend").innerHTML=`<p class="prompt" style="margin-top:16px">عددتِ ${list.length} ${list.length===1?"نعمة":"نعم"} ${rec?"، رقم قياسي جديد!":""} ﴿لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ﴾</p>${list.length?'<button class="btn soft" id="gsave">حفظها في أفكاري</button>':""}`;
+   const s=$("#gsave");if(s)s.onclick=()=>{addIdea("دقيقة امتنان، "+fmtDate(todayKey(),{day:"numeric",month:"long"}),list.map(x=>"• "+x).join("\n"),"خاطرة");toast("حُفظت");s.disabled=true}}},1000)}}
+/* word match */
+function speak(w){try{const u=new SpeechSynthesisUtterance(w);u.lang="en-US";u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function gWords(){const set=shuffle(WORDS).slice(0,6);let selE=null,selA=null,ok=0,miss=0;
+ const en=shuffle(set),ar=shuffle(set);
+ GB.innerHTML=gameHead("Word Match")+`<p class="hint">اختاري كلمة إنجليزية ثم معناها العربي. المطابقة الصحيحة تُنطق لكِ.</p><div class="words"><div style="display:grid;gap:10px">${en.map(w=>`<button class="wbtn" lang="en" data-e="${w[0]}">${w[0]}</button>`).join("")}</div><div style="display:grid;gap:10px">${ar.map(w=>`<button class="wbtn" data-a="${w[0]}">${w[1]}</button>`).join("")}</div></div><p class="note" id="wstat" style="margin-top:12px">مجموع الكلمات التي أتقنتِها: ${S.misc.best.words||0}</p>`;
+ const check=()=>{if(!selE||!selA)return;const a=selE,b=selA;selE=selA=null;
+  if(a.dataset.e===b.dataset.a){a.className=b.className="wbtn ok";a.disabled=b.disabled=true;speak(a.dataset.e);ok++;S.misc.best.words=(S.misc.best.words||0)+1;
+   if(ok===set.length){P.misc();$("#wstat").innerHTML=`أحسنتِ! أخطاء هذه الجولة: ${miss}. <button class="btn small" id="wnext">جولة جديدة</button>`;$("#wnext").onclick=gWords}}
+  else{miss++;a.classList.add("no");b.classList.add("no");setTimeout(()=>{a.className="wbtn";b.className="wbtn"},600)}};
+ GB.querySelectorAll(".wbtn").forEach(x=>x.onclick=()=>{if(x.disabled)return;if(x.dataset.e){if(selE)selE.classList.remove("sel");selE=x;speak(x.dataset.e)}else{if(selA)selA.classList.remove("sel");selA=x}x.classList.add("sel");check()})}
+
+/* ---------- STUDIO ---------- */
+const CW=800,CH=1131,paintCv=$("#paintCv"),lineCv=$("#lineCv");paintCv.width=lineCv.width=CW;paintCv.height=lineCv.height=CH;
+const pc=paintCv.getContext("2d",{willReadFrequently:true}),lc=lineCv.getContext("2d");
+const PALETTE=["#1d1d1d","#ffffff","#e2574c","#f28c38","#f6c445","#8bc34a","#2e9e6b","#1e9e94","#48a6e6","#2f5fb3","#6b4fbb","#b05fc8","#e86aa5","#f4b6c2","#a0522d","#8e8e8e"];
+let tool="brush",color="#e2574c",bsize=14,curPage=null,barrier=null,undoS=[],redoS=[],drawing=false,last=null,dirty=false,studioReady=false,jspdfP=null;
+const svgCache={};
+async function pageImg(id){const m=(window.COLORING||[]).find(x=>x.id===id);if(!m)throw new Error("nopage");
+ if(!svgCache[id]){const r=await fetch(m.file);if(!r.ok)throw new Error(r.status);svgCache[id]=await r.text()}
+ const url=URL.createObjectURL(new Blob([svgCache[id]],{type:"image/svg+xml"}));const img=new Image();
+ await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src=url});setTimeout(()=>URL.revokeObjectURL(url),1000);return img}
+async function setPage(id){curPage=id;lc.clearRect(0,0,CW,CH);barrier=null;
+ if(id){const img=await pageImg(id);const off=document.createElement("canvas");off.width=CW;off.height=CH;const oc=off.getContext("2d",{willReadFrequently:true});
+  oc.fillStyle="#fff";oc.fillRect(0,0,CW,CH);oc.drawImage(img,0,0,CW,CH);const d=oc.getImageData(0,0,CW,CH),a=d.data;barrier=new Uint8Array(CW*CH);
+  for(let i=0,p=0;i<a.length;i+=4,p++){const lum=a[i]*.3+a[i+1]*.59+a[i+2]*.11;a[i]=a[i+1]=a[i+2]=25;a[i+3]=Math.min(255,(255-lum)*1.25);if(lum<175)barrier[p]=1}
+  lc.putImageData(d,0,0)}
+ const m=(window.COLORING||[]).find(x=>x.id===id);$("#cvNote").textContent=m?"تلوّنين الآن: "+m.title+". استخدمي الدلو لملء المساحات بسرعة.":"ورقة بيضاء للرسم الحر."}
+function snap(){try{undoS.push(pc.getImageData(0,0,CW,CH));if(undoS.length>8)undoS.shift();redoS=[]}catch(e){}}
+$("#undoB").onclick=()=>{if(!undoS.length)return;redoS.push(pc.getImageData(0,0,CW,CH));pc.putImageData(undoS.pop(),0,0)};
+$("#redoB").onclick=()=>{if(!redoS.length)return;undoS.push(pc.getImageData(0,0,CW,CH));pc.putImageData(redoS.pop(),0,0)};
+function renderTools(){$("#swatches").innerHTML=PALETTE.map(c=>`<button style="background:${c}" data-c="${c}" aria-label="${c}" aria-pressed="${c===color}"></button>`).join("");$$("#toolBtns [data-t]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===tool))}
+$("#swatches").onclick=ev=>{const b=ev.target.closest("[data-c]");if(!b)return;color=b.dataset.c;$("#customColor").value=color;if(tool==="eraser")tool="brush";renderTools()};
+$("#customColor").oninput=ev=>{color=ev.target.value;if(tool==="eraser")tool="brush";renderTools()};
+$("#bsize").oninput=ev=>{bsize=+ev.target.value};
+$("#toolBtns").onclick=ev=>{const b=ev.target.closest("[data-t]");if(b){tool=b.dataset.t;renderTools()}};
+const hex=h=>{const n=parseInt(h.slice(1),16);return[n>>16&255,n>>8&255,n&255]};
+function floodFill(x,y){x=Math.floor(x);y=Math.floor(y);if(x<0||y<0||x>=CW||y>=CH)return false;const p0=y*CW+x;if(barrier&&barrier[p0])return false;
+ const img=pc.getImageData(0,0,CW,CH),d=img.data,[r,g,b]=hex(color),i0=p0*4,tr=d[i0],tg=d[i0+1],tb=d[i0+2],ta=d[i0+3];
+ if(ta>250&&Math.abs(tr-r)+Math.abs(tg-g)+Math.abs(tb-b)<6)return false;
+ const match=p=>{if(barrier&&barrier[p])return false;const i=p*4,a=d[i+3];if(ta<40)return a<40;return a>=40&&Math.abs(d[i]-tr)+Math.abs(d[i+1]-tg)+Math.abs(d[i+2]-tb)+Math.abs(a-ta)<90};
+ const seen=new Uint8Array(CW*CH),st=[p0],filled=[];
+ while(st.length){const p=st.pop();if(seen[p])continue;const yy=(p/CW)|0;let lx=p-yy*CW,rx=lx;
+  while(lx>0&&!seen[yy*CW+lx-1]&&match(yy*CW+lx-1))lx--;while(rx<CW-1&&!seen[yy*CW+rx+1]&&match(yy*CW+rx+1))rx++;
+  for(let xx=lx;xx<=rx;xx++){const q=yy*CW+xx;seen[q]=1;filled.push(q);if(yy>0&&!seen[q-CW]&&match(q-CW))st.push(q-CW);if(yy<CH-1&&!seen[q+CW]&&match(q+CW))st.push(q+CW)}}
+ const put=q=>{const i=q*4;d[i]=r;d[i+1]=g;d[i+2]=b;d[i+3]=255};filled.forEach(put);
+ if(barrier){const offs=[-1,1,-2,2,-3,3,-CW,CW,-2*CW,2*CW,-3*CW,3*CW];for(const q of filled)for(const o of offs){const n=q+o;if(n>=0&&n<CW*CH&&barrier[n])put(n)}}
+ pc.putImageData(img,0,0);return true}
+function pos(ev){const r=paintCv.getBoundingClientRect();return[(ev.clientX-r.left)*CW/r.width,(ev.clientY-r.top)*CH/r.height]}
+function seg(x0,y0,x1,y1){pc.save();pc.lineCap=pc.lineJoin="round";pc.lineWidth=bsize;if(tool==="eraser"){pc.globalCompositeOperation="destination-out";pc.strokeStyle="#000"}else pc.strokeStyle=color;pc.beginPath();pc.moveTo(x0,y0);pc.lineTo(x1,y1);pc.stroke();pc.restore()}
+paintCv.addEventListener("pointerdown",ev=>{ev.preventDefault();const[x,y]=pos(ev);if(tool==="fill"){snap();if(floodFill(x,y))dirty=true;else undoS.pop();return}
+ snap();drawing=true;dirty=true;try{paintCv.setPointerCapture(ev.pointerId)}catch(e){}last=[x,y];seg(x,y,x+.01,y)});
+paintCv.addEventListener("pointermove",ev=>{if(!drawing)return;const evs=ev.getCoalescedEvents?ev.getCoalescedEvents():[ev];for(const e of evs.length?evs:[ev]){const[x,y]=pos(e);seg(last[0],last[1],x,y);last=[x,y]}});
+["pointerup","pointercancel","pointerleave"].forEach(t=>paintCv.addEventListener(t,()=>{drawing=false}));
+function composite(w){const c=document.createElement("canvas");c.width=w;c.height=Math.round(w*CH/CW);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(paintCv,0,0,c.width,c.height);x.drawImage(lineCv,0,0,c.width,c.height);return c}
+async function confirmLeave(){return !dirty||await ask("ستُمسح الألوان الحالية غير المحفوظة. هل تريدين المتابعة؟","متابعة")}
+async function openPage(id){if(!await confirmLeave())return;try{await setPage(id);pc.clearRect(0,0,CW,CH);undoS=[];redoS=[];dirty=false;$(".cwrap").scrollIntoView({behavior:"smooth",block:"start"})}catch(e){console.warn(e);toast("تعذّر تحميل الصفحة")}}
+$("#newBlank").onclick=()=>openPage(null);
+$("#clearCv").onclick=async()=>{if(await ask("مسح كل الألوان من اللوحة؟","مسح")){snap();pc.clearRect(0,0,CW,CH);dirty=false}};
+async function saveFile(name,data){if(dl){try{await dl.save({filename:name,data});toast("تم التنزيل");return true}catch(e){console.warn(e);toast(e&&e.code==="declined"?"أُلغي التنزيل":"تعذّر التنزيل");return false}}
+ if(IN_CLAUDE){toast("التنزيل غير متاح في هذا العرض");return false}
+ try{const blob=data instanceof Blob?data:new Blob([data]),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);toast("تم التنزيل");return true}catch(e){console.warn(e);toast("تعذّر التنزيل");return false}}
+const toBlob=(c,type,q)=>new Promise(res=>c.toBlob(res,type,q));
+function loadJsPDF(){if(window.jspdf)return Promise.resolve();if(jspdfP)return jspdfP;jspdfP=new Promise((res,rej)=>{const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";sc.onload=res;sc.onerror=()=>{jspdfP=null;rej(new Error("jspdf"))};document.head.appendChild(sc)});return jspdfP}
+async function pdfFrom(canvases,name){try{await loadJsPDF()}catch(e){toast("تعذّر تجهيز ملف PDF الآن");return}
+ const doc=new window.jspdf.jsPDF({unit:"mm",format:"a4"});const w=190,h=w*CH/CW;canvases.forEach((c,i)=>{if(i)doc.addPage();doc.addImage(c.toDataURL("image/jpeg",.92),"JPEG",10,(297-h)/2,w,h)});await saveFile(name,doc.output("blob"))}
+async function blankCanvas(id,w){const img=await pageImg(id);const c=document.createElement("canvas");c.width=w;c.height=Math.round(w*CH/CW);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);return c}
+$("#dlPng").onclick=async()=>{const b=await toBlob(composite(1600),"image/png");if(b)saveFile("lawha-"+todayKey()+".png",b)};
+$("#dlPdf").onclick=()=>pdfFrom([composite(1600)],"lawha-"+todayKey()+".pdf");
+$("#dlAll").onclick=async()=>{toast("جارٍ تجهيز الصفحات...");try{const cs=[];for(const m of window.COLORING||[])cs.push(await blankCanvas(m.id,1240));await pdfFrom(cs,"safahat-talwin-sakina.pdf")}catch(e){console.warn(e);toast("تعذّر تجهيز الملف")}};
+$("#saveArt").onclick=()=>{const c=composite(600);let q=.85,url=c.toDataURL("image/jpeg",q);while(url.length>230000&&q>.35){q-=.1;url=c.toDataURL("image/jpeg",q)}
+ const id="a"+uid();S.art[id]={id,d:Date.now(),page:curPage,img:url};const ok=P.art(id);if(ok===false){delete S.art[id];toast("مساحة الجهاز ممتلئة، احذفي بعض اللوحات");return}dirty=false;renderGallery();toast("حُفظت في لوحاتي")};
+function renderPages(){$("#pages").innerHTML=(window.COLORING||[]).map(m=>`<div class="pg"><img src="${esc(m.file)}" alt="${esc(m.title)}" loading="lazy"><b>${esc(m.title)}</b><div class="row"><button class="btn small" data-open="${esc(m.id)}">لوّني</button><button class="btn ghost small" data-print="${esc(m.id)}">اطبعي</button></div></div>`).join("")}
+$("#pages").onclick=async ev=>{const o=ev.target.closest("[data-open]"),pr=ev.target.closest("[data-print]");if(o)openPage(o.dataset.open);
+ if(pr){const m=COLORING.find(x=>x.id===pr.dataset.print);try{await pdfFrom([await blankCanvas(m.id,1240)],m.id+".pdf")}catch(e){toast("تعذّر تجهيز الصفحة")}}};
+function renderGallery(){const list=Object.values(S.art).sort((a,b)=>b.d-a.d);
+ $("#gallery").innerHTML=list.length?list.map(a=>`<div class="pg"><img src="${a.img.startsWith("data:image/")?a.img:""}" alt="لوحة"><b>${esc(fmtDate(keyOf(new Date(a.d)),{day:"numeric",month:"long"}))}</b><div class="row"><button class="btn small" data-cont="${esc(a.id)}">تابعي</button><button class="btn ghost small" data-dl="${esc(a.id)}">تنزيل</button><button class="btn danger small" data-rm="${esc(a.id)}">حذف</button></div></div>`).join(""):`<div class="empty">احفظي أول لوحة لكِ وستظهر هنا.</div>`}
+$("#gallery").onclick=async ev=>{const t=ev.target.closest("button");if(!t)return;const a=S.art[t.dataset.cont||t.dataset.dl||t.dataset.rm];if(!a)return;
+ if(t.dataset.rm){if(await ask("حذف هذه اللوحة نهائيًا؟","حذف")){delete S.art[a.id];P.delArt(a.id);renderGallery()}}
+ else if(t.dataset.dl){const bin=atob(a.img.split(",")[1]),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);saveFile("lawha.jpg",new Blob([u]))}
+ else if(t.dataset.cont){if(!await confirmLeave())return;try{await setPage(a.page||null)}catch(e){await setPage(null)}const img=new Image();img.onload=()=>{pc.clearRect(0,0,CW,CH);pc.drawImage(img,0,0,CW,CH);undoS=[];redoS=[];dirty=false;$(".cwrap").scrollIntoView({behavior:"smooth",block:"start"})};img.src=a.img}};
+function renderStudio(){renderTools();if(!studioReady){studioReady=true;renderPages();setPage(null)}renderGallery()}
+
+/* ---------- SELF ---------- */
+const daysWord=c=>c===1?"يوم":c===2?"يومان":c<=10?c+" أيام":c+" يومًا";
+function lastDays(n){const a=[];for(let i=n-1;i>=0;i--)a.push(addDays(todayKey(),-i));return a}
+function streak(){let k=todayKey();if(!hasContent(S.journal[k]))k=addDays(k,-1);let s=0;while(hasContent(S.journal[k])){s++;k=addDays(k,-1)}return s}
+function renderSelf(){const days=Object.keys(S.journal).filter(k=>hasContent(S.journal[k]));const m7=lastDays(7).map(k=>S.journal[k]?.mood).filter(Boolean);
+ const avg=m7.length?m7.reduce((a,b)=>a+b,0)/m7.length:0;const avgL=avg?MOODS[Math.round(avg)-1][1]:"—";
+ $("#tiles").innerHTML=[[days.length,"يومًا دوّنتِ فيها"],[streak(),"أيام متتالية الآن"],[avgL,"متوسط مزاج الأسبوع"],[Object.keys(S.ideas).length,"فكرة في دفترك"]].map(([v,l])=>`<div class="tile"><b>${esc(v)}</b><span>${l}</span></div>`).join("");
+ const L30=lastDays(30).map(k=>S.journal[k]).filter(hasContent);
+ const tc={};L30.forEach(e=>(e.tags||[]).forEach(t=>tc[t]=(tc[t]||0)+1));const tl=Object.entries(tc).sort((a,b)=>b[1]-a[1]).slice(0,8),tm=tl[0]?tl[0][1]:1;
+ $("#tagBars").innerHTML=tl.length?tl.map(([t,c])=>`<div class="bar"><span>${esc(t)}</span><div class="tr"><i style="width:${c/tm*100}%"></i></div><em>${daysWord(c)}</em></div>`).join(""):`<p class="hint">اختاري مشاعرك في صفحة اليوم لتظهر هنا.</p>`;
+ $("#chkBars").innerHTML=L30.length?CHECKS.map(([k,l])=>{const c=L30.filter(e=>(e.check||{})[k]).length,p=Math.round(c/L30.length*100);return `<div class="bar"><span>${l.split(":")[0]}</span><div class="tr"><i style="width:${p}%"></i></div><em>${p}%</em></div>`}).join("")+`<p class="note">النسبة من ${L30.length} يومًا دوّنتِ فيها.</p>`:`<p class="hint">املئي محاسبة المساء لتري نسبتك هنا.</p>`;
+ drawMood();renderWheel();renderQuizCards();renderAiOld()}
+const moodSvg=$("#moodSvg");
+function drawMood(){if($("#v-self").hidden)return;const W=moodSvg.clientWidth,H=moodSvg.clientHeight;if(!W)return;const ds=lastDays(30),ml=W<520?48:60,mr=14,mt=14,mb=28;
+ const x=i=>(W-ml)-(i/(ds.length-1))*(W-ml-mr),y=v=>mt+(5-v)/4*(H-mt-mb);let g="";
+ [1,3,5].forEach(v=>{g+=`<line x1="${mr}" x2="${W-ml+6}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${W-4}" y="${y(v)+4}" text-anchor="end" font-size="13" fill="var(--muted)">${MOODS[v-1][1]}</text>`});
+ let path="",pen=false,pts="",cnt=0;ds.forEach((k,i)=>{const m=S.journal[k]?.mood;if(m){path+=(pen?"L":"M")+x(i).toFixed(1)+" "+y(m).toFixed(1);pen=true;cnt++;pts+=`<circle cx="${x(i).toFixed(1)}" cy="${y(m).toFixed(1)}" r="5" fill="${MOODS[m-1][2]}" stroke="var(--card)" stroke-width="2"><title>${esc(fmtDate(k))}: ${MOODS[m-1][1]}</title></circle>`}else pen=false});
+ g+=`<path d="${path}" fill="none" stroke="var(--teal)" stroke-width="2.5" stroke-linejoin="round"/>${pts}`;
+ g+=`<text x="${W-ml}" y="${H-6}" text-anchor="end" font-size="13" fill="var(--muted)">قبل شهر</text><text x="${mr}" y="${H-6}" text-anchor="start" font-size="13" fill="var(--muted)">اليوم</text>`;
+ if(!cnt)g+=`<text x="${(W-ml)/2+mr}" y="${H/2}" text-anchor="middle" font-size="15" fill="var(--muted)">اختاري مزاجك في صفحة اليوم ليظهر الرسم هنا</text>`;moodSvg.innerHTML=g}
+const moodRO=new ResizeObserver(drawMood);moodRO.observe(moodSvg);
+/* wheel of life */
+let wv=null;
+function renderWheel(){const last=S.misc.wheel[S.misc.wheel.length-1];if(!wv)wv=last?[...last.v]:[6,6,6,6,6,6,6,6];
+ $("#wheelSl").innerHTML=AREAS.map((a,i)=>`<label class="sl" for="ws${i}"><span>${a}</span><input type="range" id="ws${i}" min="1" max="10" value="${wv[i]}" data-i="${i}"><b>${wv[i]}</b></label>`).join("");
+ $("#wNote").textContent=last?"آخر حفظ: "+fmtDate(last.d,{day:"numeric",month:"long"}):"";drawRadar()}
+$("#wheelSl").oninput=ev=>{const i=ev.target.dataset.i;if(i==null)return;wv[i]=+ev.target.value;ev.target.nextElementSibling.textContent=wv[i];drawRadar()};
+function drawRadar(){const n=AREAS.length,R=96,pt=(i,v,r=R)=>{const a=(i/n*360-90)*Math.PI/180;return[(r*v/10*Math.cos(a)).toFixed(1),(r*v/10*Math.sin(a)).toFixed(1)]};
+ let g="";[2.5,5,7.5,10].forEach(v=>g+=`<polygon points="${AREAS.map((_,i)=>pt(i,v).join(",")).join(" ")}" fill="none" stroke="var(--line)"/>`);
+ AREAS.forEach((a,i)=>{const[x2,y2]=pt(i,10);g+=`<line x1="0" y1="0" x2="${x2}" y2="${y2}" stroke="var(--line)"/>`;const[lx,ly]=pt(i,10,R+22);g+=`<text x="${lx}" y="${ly}" text-anchor="${Math.abs(lx)<8?"middle":lx>0?"start":"end"}" dominant-baseline="middle" font-size="12.5" fill="var(--ink)">${a}</text>`});
+ const prev=S.misc.wheel.length>1?S.misc.wheel[S.misc.wheel.length-2]:null,last=S.misc.wheel[S.misc.wheel.length-1];const cmp=last&&wv.join()!==last.v.join()?last:prev;
+ if(cmp)g+=`<polygon points="${cmp.v.map((v,i)=>pt(i,v).join(",")).join(" ")}" fill="none" stroke="var(--muted)" stroke-dasharray="4 3" stroke-width="1.5"/>`;
+ g+=`<polygon points="${wv.map((v,i)=>pt(i,v).join(",")).join(" ")}" fill="var(--teal)" fill-opacity=".25" stroke="var(--teal)" stroke-width="2.5"/>`;
+ $("#radar").innerHTML=`<svg viewBox="-170 -140 340 280" role="img" aria-label="عجلة الحياة">${g}</svg>`;
+ const mn=Math.min(...wv),low=AREAS.filter((_,i)=>wv[i]===mn);$("#wLow").textContent=(cmp?"الخط المتقطع: صورتك السابقة ("+fmtDate(cmp.d,{day:"numeric",month:"long"})+"). ":"")+"الجانب الأقل الآن: "+low.join("، ")+". ما خطوة صغيرة واحدة ترفعه درجة هذا الأسبوع؟"}
+$("#wSave").onclick=()=>{const d=todayKey(),w=S.misc.wheel;if(w.length&&w[w.length-1].d===d)w[w.length-1].v=[...wv];else w.push({d,v:[...wv]});if(w.length>24)w.shift();P.misc();renderWheel();toast("حُفظت صورة اليوم")};
+/* quizzes */
+function renderQuizCards(){$("#quizCards").innerHTML=Object.entries(QUIZZES).map(([id,qz])=>{const r=S.misc.quiz[id];let last="";if(r){const top=Object.entries(r.r).sort((a,b)=>b[1]-a[1])[0][0];last=`<p class="note">آخر نتيجة (${esc(fmtDate(r.d,{day:"numeric",month:"long"}))}): <b>${QKEYNAMES[top]}</b></p>`}
+ return `<div class="card"><h3>${qz.title}</h3><p class="hint">${qz.desc}</p>${last}<button class="btn" data-q="${id}">${r?"أعيدي الاختبار":"ابدئي"}</button></div>`}).join("")}
+$("#quizCards").onclick=ev=>{const b=ev.target.closest("[data-q]");if(b)runQuiz(b.dataset.q)};
+function runQuiz(id){const qz=QUIZZES[id],box=$("#quizBox"),sc=Object.fromEntries(qz.keys.map(k=>[k,0]));let k=0;box.hidden=false;
+ const step=()=>{if(k>=qz.qs.length)return fin();const[qt,opts]=qz.qs[k];const order=shuffle([0,1,2,3]);
+  box.innerHTML=`<h3>${qz.title}</h3><p class="note">${k+1} / ${qz.qs.length}</p><div class="prog"><i style="width:${k/qz.qs.length*100}%"></i></div><p class="prompt" style="margin-top:14px">${qt}</p>${order.map(o=>`<button class="qopt" data-o="${o}">${opts[o]}</button>`).join("")}`;
+  box.querySelectorAll(".qopt").forEach(x=>x.onclick=()=>{sc[qz.keys[+x.dataset.o]]++;k++;step()})};
+ const fin=()=>{S.misc.quiz[id]={d:todayKey(),r:sc};P.misc();const ord=Object.entries(sc).sort((a,b)=>b[1]-a[1]),[name,txt,tip]=qz.res[ord[0][0]];
+  box.innerHTML=`<h3>${qz.title}: نتيجتك</h3><p class="prompt" style="margin:6px 0">أسلوبك الأبرز: <b>${name}</b></p><p>${txt}</p><p><b>جرّبي:</b> ${tip}</p><div class="bars" style="margin:14px 0">${ord.map(([kk,v])=>`<div class="bar"><span>${QKEYNAMES[kk]}</span><div class="tr"><i style="width:${v/qz.qs.length*100}%"></i></div><em>${Math.round(v/qz.qs.length*100)}%</em></div>`).join("")}</div><p class="note">معظمنا يجمع بين أكثر من أسلوب، والنتيجة وصف لميلك الآن لا حكم ثابت عليكِ.</p><button class="btn ghost small" id="qClose">إغلاق</button>`;
+  $("#qClose").onclick=()=>{box.hidden=true};renderQuizCards()};
+ step();box.scrollIntoView({behavior:"smooth",block:"start"})}
+/* AI */
+let sampleFn=null,aiBusy=false;
+function renderAiOld(){if(S.misc.ai&&!aiBusy&&!$("#aiOut").textContent)$("#aiOut").textContent="آخر قراءة ("+fmtDate(S.misc.ai.d,{day:"numeric",month:"long"})+"):\n\n"+S.misc.ai.text}
+$("#aiGo").onclick=async()=>{if(!sampleFn||aiBusy)return;const n=+$("#aiRange").value,ds=lastDays(n),cut=dateOf(ds[0]).getTime();
+ const ent=ds.map(k=>[k,S.journal[k]]).filter(x=>hasContent(x[1])).map(([k,e])=>{const parts=[k];if(e.mood)parts.push("المزاج: "+MOODS[e.mood-1][1]);if((e.tags||[]).length)parts.push("المشاعر: "+e.tags.join("، "));if(e.intent)parts.push("النية: "+e.intent);
+  if(e.answer)parts.push("سؤال التأمل: "+PROMPTS[(e.pi??(dayNum(k)%PROMPTS.length))%PROMPTS.length]+" / الجواب: "+e.answer.slice(0,700));const gr=(e.grat||[]).filter(Boolean);if(gr.length)parts.push("الامتنان: "+gr.join("، "));
+  const ch=CHECKS.filter(([c])=>(e.check||{})[c]).map(c=>c[1]);if(ch.length)parts.push("المحاسبة: "+ch.join("، "));if(e.notes)parts.push("اليوميات: "+e.notes.slice(0,900));return parts.join("\n")});
+ const ids=Object.values(S.ideas).filter(i=>i.c>=cut).slice(0,15).map(i=>`[${i.type}] ${i.title||""} ${i.body.slice(0,300)}`);
+ if(!ent.length&&!ids.length){toast("لا توجد كتابات في هذه الفترة بعد");return}
+ const verses=VERSES.map(v=>"﴿"+v[0]+"﴾ ["+v[1]+"]").concat(HADITH.map(h=>"«"+h[0]+"» ("+h[1]+")")).join("\n");
+ const prompt=`أنت رفيق تأمل لطيف وحكيم لامرأة مسلمة عربية تكتب يومياتها وأفكارها في دفتر خاص. اقرأ ما يلي واكتب لها قراءة تأملية بالعربية الفصحى المبسطة، مخاطبًا إياها بصيغة المؤنث.
+المطلوب، بعناوين قصيرة:
+١. ما يتكرر في مشاعرها وأفكارها
+٢. نقاط قوة ظاهرة في كتابتها
+٣. ما قد يستنزف طاقتها
+٤. ثلاث خطوات صغيرة عملية للأسبوع القادم
+٥. سؤال تأملي واحد تكتب عنه
+القواعد: لا تشخيص نفسي ولا مصطلحات مرضية. لا تستنتج ما لا تدل عليه الكتابات، وإن كانت المادة قليلة فقل ذلك. لا تذكر آية أو حديثًا إلا من القائمة التالية حرفيًا مع مرجعه، ويمكنك ألا تذكر شيئًا. إن ظهر ضيق شديد أو مستمر فاقترح بلطف الحديث مع شخص موثوق أو مختص. اكتب نصًا عاديًا بلا رموز تنسيق، في أقل من 350 كلمة.
+القائمة:
+${verses}
+
+اليوميات (آخر ${n} يومًا):
+${ent.join("\n---\n")||"لا توجد"}
+
+الأفكار:
+${ids.join("\n")||"لا توجد"}`;
+ aiBusy=true;$("#aiGo").disabled=true;$("#aiOut").textContent="أقرأ أيامك بهدوء...";
+ try{const r=await sampleFn(prompt,{modelTier:"default",onText:({text})=>{$("#aiOut").textContent=text}});$("#aiOut").textContent=r.text;S.misc.ai={d:todayKey(),text:r.text};P.misc()}
+ catch(e){console.warn(e);if(e&&e.code==="not_granted"){$("#aiSec").hidden=true}else $("#aiOut").textContent=e&&e.code==="rate_limited"?"الطلبات كثيرة الآن، جربي بعد قليل.":"تعذّرت القراءة الآن، جربي لاحقًا."}
+ finally{aiBusy=false;$("#aiGo").disabled=false}};
+/* backup */
+let dl=null;
+function stamp(){return todayKey()}
+$("#exportBtn").onclick=async()=>{const data=JSON.stringify({app:"sakina",v:1,at:new Date().toISOString(),journal:S.journal,ideas:S.ideas,misc:S.misc},null,1);
+ if(dl||!IN_CLAUDE){await saveFile("sakina-backup-"+stamp()+".json",data);return}
+ try{await navigator.clipboard.writeText(data);toast("نُسخت البيانات، الصقيها في ملف واحفظيه")}catch(e){toast("تعذّر التنزيل في هذا العرض")}};
+$("#importFile").onchange=async ev=>{const f=ev.target.files[0];ev.target.value="";if(!f)return;try{const d=JSON.parse(await f.text());if(d.app!=="mirati"&&d.app!=="sakina")throw 0;
+ if(!await ask("دمج النسخة مع بياناتك الحالية؟ الأيام والأفكار المتطابقة ستُستبدل بما في النسخة.","دمج"))return;
+ for(const[k,v]of Object.entries(d.journal||{})){S.journal[k]=v;P.journal(k)}for(const[k,v]of Object.entries(d.ideas||{})){S.ideas[k]=v;P.idea(k)}
+ if(d.misc){S.misc=Object.assign(S.misc,d.misc);P.misc()}renderToday();renderSelf();toast("تم الاستيراد")}catch(e){toast("الملف غير صالح")}};
+
+/* ---------- boot ---------- */
+loadLocal();refreshHave();renderHero();renderToday();renderComposerTypes();show(location.hash.slice(1)||"today");setSync();
+setInterval(()=>{if(todayKey()!==renderHero.k){renderHero.k=todayKey();renderHero()}},60000);renderHero.k=todayKey();
+(async()=>{if(!window.claude||!window.claude.use)return;
+ claude.use("downloads").then(d=>{dl=d}).catch(()=>{});
+ claude.use("sample").then(s=>{if(s){sampleFn=s;$("#aiSec").hidden=false}}).catch(()=>{});
+ try{const[db,user]=await Promise.all([claude.use("db"),claude.use("user")]);if(!db||!user)return;const id=await user.id();if(!id)return;
+  root=db.doc("data/users/"+id+"/mirati");ref={journal:root.collection("journal"),ideas:root.collection("ideas"),books:root.collection("books"),parts:root.collection("parts"),art:root.collection("art")};
+  const tmo=new Promise((_,rej)=>setTimeout(()=>rej({code:"timeout"}),10000));
+  const[ms,js,is,bs,as]=await Promise.race([Promise.all([root.get(),ref.journal.get(),ref.ideas.get(),ref.books.get(),ref.art.get()]),tmo]);
+  const empty=!ms.exists&&js.empty&&is.empty&&bs.empty&&as.empty,hasLocal=Object.keys(S.journal).length||Object.keys(S.ideas).length||Object.keys(S.art).length;
+  mode="db";setSync();
+  if(empty&&hasLocal){for(const k of Object.keys(S.journal))await P.journal(k);for(const k of Object.keys(S.ideas))await P.idea(k);for(const k of Object.keys(S.art))await P.art(k);await P.misc();
+   for(const m of Object.values(S.books)){const t=await P.text(m.id).catch(()=>"");if(!t)continue;const parts=[];for(let i=0;i<t.length;i+=90000)parts.push(t.slice(i,i+90000));await P.book(m,parts).catch(dbFail)}}
+  else if(!empty){S.journal={};js.docs.forEach(d=>S.journal[d.id]=clone(d.data()));S.ideas={};is.docs.forEach(d=>S.ideas[d.id]=clone(d.data()));S.books={};bs.docs.forEach(d=>S.books[d.id]=clone(d.data()));S.art={};as.docs.forEach(d=>S.art[d.id]=clone(d.data()));
+   if(ms.exists)S.misc=Object.assign({progress:{},wheel:[],quiz:{},best:{},fs:19,ai:null},clone(ms.data()));
+   LS.set("journal",S.journal);LS.set("ideas",S.ideas);LS.set("books",S.books);LS.set("misc",S.misc);wv=null}
+  renderToday();const v=location.hash.slice(1)||"today";if(v==="self")renderSelf();if(v==="library")renderLib();if(v==="ideas")renderIdeas();if(v==="studio")renderStudio()}
+ catch(e){console.warn(e);mode="local";setSync()}})();
+}
+</script>
+</body>
+</html>
