@@ -6,7 +6,7 @@
 <title>سكينة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;600&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;600&family=Literata:opsz,wght@7..72,400;7..72,600&family=Frank+Ruhl+Libre:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday, calm and private: a personal reflection book
    IDEA a mirror set in a mihrab-shaped arch, opening onto the sky of the hour
@@ -110,6 +110,13 @@ textarea:focus,input:focus,select:focus,button:focus-visible{outline:2px solid v
 #rbody{flex:1;overflow-y:auto;padding:24px max(5vw,16px) 40px}
 #rbody article{max-width:680px;margin:0 auto;font-family:"Noto Naskh Arabic",serif;line-height:2}
 #rbody article[dir=ltr]{font-family:Literata,Georgia,serif;line-height:1.8}
+#rbody article[lang=he]{font-family:"Frank Ruhl Libre","Noto Serif Hebrew",serif;line-height:1.9}
+.ibtn[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#22141f}
+.ibtn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;vertical-align:middle}
+#notebook{position:fixed;inset:0;z-index:60;background:rgba(20,10,20,.45);display:flex;justify-content:flex-start}
+#notebook[hidden]{display:none}
+#notebook .nb{background:var(--bg);width:min(560px,100%);height:100%;display:flex;flex-direction:column;gap:10px;padding:14px max(3vw,14px) calc(14px + env(safe-area-inset-bottom,0));box-shadow:0 0 30px rgba(0,0,0,.25)}
+#nbText{flex:1;min-height:200px;font-family:"Noto Naskh Arabic",serif;font-size:18px;line-height:1.9;background:var(--rose)}
 #rbody h2{margin:0 0 18px;font-family:"IBM Plex Sans Arabic",sans-serif}
 #rbody pre{background:var(--rose);padding:12px 14px;border-radius:10px;overflow-x:auto;direction:ltr;text-align:left;font:14px/1.6 ui-monospace,Menlo,monospace}
 .rfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px max(3vw,12px) calc(10px + env(safe-area-inset-bottom,0));border-top:1px solid var(--line)}
@@ -286,6 +293,7 @@ svg text{paint-order:stroke;stroke:var(--card);stroke-width:4px}
       </div>
       <div class="lib" id="mylib"></div>
     </div>
+    <div class="sec"><h2>دفاتر القراءة</h2><p class="hint">ما كتبتِه عن الكتب. افتحي أي دفتر لتكملي الكتابة أو تنزّليه للطباعة.</p><div class="ideas" id="notesList"></div></div>
     <p class="note sec">مصادر الكتب: النصوص العربية من مشروع <a href="https://github.com/OpenITI" target="_blank" rel="noopener">OpenITI</a> (رخصة CC BY-NC-SA 4.0 للاستخدام غير التجاري)، والإنجليزية من <a href="https://standardebooks.org" target="_blank" rel="noopener">Standard Ebooks</a> (ملكية عامة). قد تحتوي بعض النصوص العربية على أخطاء رقمنة يسيرة.</p>
   </div></div>
 </section>
@@ -409,12 +417,20 @@ svg text{paint-order:stroke;stroke:var(--card);stroke-width:4px}
     <button class="ibtn" id="rBack" aria-label="رجوع">→</button>
     <div class="t" id="rTitle"></div>
     <select id="rToc" aria-label="الفهرس"></select>
+    <button class="ibtn" id="rMark" aria-label="فاصل" title="وضع فاصل"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>
+    <button class="ibtn" id="rNote" aria-label="دفتر الكتاب" title="دفتر الكتاب"><svg viewBox="0 0 24 24"><path d="M5 3h12a2 2 0 0 1 2 2v16H7a2 2 0 0 1-2-2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg></button>
     <button class="ibtn" id="rMinus" aria-label="تصغير الخط">أ−</button>
     <button class="ibtn" id="rPlus" aria-label="تكبير الخط">أ+</button>
   </div>
   <div id="rbody"><article id="rArt"></article></div>
   <div class="rfoot"><button class="btn ghost small" id="rPrev">السابق</button><span class="note" id="rPos"></span><button class="btn small" id="rNext">التالي</button></div>
 </div>
+<div id="notebook" hidden><div class="nb" role="dialog" aria-label="دفتر الكتاب">
+  <div class="row" style="justify-content:space-between"><b id="nbTitle" style="font-size:18px"></b><button class="ibtn" id="nbClose" aria-label="إغلاق">✕</button></div>
+  <p class="note" id="nbSaved" style="margin:0"></p>
+  <textarea id="nbText" placeholder="ما الفكرة التي استوقفتك؟ ما الذي تتفقين معه أو تختلفين؟ اقتباسات، أسئلة، خلاصة..."></textarea>
+  <div class="row"><button class="btn soft small" id="nbPage">أضيفي رقم الصفحة الحالية</button><button class="btn small" id="nbPdf">تنزيل PDF للطباعة</button><button class="btn ghost small" id="nbTxt">تنزيل نصًا</button></div>
+</div></div>
 <div id="modal" hidden><div class="card"><p id="mText" style="margin-top:0"></p><div class="row" style="justify-content:flex-end"><button class="btn ghost small" id="mNo">إلغاء</button><button class="btn small" id="mYes">تأكيد</button></div></div></div>
 <div id="toast"><span id="toastT"></span></div>
 
@@ -524,13 +540,14 @@ const P={
  async delBook(id){const m=S.books[id];delete S.books[id];LS.set("books",S.books);if(!m)return;
   for(let i=0;i<m.parts;i++)LS.del("bp:"+id+":"+i);
   if(mode==="db"){await q("b"+id,async()=>{await ref.books.doc(id).delete();for(let i=0;i<m.parts;i++)await ref.parts.doc(id+"_"+i).delete()})}},
+ note(id){LS.set("notes",S.notes);if(mode==="db")return q("n"+id,()=>ref.notes.doc(id.replace(/[^A-Za-z0-9_\-.~:@+]/g,"_")).set(clone(Object.assign({id},S.notes[id]))))},
  art(id){if(mode==="db")return q("a"+id,()=>ref.art.doc(id).set(clone(S.art[id])));return LS.set("art",S.art)},
  delArt(id){if(mode==="db")return q("a"+id,()=>ref.art.doc(id).delete());LS.set("art",S.art)},
  async text(id){if(textCache[id])return textCache[id];const m=S.books[id];let out=[];
   for(let i=0;i<m.parts;i++){let t=LS.get("bp:"+id+":"+i);if(t==null&&mode==="db"){const s=await ref.parts.doc(id+"_"+i).get();t=s.exists?s.data().t:""}out.push(t||"")}
   return textCache[id]=out.join("")}
 };
-function loadLocal(){S.journal=LS.get("journal")||{};S.ideas=LS.get("ideas")||{};S.books=LS.get("books")||{};S.art=LS.get("art")||{};Object.assign(S.misc,LS.get("misc")||{})}
+function loadLocal(){S.journal=LS.get("journal")||{};S.ideas=LS.get("ideas")||{};S.books=LS.get("books")||{};S.art=LS.get("art")||{};S.notes=LS.get("notes")||{};Object.assign(S.misc,LS.get("misc")||{})}
 
 /* ---------- navigation ---------- */
 const VIEWS=["today","library","ideas","studio","games","self"];
@@ -583,8 +600,8 @@ let libLang="all",libField="all",libQ="";
 const ornament=`<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="32"/><path d="M50 4L60 40L96 50L60 60L50 96L40 60L4 50L40 40Z"/></g></svg>`;
 function progOf(id){const p=S.misc.progress[id];if(!p||!p.n)return 0;return Math.round((p.i+1)/p.n*100)}
 const pagesWord=c=>{const n=Math.max(1,Math.round(c/3200));return "نحو "+n+" صفحة"};
-function renderLib(){const B=window.CATALOG||[];
- $("#langF").innerHTML=[["all","الكل ("+B.length+")"],["ar","عربي"],["en","English"]].map(([k,l])=>`<button class="chip" data-l="${k}" aria-pressed="${libLang===k}">${l}</button>`).join("");
+function renderLib(){const B=window.CATALOG||[];renderNotesList();
+ $("#langF").innerHTML=[["all","الكل ("+B.length+")"],["ar","عربي"],["en","English"],["he","עברית"]].map(([k,l])=>`<button class="chip" data-l="${k}" aria-pressed="${libLang===k}">${l}</button>`).join("");
  const fields=[...new Set(B.filter(b=>libLang==="all"||b.lang===libLang).map(b=>b.field))];if(libField!=="all"&&!fields.includes(libField))libField="all";
  $("#fieldF").innerHTML=["all",...fields].map(f=>`<button class="chip" data-f="${esc(f)}" aria-pressed="${libField===f}">${f==="all"?"كل المجالات":esc(f)}</button>`).join("");
  const q=libQ.trim().toLowerCase();
@@ -631,7 +648,7 @@ const IDB={p:null,open(){if(!this.p)this.p=new Promise((res,rej)=>{try{const r=i
 let haveBooks=new Set();
 async function refreshHave(){try{haveBooks=new Set(await IDB.keys())}catch(e){haveBooks=new Set()}if(!$("#v-library").hidden)renderLib()}
 $("#libZip").onchange=async ev=>{const f=ev.target.files[0];ev.target.value="";if(!f)return;if(!window.JSZip){toast("تعذّر تحميل أداة فك الضغط، أعيدي فتح الصفحة");return}
- try{toast("جارٍ فتح ملف المكتبة...");const zip=await JSZip.loadAsync(f);const items=Object.values(zip.files).filter(z=>/(^|\/)(ar|en)_[^/]+\.txt$/.test(z.name));
+ try{toast("جارٍ فتح ملف المكتبة...");const zip=await JSZip.loadAsync(f);const items=Object.values(zip.files).filter(z=>/(^|\/)(ar|en|he)_[^/]+\.txt$/.test(z.name));
   if(!items.length){toast("هذا ليس ملف المكتبة الصحيح");return}let n=0;
   for(const z of items){const id=z.name.split("/").pop().replace(/\.txt$/,"");await IDB.set(id,await z.async("string"));n++;$("#zipStat").textContent="تم استيراد "+n+" من "+items.length}
   await refreshHave();toast("اكتمل استيراد "+n+" كتابًا")}catch(e){console.warn(e);toast("تعذّر الاستيراد: قد تكون مساحة الجهاز غير كافية")}};
@@ -650,20 +667,49 @@ function openText(id,title,lang,text){const paras=text.split(/\n\n+/);const page
  R={id,title,lang,pages,toc:useToc?toc:pages.map((x,i)=>[i,(en?"Page ":"صفحة ")+(i+1)])};startReader()}
 function startReader(){const p=S.misc.progress[R.id];R.i=p&&p.i<R.pages.length?p.i:0;$("#rTitle").textContent=R.title;
  $("#rToc").innerHTML=R.toc.map(([i,t])=>`<option value="${i}">${esc(t.length>60?t.slice(0,58)+"…":t)}</option>`).join("");$("#reader").hidden=false;document.body.style.overflow="hidden";renderPage()}
-function renderPage(){const pg=R.pages[R.i],en=R.lang==="en",a=$("#rArt");a.dir=en?"ltr":"rtl";a.lang=en?"en":"ar";a.style.fontSize=S.misc.fs+"px";
+function renderPage(){const pg=R.pages[R.i],en=R.lang==="en",a=$("#rArt");a.dir=en?"ltr":"rtl";a.lang=en?"en":(R.lang==="he"?"he":"ar");a.style.fontSize=S.misc.fs+"px";
  a.innerHTML=pg.map(x=>typeof x==="object"?`<h3>${esc(x.h)}</h3>`:`<p>${esc(x)}</p>`).join("");
- let tv=R.toc[0][0];for(const[i]of R.toc){if(i<=R.i)tv=i;else break}$("#rToc").value=tv;
+ let tv=R.toc[0][0];for(const[i]of R.toc){if(i<=R.i)tv=i;else break}$("#rToc").value=String(tv);
  $("#rPos").textContent=(R.i+1)+" / "+R.pages.length;$("#rPrev").disabled=R.i===0;$("#rNext").textContent=R.i===R.pages.length-1?(en?"Done":"انتهيت"):(en?"Next":"التالي");$("#rPrev").textContent=en?"Back":"السابق";
- $("#rbody").scrollTop=0;S.misc.progress[R.id]={i:R.i,n:R.pages.length};later("misc",()=>P.misc(),1500)}
+ $("#rbody").scrollTop=0;S.misc.progress[R.id]={i:R.i,n:R.pages.length};renderMarkUI();later("misc",()=>P.misc(),1500)}
 function closeReader(){$("#reader").hidden=true;document.body.style.overflow="";R=null;renderLib()}
 $("#rBack").onclick=closeReader;
 $("#rPrev").onclick=()=>{if(R.i>0){R.i--;renderPage()}};
 $("#rNext").onclick=()=>{if(R.i<R.pages.length-1){R.i++;renderPage()}else{toast("أحسنتِ! أتممتِ القراءة");closeReader()}};
-$("#rToc").onchange=ev=>{R.i=+ev.target.value;renderPage()};
+$("#rToc").onchange=ev=>{const v=ev.target.value;if(v==="m"){const m=markInfo();if(m)R.i=m.i}else R.i=+v;renderPage()};
 $("#rMinus").onclick=()=>{S.misc.fs=Math.max(15,S.misc.fs-1);$("#rArt").style.fontSize=S.misc.fs+"px";later("misc",()=>P.misc(),1500)};
 $("#rPlus").onclick=()=>{S.misc.fs=Math.min(28,S.misc.fs+1);$("#rArt").style.fontSize=S.misc.fs+"px";later("misc",()=>P.misc(),1500)};
 addEventListener("keydown",ev=>{if($("#reader").hidden||!R)return;if(ev.key==="Escape")closeReader();const en=R.lang==="en";if(ev.key==="ArrowLeft")(en?$("#rPrev"):$("#rNext")).click();if(ev.key==="ArrowRight")(en?$("#rNext"):$("#rPrev")).click()});
 
+/* ---------- bookmarks & reading notebooks ---------- */
+S.notes=S.notes||{};
+const bookTitle=id=>{const c=(window.CATALOG||[]).find(x=>x.id===id);if(c)return c.title;const m=S.books[id];return m?m.title:(R&&R.id===id?R.title:"كتاب")};
+function markInfo(){const m=(S.misc.marks||{})[R.id];return m&&m.i<R.pages.length?m:null}
+function renderMarkUI(){const m=markInfo(),on=m&&m.i===R.i;$("#rMark").setAttribute("aria-pressed",!!on);$("#rMark").title=on?"إزالة الفاصل":"وضع فاصل عند هذه الصفحة";
+ const opt=$("#rToc").querySelector('option[value="m"]');const label=m?"↩ الفاصل: صفحة "+(m.i+1):"";if(m){if(opt)opt.textContent=label;else $("#rToc").insertAdjacentHTML("afterbegin",`<option value="m">${esc(label)}</option>`)}else if(opt)opt.remove()}
+$("#rMark").onclick=()=>{S.misc.marks=S.misc.marks||{};const m=markInfo();if(m&&m.i===R.i){delete S.misc.marks[R.id];toast("أُزيل الفاصل")}else{S.misc.marks[R.id]={i:R.i,n:R.pages.length,d:Date.now()};toast("وُضع الفاصل عند صفحة "+(R.i+1))}P.misc();renderMarkUI()};
+/* notebook */
+let nbId=null;
+function openNotebook(id){nbId=id;const n=S.notes[id]||{};$("#nbTitle").textContent="دفتر: "+bookTitle(id);$("#nbText").value=n.t||"";$("#nbPage").hidden=!(R&&R.id===id);$("#notebook").hidden=false;setTimeout(()=>$("#nbText").focus(),50);$("#nbSaved").textContent=n.u?"آخر تعديل: "+fmtDate(keyOf(new Date(n.u)),{day:"numeric",month:"long"}):"اكتبي أفكارك عن الكتاب، وتُحفظ تلقائيًا."}
+function closeNotebook(){$("#notebook").hidden=true;nbId=null;if(!$("#v-library").hidden)renderNotesList()}
+$("#rNote").onclick=()=>openNotebook(R.id);
+$("#nbClose").onclick=closeNotebook;
+$("#nbText").addEventListener("input",ev=>{const id=nbId;if(!id)return;S.notes[id]={t:ev.target.value,u:Date.now(),title:bookTitle(id)};$("#nbSaved").textContent="جارٍ الحفظ...";later("nb"+id,()=>{Promise.resolve(P.note(id)).then(()=>{$("#nbSaved").textContent="حُفظ ✓"})},900)});
+$("#nbPage").onclick=()=>{if(!R)return;const ta=$("#nbText"),ins=(ta.value&&!ta.value.endsWith("\n")?"\n":"")+"صفحة "+(R.i+1)+": ";const s=ta.selectionStart??ta.value.length;ta.value=ta.value.slice(0,s)+ins+ta.value.slice(s);ta.focus();ta.selectionStart=ta.selectionEnd=s+ins.length;ta.dispatchEvent(new Event("input"))};
+function notePages(title,text){const W=1240,H=1754,M=110,fs=30,lh=54;const fam='"Noto Naskh Arabic","Amiri","Frank Ruhl Libre",serif';
+ const mk=()=>{const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,H);x.fillStyle="#1d1d1d";x.direction="rtl";x.textAlign="right";return[c,x]};
+ const pages=[];let[c,x]=mk();pages.push(c);let y=M+20;
+ x.font=`700 42px ${fam}`;x.fillText(title,W-M,y);y+=34;x.font=`24px ${fam}`;x.fillStyle="#6e5a69";x.fillText("دفتر قراءة · "+fmtDate(todayKey(),{day:"numeric",month:"long",year:"numeric"}),W-M,y+20);y+=56;x.fillStyle="#e2b45a";x.fillRect(M,y,W-2*M,3);y+=50;x.fillStyle="#1d1d1d";
+ x.font=`${fs}px ${fam}`;const maxW=W-2*M;
+ for(const para of (text||"").split("\n")){const words=para.split(/\s+/);let line="";const lines=[];
+  for(const w of words){const t=line?line+" "+w:w;if(x.measureText(t).width>maxW&&line){lines.push(line);line=w}else line=t}lines.push(line);
+  for(const l of lines){if(y>H-M){[c,x]=mk();pages.push(c);x.font=`${fs}px ${fam}`;y=M+20}x.fillText(l,W-M,y);y+=lh}}
+ pages.forEach((p,i)=>{const g=p.getContext("2d");g.font=`22px ${fam}`;g.fillStyle="#999";g.textAlign="center";g.fillText((i+1)+" / "+pages.length,W/2,H-50)});return pages}
+$("#nbPdf").onclick=async()=>{const id=nbId;if(!id)return;const t=(S.notes[id]||{}).t||"";if(!t.trim()){toast("الدفتر فارغ");return}try{await document.fonts.ready}catch(e){}pdfFrom(notePages(bookTitle(id),t),"daftar-"+todayKey()+".pdf")};
+$("#nbTxt").onclick=()=>{const id=nbId;if(!id)return;const t=(S.notes[id]||{}).t||"";saveFile("daftar-"+todayKey()+".txt",bookTitle(id)+"\n\n"+t)};
+function renderNotesList(){const list=Object.entries(S.notes).filter(([,n])=>n&&n.t&&n.t.trim()).sort((a,b)=>b[1].u-a[1].u);
+ $("#notesList").innerHTML=list.length?list.map(([id,n])=>`<div class="idea"><b>${esc(bookTitle(id)||n.title)}</b><div class="b">${esc(n.t.length>220?n.t.slice(0,220)+"…":n.t)}</div><div class="acts"><button class="btn soft small" data-nb="${esc(id)}">فتح الدفتر</button><span>${esc(fmtDate(keyOf(new Date(n.u)),{day:"numeric",month:"short"}))}</span></div></div>`).join(""):`<div class="empty">افتحي أي كتاب واضغطي «دفتر» لتكتبي عنه، وستظهر دفاترك هنا.</div>`}
+$("#notesList").onclick=ev=>{const b=ev.target.closest("[data-nb]");if(b)openNotebook(b.dataset.nb)};
 /* ---------- IDEAS ---------- */
 let iType="فكرة",iFilt="all",editing=null;
 function renderComposerTypes(){$("#iTypes").innerHTML=ITYPES.map(t=>`<button class="chip" data-t="${t}" aria-pressed="${iType===t}">${t}</button>`).join("")}
@@ -875,13 +921,13 @@ ${ids.join("\n")||"لا توجد"}`;
 /* backup */
 let dl=null;
 function stamp(){return todayKey()}
-$("#exportBtn").onclick=async()=>{const data=JSON.stringify({app:"sakina",v:1,at:new Date().toISOString(),journal:S.journal,ideas:S.ideas,misc:S.misc},null,1);
+$("#exportBtn").onclick=async()=>{const data=JSON.stringify({app:"sakina",v:1,at:new Date().toISOString(),journal:S.journal,ideas:S.ideas,misc:S.misc,notes:S.notes},null,1);
  if(dl||!IN_CLAUDE){await saveFile("sakina-backup-"+stamp()+".json",data);return}
  try{await navigator.clipboard.writeText(data);toast("نُسخت البيانات، الصقيها في ملف واحفظيه")}catch(e){toast("تعذّر التنزيل في هذا العرض")}};
 $("#importFile").onchange=async ev=>{const f=ev.target.files[0];ev.target.value="";if(!f)return;try{const d=JSON.parse(await f.text());if(d.app!=="mirati"&&d.app!=="sakina")throw 0;
  if(!await ask("دمج النسخة مع بياناتك الحالية؟ الأيام والأفكار المتطابقة ستُستبدل بما في النسخة.","دمج"))return;
  for(const[k,v]of Object.entries(d.journal||{})){S.journal[k]=v;P.journal(k)}for(const[k,v]of Object.entries(d.ideas||{})){S.ideas[k]=v;P.idea(k)}
- if(d.misc){S.misc=Object.assign(S.misc,d.misc);P.misc()}renderToday();renderSelf();toast("تم الاستيراد")}catch(e){toast("الملف غير صالح")}};
+ if(d.misc){S.misc=Object.assign(S.misc,d.misc);P.misc()}for(const[k,v]of Object.entries(d.notes||{})){S.notes[k]=v;P.note(k)}renderToday();renderSelf();toast("تم الاستيراد")}catch(e){toast("الملف غير صالح")}};
 
 /* ---------- boot ---------- */
 loadLocal();refreshHave();renderHero();renderToday();renderComposerTypes();show(location.hash.slice(1)||"today");setSync();
@@ -890,14 +936,14 @@ setInterval(()=>{if(todayKey()!==renderHero.k){renderHero.k=todayKey();renderHer
  claude.use("downloads").then(d=>{dl=d}).catch(()=>{});
  claude.use("sample").then(s=>{if(s){sampleFn=s;$("#aiSec").hidden=false}}).catch(()=>{});
  try{const[db,user]=await Promise.all([claude.use("db"),claude.use("user")]);if(!db||!user)return;const id=await user.id();if(!id)return;
-  root=db.doc("data/users/"+id+"/mirati");ref={journal:root.collection("journal"),ideas:root.collection("ideas"),books:root.collection("books"),parts:root.collection("parts"),art:root.collection("art")};
+  root=db.doc("data/users/"+id+"/mirati");ref={journal:root.collection("journal"),ideas:root.collection("ideas"),books:root.collection("books"),parts:root.collection("parts"),art:root.collection("art"),notes:root.collection("notes")};
   const tmo=new Promise((_,rej)=>setTimeout(()=>rej({code:"timeout"}),10000));
-  const[ms,js,is,bs,as]=await Promise.race([Promise.all([root.get(),ref.journal.get(),ref.ideas.get(),ref.books.get(),ref.art.get()]),tmo]);
-  const empty=!ms.exists&&js.empty&&is.empty&&bs.empty&&as.empty,hasLocal=Object.keys(S.journal).length||Object.keys(S.ideas).length||Object.keys(S.art).length;
+  const[ms,js,is,bs,as,ns]=await Promise.race([Promise.all([root.get(),ref.journal.get(),ref.ideas.get(),ref.books.get(),ref.art.get(),ref.notes.get()]),tmo]);
+  const empty=!ms.exists&&js.empty&&is.empty&&bs.empty&&as.empty&&ns.empty,hasLocal=Object.keys(S.journal).length||Object.keys(S.ideas).length||Object.keys(S.art).length;
   mode="db";setSync();
-  if(empty&&hasLocal){for(const k of Object.keys(S.journal))await P.journal(k);for(const k of Object.keys(S.ideas))await P.idea(k);for(const k of Object.keys(S.art))await P.art(k);await P.misc();
+  if(empty&&hasLocal){for(const k of Object.keys(S.journal))await P.journal(k);for(const k of Object.keys(S.ideas))await P.idea(k);for(const k of Object.keys(S.art))await P.art(k);for(const k of Object.keys(S.notes))await P.note(k);await P.misc();
    for(const m of Object.values(S.books)){const t=await P.text(m.id).catch(()=>"");if(!t)continue;const parts=[];for(let i=0;i<t.length;i+=90000)parts.push(t.slice(i,i+90000));await P.book(m,parts).catch(dbFail)}}
-  else if(!empty){S.journal={};js.docs.forEach(d=>S.journal[d.id]=clone(d.data()));S.ideas={};is.docs.forEach(d=>S.ideas[d.id]=clone(d.data()));S.books={};bs.docs.forEach(d=>S.books[d.id]=clone(d.data()));S.art={};as.docs.forEach(d=>S.art[d.id]=clone(d.data()));
+  else if(!empty){S.journal={};js.docs.forEach(d=>S.journal[d.id]=clone(d.data()));S.ideas={};is.docs.forEach(d=>S.ideas[d.id]=clone(d.data()));S.books={};bs.docs.forEach(d=>S.books[d.id]=clone(d.data()));S.art={};as.docs.forEach(d=>S.art[d.id]=clone(d.data()));S.notes={};ns.docs.forEach(d=>{const v=clone(d.data());S.notes[v.id||d.id]=v});
    if(ms.exists)S.misc=Object.assign({progress:{},wheel:[],quiz:{},best:{},fs:19,ai:null},clone(ms.data()));
    LS.set("journal",S.journal);LS.set("ideas",S.ideas);LS.set("books",S.books);LS.set("misc",S.misc);wv=null}
   renderToday();const v=location.hash.slice(1)||"today";if(v==="self")renderSelf();if(v==="library")renderLib();if(v==="ideas")renderIdeas();if(v==="studio")renderStudio()}
