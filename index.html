@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#4a2545">
 <title>سكينة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,6 +22,7 @@
 --tealbg:light-dark(#e3f4f0,#15302b);--gold:#e2b45a;--warn:light-dark(#b23a3a,#ff8f8f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
 button,input,textarea,select{font:inherit;color:inherit}
@@ -111,6 +113,22 @@ textarea:focus,input:focus,select:focus,button:focus-visible{outline:2px solid v
 #rbody article{max-width:680px;margin:0 auto;font-family:"Noto Naskh Arabic",serif;line-height:2}
 #rbody article[dir=ltr]{font-family:Literata,Georgia,serif;line-height:1.8}
 #rbody article[lang=he]{font-family:"Frank Ruhl Libre","Noto Serif Hebrew",serif;line-height:1.9}
+.rtools{display:flex;gap:6px;flex-wrap:wrap;width:100%}
+.ibtn{display:inline-flex;align-items:center;gap:5px;padding:0 9px;font-size:14px}
+@media(max-width:520px){.rtools .ibtn span{display:none}}
+#rSearch{padding:8px max(3vw,12px);border-bottom:1px solid var(--line);background:var(--card)}
+#rRes{max-height:40vh;overflow-y:auto;margin-top:6px}
+.hit{display:block;width:100%;text-align:start;border:0;border-bottom:1px solid var(--line);background:none;padding:8px 4px;cursor:pointer;font-size:14px;line-height:1.6}
+.hit b{color:var(--teal);margin-inline-end:6px}
+#rArt mark{background:#f6d77a;color:inherit;border-radius:3px}
+#rArt .speaking{background:var(--tealbg);border-radius:6px;box-shadow:0 0 0 6px var(--tealbg)}
+#rTr{max-width:680px;margin:16px auto 0;padding:16px;border-radius:12px;background:var(--rose);white-space:pre-wrap;font-family:"Noto Naskh Arabic",serif;line-height:2;direction:rtl}
+#quoteBtn{position:fixed;z-index:55;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0))}
+.shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin-top:12px}
+.shelfb{display:flex;gap:10px;align-items:center;text-align:start;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px;cursor:pointer;min-height:56px}
+.shelfb .sc{width:30px;height:42px;border-radius:3px 7px 7px 3px;flex:none}
+.shelfb b{display:block;font-size:14px;line-height:1.3}
+.shelfb small{color:var(--muted);font-size:12.5px}
 .ibtn[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#22141f}
 .ibtn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;vertical-align:middle}
 #notebook{position:fixed;inset:0;z-index:60;background:rgba(20,10,20,.45);display:flex;justify-content:flex-start}
@@ -214,6 +232,7 @@ svg text{paint-order:stroke;stroke:var(--card);stroke-width:4px}
 <body>
 <header class="top">
   <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 30V14a10 10 0 0 1 20 0v16z" fill="none" stroke="#e2b45a" stroke-width="2.2"/><path d="M10 30V15a6 6 0 0 1 12 0v15z" fill="#e2b45a" opacity=".35"/></svg>سكينة</div>
+  <button class="btn small" id="installBtn" hidden style="background:var(--gold);color:#22141f">ثبّتي التطبيق</button>
   <div id="sync">يُحفظ على هذا الجهاز</div>
 </header>
 <nav class="tabs" aria-label="الأقسام">
@@ -243,7 +262,14 @@ svg text{paint-order:stroke;stroke:var(--card);stroke-width:4px}
       <div class="dots" id="dots" aria-label="آخر أسبوعين"></div>
     </div>
     <p class="saved" id="savedNote">تُحفظ كتابتك تلقائيًا أثناء الكتابة.</p>
+    <div class="card" id="bkNag" hidden style="border-color:var(--gold);margin-bottom:16px"><div class="row" style="justify-content:space-between"><span id="bkNagT"></span><button class="btn small" id="bkNagBtn">نزّلي نسخة احتياطية الآن</button></div><p class="note" style="margin:6px 0 0">كتاباتك محفوظة في متصفح هذا الجهاز فقط، والنسخة الاحتياطية تحميها إن مُسحت بيانات المتصفح أو تغيّر الهاتف.</p></div>
     <div class="grid">
+      <div class="card span" id="readCard">
+        <h3>قراءتي اليوم <span class="note" id="readStreak"></span></h3>
+        <div class="row" style="justify-content:space-between"><div style="flex:1;min-width:180px"><div class="prog" style="height:10px"><i id="readBar"></i></div><p class="note" id="readTxt" style="margin:6px 0 0"></p></div>
+          <div class="row"><label class="note" for="readGoal">هدفي اليومي</label><select id="readGoal" style="width:auto"><option value="5">5 صفحات</option><option value="10">10 صفحات</option><option value="15">15 صفحة</option><option value="20">20 صفحة</option><option value="30">30 صفحة</option></select></div></div>
+        <div class="shelf" id="shelf"></div>
+      </div>
       <div class="card tint span">
         <h3>سؤال للتأمل <button class="btn soft small" id="newPrompt">سؤال آخر</button></h3>
         <p class="prompt" id="prompt"></p>
@@ -278,6 +304,7 @@ svg text{paint-order:stroke;stroke:var(--card);stroke-width:4px}
   <div class="band"><div class="wrap">
     <div class="libtop"><div><h2>المكتبة</h2><p class="hint" style="margin:4px 0 0">كتب حقيقية كاملة في الملكية العامة، بالعربية والإنجليزية، تُقرأ هنا مباشرة.</p></div><input type="search" id="libQ" placeholder="ابحثي بالعنوان أو المؤلف" style="max-width:280px"></div>
     <div class="card tint" id="zipCard" style="margin-bottom:16px" hidden><div class="row" style="justify-content:space-between"><div><b id="zipTitle"></b><div class="hint" style="margin:2px 0 0">ملف المكتبة (sakina-library.zip) الذي أرسلته لكِ في المحادثة. نزّليه ثم اختاريه هنا، وستبقى الكتب محفوظة على هذا الجهاز للقراءة بلا إنترنت. على جهاز آخر استورديه مرة أخرى.</div><div class="note" id="zipStat"></div></div><label class="btn" for="libZip">استيراد ملف المكتبة</label><input type="file" id="libZip" accept=".zip,application/zip" hidden></div></div>
+    <div class="card tint" id="offCard" style="margin-bottom:16px" hidden><div class="row" style="justify-content:space-between"><div><b>القراءة بلا إنترنت</b><div class="hint" style="margin:2px 0 0" id="offStat"></div></div><button class="btn" id="offAll">حفظ كل الكتب على الجهاز</button></div></div>
     <div class="row" style="margin-bottom:10px"><div class="chips" id="langF"></div></div>
     <div class="chips scrollx" id="fieldF" style="margin-bottom:20px"></div>
     <div class="lib" id="lib"></div>
@@ -417,12 +444,20 @@ svg text{paint-order:stroke;stroke:var(--card);stroke-width:4px}
     <button class="ibtn" id="rBack" aria-label="رجوع">→</button>
     <div class="t" id="rTitle"></div>
     <select id="rToc" aria-label="الفهرس"></select>
-    <button class="ibtn" id="rMark" aria-label="فاصل" title="وضع فاصل"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>
-    <button class="ibtn" id="rNote" aria-label="دفتر الكتاب" title="دفتر الكتاب"><svg viewBox="0 0 24 24"><path d="M5 3h12a2 2 0 0 1 2 2v16H7a2 2 0 0 1-2-2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg></button>
-    <button class="ibtn" id="rMinus" aria-label="تصغير الخط">أ−</button>
-    <button class="ibtn" id="rPlus" aria-label="تكبير الخط">أ+</button>
+    <div class="rtools">
+      <button class="ibtn" id="rMark" aria-label="فاصل" title="وضع فاصل"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>فاصل</span></button>
+      <button class="ibtn" id="rNote" aria-label="دفتر الكتاب" title="دفتر الكتاب"><svg viewBox="0 0 24 24"><path d="M5 3h12a2 2 0 0 1 2 2v16H7a2 2 0 0 1-2-2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg><span>دفتر</span></button>
+      <button class="ibtn" id="rFind" aria-label="بحث في الكتاب"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>بحث</span></button>
+      <button class="ibtn" id="rListen" aria-label="استمعي"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg><span>استمعي</span></button>
+      <button class="ibtn" id="rRate" hidden aria-label="سرعة القراءة">×1</button>
+      <button class="ibtn" id="rTrans"><svg viewBox="0 0 24 24"><path d="M4 5h9M8.5 3v2M6 5c1 4 3 6 6 7M11 5c-1 4-3 7-7 8"/><path d="M13 21l4-9 4 9M14.5 18h5"/></svg><span id="rTransL">نسخ الصفحة</span></button>
+      <button class="ibtn" id="rMinus" aria-label="تصغير الخط">أ−</button>
+      <button class="ibtn" id="rPlus" aria-label="تكبير الخط">أ+</button>
+    </div>
   </div>
-  <div id="rbody"><article id="rArt"></article></div>
+  <div id="rSearch" hidden><div class="row"><input type="search" id="rQ" placeholder="ابحثي داخل هذا الكتاب" style="flex:1"><button class="btn small" id="rQgo">بحث</button></div><div id="rRes" hidden></div></div>
+  <div id="rbody"><article id="rArt"></article><div id="rTr" hidden></div></div>
+  <button class="btn small" id="quoteBtn" hidden>حفظ الاقتباس في الدفتر</button>
   <div class="rfoot"><button class="btn ghost small" id="rPrev">السابق</button><span class="note" id="rPos"></span><button class="btn small" id="rNext">التالي</button></div>
 </div>
 <div id="notebook" hidden><div class="nb" role="dialog" aria-label="دفتر الكتاب">
@@ -552,7 +587,7 @@ function loadLocal(){S.journal=LS.get("journal")||{};S.ideas=LS.get("ideas")||{}
 /* ---------- navigation ---------- */
 const VIEWS=["today","library","ideas","studio","games","self"];
 function show(v){if(!VIEWS.includes(v))v="today";VIEWS.forEach(x=>$("#v-"+x).hidden=x!==v);$$("nav.tabs button").forEach(b=>{if(b.dataset.v===v)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
- if(v==="self")renderSelf();if(v==="library")renderLib();if(v==="ideas")renderIdeas();if(v==="studio")renderStudio();window.scrollTo(0,0)}
+ if(v==="self")renderSelf();if(v==="library")renderLib();if(v==="ideas")renderIdeas();if(v==="studio")renderStudio();if(v==="today"){renderReading();renderBackupNag()}window.scrollTo(0,0)}
 $$("nav.tabs button").forEach(b=>b.onclick=()=>{if(location.hash==="#"+b.dataset.v)show(b.dataset.v);else location.hash=b.dataset.v});
 addEventListener("hashchange",()=>show(location.hash.slice(1)));
 
@@ -577,7 +612,7 @@ function renderHero(){const h=new Date().getHours();$("#greet").textContent=h<12
 const entry=()=>S.journal[curDay]||(S.journal[curDay]={});
 const hasContent=e=>!!e&&!!(e.intent||e.mood||e.answer||e.notes||(e.grat||[]).some(Boolean)||(e.tags||[]).length||Object.values(e.check||{}).some(Boolean));
 function touch(){const e=entry();e.u=Date.now();const d=curDay;$("#savedNote").textContent="جارٍ الحفظ...";later("j"+d,()=>{Promise.resolve(P.journal(d)).then(()=>{$("#savedNote").textContent="حُفظ ✓"})},800);renderDots()}
-function renderToday(){const e=S.journal[curDay]||{};$("#day").value=curDay;$("#day").max=todayKey();
+function renderToday(){renderReading();renderBackupNag();const e=S.journal[curDay]||{};$("#day").value=curDay;$("#day").max=todayKey();
  const pi=e.pi??(dayNum(curDay)%PROMPTS.length);$("#prompt").textContent=PROMPTS[pi%PROMPTS.length];
  $("#answer").value=e.answer||"";$("#notes").value=e.notes||"";$("#intent").value=e.intent||"";
  [0,1,2].forEach(i=>$("#g"+i).value=(e.grat||[])[i]||"");
@@ -600,7 +635,7 @@ let libLang="all",libField="all",libQ="";
 const ornament=`<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="32"/><path d="M50 4L60 40L96 50L60 60L50 96L40 60L4 50L40 40Z"/></g></svg>`;
 function progOf(id){const p=S.misc.progress[id];if(!p||!p.n)return 0;return Math.round((p.i+1)/p.n*100)}
 const pagesWord=c=>{const n=Math.max(1,Math.round(c/3200));return "نحو "+n+" صفحة"};
-function renderLib(){const B=window.CATALOG||[];renderNotesList();
+function renderLib(){const B=window.CATALOG||[];renderNotesList();renderOff();
  $("#langF").innerHTML=[["all","الكل ("+B.length+")"],["ar","عربي"],["en","English"],["he","עברית"]].map(([k,l])=>`<button class="chip" data-l="${k}" aria-pressed="${libLang===k}">${l}</button>`).join("");
  const fields=[...new Set(B.filter(b=>libLang==="all"||b.lang===libLang).map(b=>b.field))];if(libField!=="all"&&!fields.includes(libField))libField="all";
  $("#fieldF").innerHTML=["all",...fields].map(f=>`<button class="chip" data-f="${esc(f)}" aria-pressed="${libField===f}">${f==="all"?"كل المجالات":esc(f)}</button>`).join("");
@@ -665,14 +700,14 @@ function openText(id,title,lang,text){const paras=text.split(/\n\n+/);const page
  push();if(!pages.length)pages.push(["…"]);
  const en=lang==="en";const useToc=toc.length>=2;
  R={id,title,lang,pages,toc:useToc?toc:pages.map((x,i)=>[i,(en?"Page ":"صفحة ")+(i+1)])};startReader()}
-function startReader(){const p=S.misc.progress[R.id];R.i=p&&p.i<R.pages.length?p.i:0;$("#rTitle").textContent=R.title;
+function startReader(){const p=S.misc.progress[R.id];R.i=p&&p.i<R.pages.length?p.i:0;R.last=R.i;R.seen=new Set();$("#rTitle").textContent=R.title;
  $("#rToc").innerHTML=R.toc.map(([i,t])=>`<option value="${i}">${esc(t.length>60?t.slice(0,58)+"…":t)}</option>`).join("");$("#reader").hidden=false;document.body.style.overflow="hidden";renderPage()}
-function renderPage(){const pg=R.pages[R.i],en=R.lang==="en",a=$("#rArt");a.dir=en?"ltr":"rtl";a.lang=en?"en":(R.lang==="he"?"he":"ar");a.style.fontSize=S.misc.fs+"px";
+function renderPage(keepTts){if(!keepTts)stopTts();logRead();const pg=R.pages[R.i],en=R.lang==="en",a=$("#rArt");a.dir=en?"ltr":"rtl";a.lang=en?"en":(R.lang==="he"?"he":"ar");a.style.fontSize=S.misc.fs+"px";
  a.innerHTML=pg.map(x=>typeof x==="object"?`<h3>${esc(x.h)}</h3>`:`<p>${esc(x)}</p>`).join("");
  let tv=R.toc[0][0];for(const[i]of R.toc){if(i<=R.i)tv=i;else break}$("#rToc").value=String(tv);
  $("#rPos").textContent=(R.i+1)+" / "+R.pages.length;$("#rPrev").disabled=R.i===0;$("#rNext").textContent=R.i===R.pages.length-1?(en?"Done":"انتهيت"):(en?"Next":"التالي");$("#rPrev").textContent=en?"Back":"السابق";
- $("#rbody").scrollTop=0;S.misc.progress[R.id]={i:R.i,n:R.pages.length};renderMarkUI();later("misc",()=>P.misc(),1500)}
-function closeReader(){$("#reader").hidden=true;document.body.style.overflow="";R=null;renderLib()}
+ if(hl)markHits(hl);readerToolsLabels();$("#rbody").scrollTop=0;S.misc.progress[R.id]={i:R.i,n:R.pages.length,t:Date.now()};renderMarkUI();later("misc",()=>P.misc(),1500)}
+function closeReader(){stopTts();logRead();hl="";$("#rSearch").hidden=true;$("#rRes").hidden=true;$("#quoteBtn").hidden=true;$("#reader").hidden=true;document.body.style.overflow="";R=null;renderLib();renderReading();P.misc()}
 $("#rBack").onclick=closeReader;
 $("#rPrev").onclick=()=>{if(R.i>0){R.i--;renderPage()}};
 $("#rNext").onclick=()=>{if(R.i<R.pages.length-1){R.i++;renderPage()}else{toast("أحسنتِ! أتممتِ القراءة");closeReader()}};
@@ -710,6 +745,61 @@ $("#nbTxt").onclick=()=>{const id=nbId;if(!id)return;const t=(S.notes[id]||{}).t
 function renderNotesList(){const list=Object.entries(S.notes).filter(([,n])=>n&&n.t&&n.t.trim()).sort((a,b)=>b[1].u-a[1].u);
  $("#notesList").innerHTML=list.length?list.map(([id,n])=>`<div class="idea"><b>${esc(bookTitle(id)||n.title)}</b><div class="b">${esc(n.t.length>220?n.t.slice(0,220)+"…":n.t)}</div><div class="acts"><button class="btn soft small" data-nb="${esc(id)}">فتح الدفتر</button><span>${esc(fmtDate(keyOf(new Date(n.u)),{day:"numeric",month:"short"}))}</span></div></div>`).join(""):`<div class="empty">افتحي أي كتاب واضغطي «دفتر» لتكتبي عنه، وستظهر دفاترك هنا.</div>`}
 $("#notesList").onclick=ev=>{const b=ev.target.closest("[data-nb]");if(b)openNotebook(b.dataset.nb)};
+/* ---------- reader tools: search, quotes, listen, translate ---------- */
+const normAr=s=>s.replace(/[ً-ٰٟـ֑-ׇ]/g,"").replace(/[إأآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").toLowerCase();
+let hl="";
+$("#rFind").onclick=()=>{const b=$("#rSearch");b.hidden=!b.hidden;if(!b.hidden)$("#rQ").focus();else{hl="";$("#rRes").hidden=true;renderPage(true)}};
+$("#rQ").onkeydown=ev=>{if(ev.key==="Enter"){ev.preventDefault();doSearch()}};
+$("#rQgo").onclick=()=>doSearch();
+function doSearch(){const q=$("#rQ").value.trim();if(q.length<2){toast("اكتبي حرفين على الأقل");return}const nq=normAr(q),res=[];
+ for(let i=0;i<R.pages.length&&res.length<150;i++){for(const x of R.pages[i]){const t=typeof x==="object"?x.h:x,k=normAr(t).indexOf(nq);if(k>=0){res.push([i,t,k]);break}}}
+ hl=q;$("#rRes").hidden=false;$("#rRes").innerHTML=res.length?`<p class="note" style="margin:4px 0">${res.length>=150?"أكثر من 150":res.length} نتيجة</p>`+res.map(([i,t,k])=>{const s=Math.max(0,k-50);return `<button class="hit" data-p="${i}"><b>صفحة ${i+1}</b> ${esc((s?"…":"")+t.slice(s,s+130))}…</button>`}).join(""):`<p class="note">لا توجد نتائج.</p>`}
+$("#rRes").onclick=ev=>{const b=ev.target.closest("[data-p]");if(!b)return;stopTts();R.i=+b.dataset.p;renderPage();$("#rRes").hidden=true};
+function markHits(q){if(!q)return;const re=new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi"),w=document.createTreeWalker($("#rArt"),NodeFilter.SHOW_TEXT),nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+ for(const n of nodes){const t=n.nodeValue;re.lastIndex=0;if(!re.test(t))continue;re.lastIndex=0;const f=document.createDocumentFragment();let last=0,m;while((m=re.exec(t))){f.append(t.slice(last,m.index));const mk=document.createElement("mark");mk.textContent=m[0];f.append(mk);last=m.index+m[0].length}f.append(t.slice(last));n.replaceWith(f)}
+ const first=$("#rArt mark");if(first)setTimeout(()=>first.scrollIntoView({block:"center"}),30)}
+/* quotes */
+document.addEventListener("selectionchange",()=>{if(!R||$("#reader").hidden)return;const s=getSelection(),t=s?s.toString().trim():"";$("#quoteBtn").hidden=!(t.length>2&&s.rangeCount&&$("#rArt").contains(s.anchorNode))});
+$("#quoteBtn").addEventListener("mousedown",e=>e.preventDefault());
+$("#quoteBtn").onclick=()=>{const t=getSelection().toString().trim();if(!t||!R)return;const n=S.notes[R.id]||{t:""};n.t=(n.t?n.t.replace(/\s*$/,"")+"\n\n":"")+"«"+t+"» (صفحة "+(R.i+1)+")";n.u=Date.now();n.title=R.title;S.notes[R.id]=n;P.note(R.id);try{getSelection().removeAllRanges()}catch(e){}$("#quoteBtn").hidden=true;toast("حُفظ الاقتباس في دفتر الكتاب")};
+/* listen */
+const tts={on:false,rate:1,gen:0};
+const ttsLang=()=>R.lang==="en"?"en-US":R.lang==="he"?"he-IL":"ar-SA";
+function ttsVoice(l){try{const vs=speechSynthesis.getVoices();return vs.find(v=>v.lang===l)||vs.find(v=>v.lang&&v.lang.replace("_","-").startsWith(l.slice(0,2)))}catch(e){return null}}
+function speakPara(i,g){if(!tts.on||g!==tts.gen)return;const ps=[...$("#rArt").querySelectorAll("p,h3")];
+ if(i>=ps.length){if(R.i<R.pages.length-1){R.i++;renderPage(true);setTimeout(()=>speakPara(0,g),250)}else{stopTts();toast("انتهى الكتاب")}return}
+ $$("#rArt .speaking").forEach(p=>p.classList.remove("speaking"));const el=ps[i];el.classList.add("speaking");el.scrollIntoView({block:"center",behavior:"smooth"});tts.para=i;
+ const chunks=(el.textContent.match(/[^.!?؟\n]{1,230}[.!?؟\n]*|[^\s]+/g)||[el.textContent]).map(s=>s.trim()).filter(Boolean);let c=0;
+ const next=()=>{if(!tts.on||g!==tts.gen)return;if(c>=chunks.length){speakPara(i+1,g);return}const u=new SpeechSynthesisUtterance(chunks[c++]);u.lang=ttsLang();const v=ttsVoice(u.lang);if(v)u.voice=v;u.rate=tts.rate;
+  u.onend=next;u.onerror=e=>{if(g!==tts.gen)return;if(e.error==="interrupted"||e.error==="canceled")return;stopTts();toast(R.lang==="ar"?"لا يوجد صوت عربي في جهازك":"تعذّرت القراءة الصوتية")};speechSynthesis.speak(u)};next()}
+function startTts(from){if(!("speechSynthesis" in window)){toast("القراءة الصوتية غير مدعومة في هذا المتصفح");return}tts.on=true;tts.gen++;speechSynthesis.cancel();$("#rListen").setAttribute("aria-pressed","true");$("#rRate").hidden=false;$("#rRate").textContent="×"+tts.rate;const g=tts.gen;setTimeout(()=>speakPara(from||0,g),120)}
+function stopTts(){if(!tts.on)return;tts.on=false;tts.gen++;try{speechSynthesis.cancel()}catch(e){}$("#rListen").setAttribute("aria-pressed","false");$("#rRate").hidden=true;$$("#rArt .speaking").forEach(p=>p.classList.remove("speaking"))}
+$("#rListen").onclick=()=>tts.on?stopTts():startTts(0);
+$("#rRate").onclick=()=>{const rs=[1,1.25,1.5,0.8];tts.rate=rs[(rs.indexOf(tts.rate)+1)%rs.length];$("#rRate").textContent="×"+tts.rate;if(tts.on){const p=tts.para||0;stopTts();startTts(p)}};
+/* translate / copy */
+const pageText=()=>R.pages[R.i].map(x=>typeof x==="object"?x.h:x).join("\n\n");
+async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){try{const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();const ok=document.execCommand("copy");ta.remove();return ok}catch(e2){return false}}}
+let trBusy=false;
+$("#rTrans").onclick=async()=>{if(!R)return;const canTr=sampleFn&&R.lang!=="ar";
+ if(!canTr){toast(await copyText(pageText())?"نُسخت الصفحة، الصقيها في أداة الترجمة أو في دفترك":"تعذّر النسخ");return}
+ if(trBusy)return;trBusy=true;const box=$("#rTr");box.hidden=false;box.textContent="جارٍ ترجمة الصفحة...";box.scrollIntoView({block:"nearest"});
+ const src=pageText().slice(0,7000),lang=R.lang==="he"?"العبرية":"الإنجليزية";
+ try{const r=await sampleFn(`ترجم النص التالي من ${lang} إلى العربية الفصحى ترجمة دقيقة وأمينة. لا تحذف ولا تضف ولا تعلّق، واحتفظ بتقسيم الفقرات والعناوين. أعد الترجمة فقط بلا أي مقدمة.\n\n${src}`,{modelTier:"default",onText:({text})=>{box.textContent=text}});box.textContent=r.text}
+ catch(e){box.textContent=e&&e.code==="rate_limited"?"الطلبات كثيرة الآن، جربي بعد قليل.":"تعذّرت الترجمة الآن."}finally{trBusy=false}};
+function readerToolsLabels(){const canTr=sampleFn&&R&&R.lang!=="ar";$("#rTransL").textContent=canTr?"ترجمي":"نسخ الصفحة";$("#rTr").hidden=true;$("#rTr").textContent=""}
+/* ---------- reading log, today shelf ---------- */
+function logRead(){if(!R)return;R.seen=R.seen||new Set();if(R.last!=null&&R.last!==R.i&&!R.seen.has(R.last)){R.seen.add(R.last);const L=S.misc.readLog=S.misc.readLog||{},k=todayKey();L[k]=(L[k]||0)+1;const keys=Object.keys(L).sort();while(keys.length>90)delete L[keys.shift()]}R.last=R.i}
+function readStreak(){const L=S.misc.readLog||{},g=S.misc.readGoal||10;let k=todayKey();if((L[k]||0)<g)k=addDays(k,-1);let s=0;while((L[k]||0)>=g){s++;k=addDays(k,-1)}return s}
+function renderReading(){const L=S.misc.readLog||{},g=S.misc.readGoal||10,n=L[todayKey()]||0,st=readStreak();
+ $("#readBar").style.width=Math.min(100,n/g*100)+"%";$("#readTxt").textContent=n>=g?`أحسنتِ! قرأتِ ${n} صفحة اليوم وحققتِ هدفك.`:`قرأتِ ${n} من ${g} صفحات اليوم.`;$("#readStreak").textContent=st?`${st} ${st===1?"يوم":"أيام"} متتالية`:"";$("#readGoal").value=String(g);
+ const C=window.CATALOG||[];const rec=Object.entries(S.misc.progress||{}).filter(([id,p])=>p&&p.t&&(C.find(c=>c.id===id)||S.books[id])).sort((a,b)=>b[1].t-a[1].t).slice(0,3);
+ $("#shelf").innerHTML=rec.length?rec.map(([id,p])=>{const c=C.find(x=>x.id===id),t=c?c.title:S.books[id].title,col=c?c.color:"#5d3157";return `<button class="shelfb" data-sb="${esc(id)}"><span class="sc" style="background:${esc(col)}"></span><span><b>${esc(t)}</b><small>صفحة ${p.i+1} من ${p.n}</small></span></button>`}).join(""):`<p class="note" style="margin:0">افتحي كتابًا من المكتبة وسيظهر هنا لتكملي منه.</p>`}
+$("#readGoal").onchange=ev=>{S.misc.readGoal=+ev.target.value;P.misc();renderReading()};
+$("#shelf").onclick=ev=>{const b=ev.target.closest("[data-sb]");if(!b)return;const id=b.dataset.sb;if(S.books[id])openMine(id);else openCat(id)};
+/* ---------- backup reminder & storage ---------- */
+function hasAnyData(){return Object.keys(S.journal).length+Object.keys(S.ideas).length+Object.keys(S.notes||{}).length>0}
+function renderBackupNag(){const last=S.misc.lastBackup||0,show=mode==="local"&&hasAnyData()&&Date.now()-last>7*864e5;$("#bkNag").hidden=!show;if(show)$("#bkNagT").textContent=last?"مرّ أكثر من أسبوع على آخر نسخة احتياطية لكتاباتك.":"لم تنزّلي نسخة احتياطية لكتاباتك بعد."}
+$("#bkNagBtn").onclick=()=>$("#exportBtn").click();
 /* ---------- IDEAS ---------- */
 let iType="فكرة",iFilt="all",editing=null;
 function renderComposerTypes(){$("#iTypes").innerHTML=ITYPES.map(t=>`<button class="chip" data-t="${t}" aria-pressed="${iType===t}">${t}</button>`).join("")}
@@ -921,14 +1011,32 @@ ${ids.join("\n")||"لا توجد"}`;
 /* backup */
 let dl=null;
 function stamp(){return todayKey()}
-$("#exportBtn").onclick=async()=>{const data=JSON.stringify({app:"sakina",v:1,at:new Date().toISOString(),journal:S.journal,ideas:S.ideas,misc:S.misc,notes:S.notes},null,1);
- if(dl||!IN_CLAUDE){await saveFile("sakina-backup-"+stamp()+".json",data);return}
+$("#exportBtn").onclick=async()=>{const data=JSON.stringify({app:"sakina",v:2,at:new Date().toISOString(),journal:S.journal,ideas:S.ideas,misc:S.misc,notes:S.notes,art:S.art},null,1);
+ if(dl||!IN_CLAUDE){if(await saveFile("sakina-backup-"+stamp()+".json",data)){S.misc.lastBackup=Date.now();P.misc();renderBackupNag()}return}
  try{await navigator.clipboard.writeText(data);toast("نُسخت البيانات، الصقيها في ملف واحفظيه")}catch(e){toast("تعذّر التنزيل في هذا العرض")}};
 $("#importFile").onchange=async ev=>{const f=ev.target.files[0];ev.target.value="";if(!f)return;try{const d=JSON.parse(await f.text());if(d.app!=="mirati"&&d.app!=="sakina")throw 0;
  if(!await ask("دمج النسخة مع بياناتك الحالية؟ الأيام والأفكار المتطابقة ستُستبدل بما في النسخة.","دمج"))return;
  for(const[k,v]of Object.entries(d.journal||{})){S.journal[k]=v;P.journal(k)}for(const[k,v]of Object.entries(d.ideas||{})){S.ideas[k]=v;P.idea(k)}
- if(d.misc){S.misc=Object.assign(S.misc,d.misc);P.misc()}for(const[k,v]of Object.entries(d.notes||{})){S.notes[k]=v;P.note(k)}renderToday();renderSelf();toast("تم الاستيراد")}catch(e){toast("الملف غير صالح")}};
+ if(d.misc){S.misc=Object.assign(S.misc,d.misc);P.misc()}for(const[k,v]of Object.entries(d.notes||{})){S.notes[k]=v;P.note(k)}for(const[k,v]of Object.entries(d.art||{})){if(v&&typeof v.img==="string"&&v.img.startsWith("data:image/")){S.art[k]=v;P.art(k)}}renderToday();renderSelf();toast("تم الاستيراد")}catch(e){toast("الملف غير صالح")}};
 
+/* ---------- offline app (GitHub version) ---------- */
+let offSet=new Set(),installEv=null;
+async function refreshOff(){if(IN_CLAUDE||!("caches" in window))return;try{const c=await caches.open("sakina-books");const ks=await c.keys();offSet=new Set(ks.map(r=>decodeURIComponent(new URL(r.url).pathname.split("/").pop()).replace(/\.txt$/,"")))}catch(e){}renderOff()}
+function renderOff(){if(IN_CLAUDE||!("caches" in window))return;const C=(window.CATALOG||[]).filter(b=>!b.local),n=C.filter(b=>offSet.has(b.id)).length;$("#offCard").hidden=false;
+ $("#offStat").textContent=n===C.length?"كل الكتب محفوظة على هذا الجهاز ✓":`محفوظ على الجهاز: ${n} من ${C.length} كتابًا. كل كتاب تفتحينه يُحفظ تلقائيًا.`;$("#offAll").hidden=n===C.length}
+$("#offAll").onclick=async()=>{if(!await ask("حفظ كل الكتب على هذا الجهاز للقراءة بلا إنترنت؟ الحجم نحو 160 ميجابايت، ويُفضّل استخدام واي فاي.","احفظيها"))return;
+ try{if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist()}catch(e){}
+ const c=await caches.open("sakina-books"),C=(window.CATALOG||[]).filter(b=>!b.local&&!offSet.has(b.id));let n=0,fail=0;$("#offAll").disabled=true;
+ for(const b of C){try{const r=await fetch(b.file);if(r.ok){await c.put(b.file,r.clone());offSet.add(b.id)}else fail++}catch(e){fail++}n++;$("#offStat").textContent=`جارٍ الحفظ: ${n} من ${C.length}...`}
+ $("#offAll").disabled=false;renderOff();toast(fail?`حُفظت الكتب، وتعذّر حفظ ${fail} منها`:"حُفظت كل الكتب للقراءة بلا إنترنت")};
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEv=e;$("#installBtn").hidden=false});
+$("#installBtn").onclick=async()=>{if(!installEv)return;installEv.prompt();try{await installEv.userChoice}catch(e){}installEv=null;$("#installBtn").hidden=true};
+addEventListener("offline",()=>toast("أنتِ بلا إنترنت الآن، والصفحة تعمل كالمعتاد"));
+if(!IN_CLAUDE&&"serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){
+ const l=document.createElement("link");l.rel="manifest";l.href="manifest.webmanifest";document.head.appendChild(l);
+ const a=document.createElement("link");a.rel="apple-touch-icon";a.href="icons/icon-192.png";document.head.appendChild(a);
+ navigator.serviceWorker.register("sw.js").then(()=>refreshOff()).catch(e=>console.warn(e));
+ try{if(navigator.storage&&navigator.storage.persisted)navigator.storage.persisted().then(p=>{if(!p&&hasAnyData())navigator.storage.persist()})}catch(e){}}
 /* ---------- boot ---------- */
 loadLocal();refreshHave();renderHero();renderToday();renderComposerTypes();show(location.hash.slice(1)||"today");setSync();
 setInterval(()=>{if(todayKey()!==renderHero.k){renderHero.k=todayKey();renderHero()}},60000);renderHero.k=todayKey();
