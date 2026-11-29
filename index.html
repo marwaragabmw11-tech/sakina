@@ -227,6 +227,7 @@ svg text{paint-order:stroke;stroke:var(--card);stroke-width:4px}
 #rbody h3{font-family:"IBM Plex Sans Arabic",sans-serif;margin:26px 0 12px;font-size:1.1em}
 .sec{margin-top:26px}
 .sec>h2{margin-bottom:12px}
+#rArt h4.rsub{font-size:1.02em;margin:1.3em 0 .4em;color:var(--accent,#0f6b5c)}
 </style>
 </head>
 <body>
@@ -697,7 +698,7 @@ async function openCat(id){const b=(window.CATALOG||[]).find(x=>x.id===id);if(!b
 async function openMine(id){const m=S.books[id];if(!m)return;toast("جارٍ فتح الكتاب...");try{openText(id,m.title,m.lang,await P.text(id))}catch(e){console.warn(e);toast("تعذّر فتح الكتاب")}}
 function openText(id,title,lang,text){const paras=text.split(/\n\n+/);const pages=[],toc=[];let cur=[],len=0;
  const push=()=>{if(cur.length){pages.push(cur);cur=[];len=0}};
- for(const p of paras){if(p.startsWith("## ")){const h=p.slice(3).trim();if(len>900)push();if(!cur.length)toc.push([pages.length,h]);cur.push({h});continue}
+ for(const p of paras){if(p.startsWith("### ")){cur.push({h:p.slice(4).trim(),s:1});len+=40;continue}if(p.startsWith("## ")){const h=p.slice(3).trim();if(len>900)push();if(!cur.length||id.startsWith("book_"))toc.push([pages.length,h]);cur.push({h});continue}
   cur.push(p);len+=p.length;if(len>3200)push()}
  push();if(!pages.length)pages.push(["…"]);
  const en=lang==="en";const useToc=toc.length>=2;
@@ -705,7 +706,7 @@ function openText(id,title,lang,text){const paras=text.split(/\n\n+/);const page
 function startReader(){const p=S.misc.progress[R.id];R.i=p&&p.i<R.pages.length?p.i:0;R.last=R.i;R.seen=new Set();$("#rTitle").textContent=R.title;
  $("#rToc").innerHTML=R.toc.map(([i,t])=>`<option value="${i}">${esc(t.length>60?t.slice(0,58)+"…":t)}</option>`).join("");$("#reader").hidden=false;document.body.style.overflow="hidden";renderPage()}
 function renderPage(keepTts){if(!keepTts)stopTts();logRead();const pg=R.pages[R.i],en=R.lang==="en",a=$("#rArt");a.dir=en?"ltr":"rtl";a.lang=en?"en":(R.lang==="he"?"he":"ar");a.style.fontSize=S.misc.fs+"px";
- a.innerHTML=pg.map(x=>typeof x==="object"?`<h3>${esc(x.h)}</h3>`:`<p>${esc(x)}</p>`).join("");
+ a.innerHTML=pg.map(x=>typeof x==="object"?(x.s?`<h4 class="rsub">${esc(x.h)}</h4>`:`<h3>${esc(x.h)}</h3>`):`<p>${esc(x)}</p>`).join("");
  let tv=R.toc[0][0];for(const[i]of R.toc){if(i<=R.i)tv=i;else break}$("#rToc").value=String(tv);
  $("#rPos").textContent=(R.i+1)+" / "+R.pages.length;$("#rPrev").disabled=R.i===0;$("#rNext").textContent=R.i===R.pages.length-1?(en?"Done":"انتهيت"):(en?"Next":"التالي");$("#rPrev").textContent=en?"Back":"السابق";
  if(hl)markHits(hl);readerToolsLabels();$("#rbody").scrollTop=0;S.misc.progress[R.id]={i:R.i,n:R.pages.length,t:Date.now()};renderMarkUI();later("misc",()=>P.misc(),1500)}
@@ -868,6 +869,7 @@ const PALETTE=["#1d1d1d","#ffffff","#e2574c","#f28c38","#f6c445","#8bc34a","#2e9
 let tool="brush",color="#e2574c",bsize=14,curPage=null,barrier=null,undoS=[],redoS=[],drawing=false,last=null,dirty=false,studioReady=false,jspdfP=null;
 const svgCache={};
 async function pageImg(id){const m=(window.COLORING||[]).find(x=>x.id===id);if(!m)throw new Error("nopage");
+ if(/\.png$/.test(m.file)){const img=new Image();await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src=m.file});return img}
  if(!svgCache[id]){const r=await fetch(m.file);if(!r.ok)throw new Error(r.status);svgCache[id]=await r.text()}
  const url=URL.createObjectURL(new Blob([svgCache[id]],{type:"image/svg+xml"}));const img=new Image();
  await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src=url});setTimeout(()=>URL.revokeObjectURL(url),1000);return img}
@@ -922,7 +924,7 @@ $("#dlAll").onclick=async()=>{const L=(window.COLORING||[]).filter(m=>cbCat==="a
 $("#saveArt").onclick=()=>{const c=composite(600);let q=.85,url=c.toDataURL("image/jpeg",q);while(url.length>230000&&q>.35){q-=.1;url=c.toDataURL("image/jpeg",q)}
  const id="a"+uid();S.art[id]={id,d:Date.now(),page:curPage,img:url};const ok=P.art(id);if(ok===false){delete S.art[id];toast("مساحة الجهاز ممتلئة، احذفي بعض اللوحات");return}dirty=false;renderGallery();toast("حُفظت في لوحاتي")};
 let cbCat="all";
-function renderPages(){const L=window.COLORING||[],cats=[...new Set(L.map(m=>m.cat))];$("#cbCount").textContent=L.length+" رسمة أصلية في "+cats.length+" أقسام. اضغطي «اطبعي» لتنزيل الرسمة ملف PDF بمقاس A4.";
+function renderPages(){const L=window.COLORING||[],cats=[...new Set(L.map(m=>m.cat))];const oc=L.filter(m=>m.src).length;$("#cbCount").textContent=L.length+" رسمة في "+cats.length+" أقسام: "+(L.length-oc)+" صممتها لكِ، و"+oc+" مختارة من مكتبة OpenClipart العامة (CC0). اضغطي «اطبعي» لتنزيل الرسمة ملف PDF بمقاس A4.";
  $("#cbCats").innerHTML=["all",...cats].map(c=>`<button class="chip" data-c="${esc(c)}" aria-pressed="${cbCat===c}">${c==="all"?"الكل":esc(c)}</button>`).join("");
  const list=L.filter(m=>cbCat==="all"||m.cat===cbCat);$("#dlAll").textContent=cbCat==="all"?"تنزيل الكتاب كاملًا للطباعة (PDF)":"تنزيل قسم «"+cbCat+"» (PDF)";
  $("#pages").innerHTML=list.map(m=>`<div class="pg"><img src="${esc(m.file)}" alt="${esc(m.title)}" loading="lazy"><b>${esc(m.title)}</b><div class="row"><button class="btn small" data-open="${esc(m.id)}">لوّني</button><button class="btn ghost small" data-print="${esc(m.id)}">اطبعي</button></div></div>`).join("")}
