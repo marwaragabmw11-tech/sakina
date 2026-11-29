@@ -350,7 +350,13 @@ svg text{paint-order:stroke;stroke:var(--card);stroke-width:4px}
 <section class="view" id="v-studio" hidden>
   <div class="band"><div class="wrap">
     <h2>مرسمي</h2>
-    <p class="hint">ارسمي على ورقة بيضاء، أو اختاري صفحة تلوين من الأسفل ولوّنيها بالفرشاة أو بالدلو، ثم احفظيها أو نزّليها للطباعة.</p>
+    <p class="hint">كتاب تلوين كامل: اطبعي أي رسمة على ورق A4، أو لوّنيها هنا على الشاشة بالفرشاة والدلو، أو ارسمي على ورقة بيضاء.</p>
+    <div class="card tint" id="cbook">
+      <div class="libtop" style="margin-bottom:8px"><div><h2 style="font-size:22px">كتاب التلوين</h2><p class="hint" style="margin:4px 0 0" id="cbCount"></p></div><button class="btn" id="dlAll">تنزيل الكتاب كاملًا للطباعة (PDF)</button></div>
+      <div class="chips scrollx" id="cbCats" style="margin-bottom:14px"></div>
+      <div class="pages" id="pages"></div>
+    </div>
+    <h2 class="sec" style="margin-bottom:12px">ارسمي ولوّني هنا</h2>
     <div class="studio">
       <div class="tools card">
         <div class="tbar" id="toolBtns">
@@ -368,10 +374,6 @@ svg text{paint-order:stroke;stroke:var(--card);stroke-width:4px}
         <div class="row" style="justify-content:center"><button class="btn small" id="saveArt">حفظ في لوحاتي</button><button class="btn ghost small" id="dlPng">تنزيل صورة</button><button class="btn ghost small" id="dlPdf">PDF للطباعة</button></div>
         <div class="row" style="justify-content:center;margin-top:8px"><button class="btn soft small" id="newBlank">ورقة بيضاء</button><button class="btn danger small" id="clearCv">مسح الألوان</button></div>
       </div>
-    </div>
-    <div class="sec">
-      <div class="libtop"><div><h2>صفحات التلوين</h2><p class="hint" style="margin:4px 0 0">16 رسمة أصلية: ماندالا، زخارف إسلامية، فانوس، مسجد، زهور، حيوانات وغيرها.</p></div><button class="btn soft" id="dlAll">كل الصفحات للطباعة (PDF)</button></div>
-      <div class="pages" id="pages"></div>
     </div>
     <div class="sec"><h2>لوحاتي</h2><div class="pages" id="gallery"></div></div>
   </div></div>
@@ -916,10 +918,15 @@ async function pdfFrom(canvases,name){try{await loadJsPDF()}catch(e){toast("تع
 async function blankCanvas(id,w){const img=await pageImg(id);const c=document.createElement("canvas");c.width=w;c.height=Math.round(w*CH/CW);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);return c}
 $("#dlPng").onclick=async()=>{const b=await toBlob(composite(1600),"image/png");if(b)saveFile("lawha-"+todayKey()+".png",b)};
 $("#dlPdf").onclick=()=>pdfFrom([composite(1600)],"lawha-"+todayKey()+".pdf");
-$("#dlAll").onclick=async()=>{toast("جارٍ تجهيز الصفحات...");try{const cs=[];for(const m of window.COLORING||[])cs.push(await blankCanvas(m.id,1240));await pdfFrom(cs,"safahat-talwin-sakina.pdf")}catch(e){console.warn(e);toast("تعذّر تجهيز الملف")}};
+$("#dlAll").onclick=async()=>{const L=(window.COLORING||[]).filter(m=>cbCat==="all"||m.cat===cbCat);toast("جارٍ تجهيز "+L.length+" صفحة...");try{const cs=[];for(const m of L)cs.push(await blankCanvas(m.id,1240));await pdfFrom(cs,"kitab-talwin-sakina.pdf")}catch(e){console.warn(e);toast("تعذّر تجهيز الملف")}};
 $("#saveArt").onclick=()=>{const c=composite(600);let q=.85,url=c.toDataURL("image/jpeg",q);while(url.length>230000&&q>.35){q-=.1;url=c.toDataURL("image/jpeg",q)}
  const id="a"+uid();S.art[id]={id,d:Date.now(),page:curPage,img:url};const ok=P.art(id);if(ok===false){delete S.art[id];toast("مساحة الجهاز ممتلئة، احذفي بعض اللوحات");return}dirty=false;renderGallery();toast("حُفظت في لوحاتي")};
-function renderPages(){$("#pages").innerHTML=(window.COLORING||[]).map(m=>`<div class="pg"><img src="${esc(m.file)}" alt="${esc(m.title)}" loading="lazy"><b>${esc(m.title)}</b><div class="row"><button class="btn small" data-open="${esc(m.id)}">لوّني</button><button class="btn ghost small" data-print="${esc(m.id)}">اطبعي</button></div></div>`).join("")}
+let cbCat="all";
+function renderPages(){const L=window.COLORING||[],cats=[...new Set(L.map(m=>m.cat))];$("#cbCount").textContent=L.length+" رسمة أصلية في "+cats.length+" أقسام. اضغطي «اطبعي» لتنزيل الرسمة ملف PDF بمقاس A4.";
+ $("#cbCats").innerHTML=["all",...cats].map(c=>`<button class="chip" data-c="${esc(c)}" aria-pressed="${cbCat===c}">${c==="all"?"الكل":esc(c)}</button>`).join("");
+ const list=L.filter(m=>cbCat==="all"||m.cat===cbCat);$("#dlAll").textContent=cbCat==="all"?"تنزيل الكتاب كاملًا للطباعة (PDF)":"تنزيل قسم «"+cbCat+"» (PDF)";
+ $("#pages").innerHTML=list.map(m=>`<div class="pg"><img src="${esc(m.file)}" alt="${esc(m.title)}" loading="lazy"><b>${esc(m.title)}</b><div class="row"><button class="btn small" data-open="${esc(m.id)}">لوّني</button><button class="btn ghost small" data-print="${esc(m.id)}">اطبعي</button></div></div>`).join("")}
+$("#cbCats").onclick=ev=>{const b=ev.target.closest("[data-c]");if(b){cbCat=b.dataset.c;renderPages()}};
 $("#pages").onclick=async ev=>{const o=ev.target.closest("[data-open]"),pr=ev.target.closest("[data-print]");if(o)openPage(o.dataset.open);
  if(pr){const m=COLORING.find(x=>x.id===pr.dataset.print);try{await pdfFrom([await blankCanvas(m.id,1240)],m.id+".pdf")}catch(e){toast("تعذّر تجهيز الصفحة")}}};
 function renderGallery(){const list=Object.values(S.art).sort((a,b)=>b.d-a.d);
