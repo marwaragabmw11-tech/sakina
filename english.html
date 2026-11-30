@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4a2545">
+<title>ألعاب الإنجليزية — سكينة</title>
+<style>
+:root{--bg:#faf6f9;--card:#fff;--ink:#2b1a29;--mut:#7a6578;--acc:#4a2545;--on:#fff;--ok:#2e7d52;--bad:#b3392f;--line:#e6d9e3;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#1a1119;--card:#2a1c29;--ink:#f3e8f1;--mut:#b9a3b6;--acc:#d9a7d2;--on:#2b1a29;--ok:#5fbf8a;--bad:#ef7f74;--line:#43304a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,"Segoe UI",Tahoma,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--acc);color:var(--on)}
+header h1{margin:0;font-size:1.15rem}header a{color:inherit;text-decoration:none;font-size:.9rem;opacity:.85}
+main{max-width:640px;margin:0 auto;padding:14px 14px 40px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;font:inherit;cursor:pointer}
+.chip small{color:var(--mut);margin-inline-start:6px}
+.chip.on{background:var(--acc);color:var(--on);border-color:var(--acc)}.chip.on small{color:inherit;opacity:.8}
+.stat{color:var(--mut);font-size:.9rem;margin:6px 0 12px;text-align:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.col{display:flex;flex-direction:column;gap:10px}
+.opt{min-height:50px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px;font:inherit;cursor:pointer;width:100%;text-align:center}
+.opt.en{font-weight:600}
+.opt.sel{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
+.opt.done{border-color:var(--ok);color:var(--ok);opacity:.55;pointer-events:none}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card))}
+.opt.bad{border-color:var(--bad);animation:sh .3s}
+.opt.go{background:var(--acc);color:var(--on);border-color:var(--acc);margin-top:14px}
+.opt:disabled{cursor:default}
+.sent{font-size:1.3rem;font-weight:600;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 12px;margin:0 0 14px}
+.ar{text-align:center;color:var(--mut);margin:14px 0 0}
+.msg{text-align:center;color:var(--mut);padding:30px 10px}
+#area .col .opt,#area>.opt{display:block}
+#area>.opt.en{margin-bottom:10px}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+</style>
+</head>
+<body>
+<header><a href="./">→ سكينة</a><h1>ألعاب الإنجليزية</h1></header>
+<main>
+  <div id="levels" class="chips"></div>
+  <div id="games" class="chips"></div>
+  <div id="area"><p class="msg">جارٍ تحميل الكلمات…</p></div>
+</main>
+<script>
+const DATA_DIR='english-data/', LEVELS=['A2','B1','B2','C1'];
+const DB={};LEVELS.forEach(l=>DB[l]={words:[],sentences:[]});
+let level='A2',game='match';
+const $=s=>document.querySelector(s);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const mk=(t,c)=>{const b=document.createElement('button');b.className='opt '+(c||'');b.textContent=t;return b};
+
+async function get(u,json){try{const r=await fetch(u);if(!r.ok)return null;return json?await r.json():await r.text()}catch(e){return null}}
+const lines=t=>t.split(/\r?\n/).map(x=>x.trim()).filter(Boolean).map(x=>x.split('|').map(y=>y.trim()));
+
+async function load(){
+  const j=await get(DATA_DIR+'english_games_data.json',true);
+  if(j)for(const l of LEVELS){
+    ((j[l]||{}).words||[]).forEach(w=>DB[l].words.push({en:w.en,ar:w.ar}));
+    ((j[l]||{}).sentences||[]).forEach(s=>DB[l].sentences.push({en:s.en,ar:s.ar,answer:s.answer,options:s.options}));
+  }
+  for(const l of LEVELS)for(let n=1;n<=40;n++){
+    const w=await get(`${DATA_DIR}${l}_words_batch${n}.txt`);
+    const s=await get(`${DATA_DIR}${l}_sentences_batch${n}.txt`);
+    if(w===null&&s===null)break;
+    if(w)lines(w).forEach(p=>p.length>=2&&DB[l].words.push({en:p[0],ar:p[1]}));
+    if(s)lines(s).forEach(p=>p.length>=6&&DB[l].sentences.push({en:p[0],answer:p[1],options:[p[1],p[2],p[3],p[4]],ar:p[5]}));
+  }
+  for(const l of LEVELS){ // إزالة التكرار
+    DB[l].words=[...new Map(DB[l].words.map(w=>[w.en.toLowerCase(),w])).values()];
+    DB[l].sentences=[...new Map(DB[l].sentences.map(s=>[s.en,s])).values()];
+  }
+  const first=LEVELS.find(l=>DB[l].words.length);if(first)level=first;
+  render();
+}
+
+function render(){
+  $('#levels').replaceChildren(...LEVELS.map(l=>{
+    const b=document.createElement('button');b.className='chip'+(l===level?' on':'');
+    b.innerHTML=`${l}<small>${DB[l].words.length} كلمة · ${DB[l].sentences.length} جملة</small>`;
+    b.onclick=()=>{level=l;render()};return b}));
+  $('#games').replaceChildren(...[['match','مطابقة الكلمات'],['sent','أكمل الجملة']].map(([k,t])=>{
+    const b=document.createElement('button');b.className='chip'+(k===game?' on':'');b.textContent=t;
+    b.onclick=()=>{game=k;render()};return b}));
+  (game==='match'?gameMatch:gameSent)();
+}
+
+function noData(){$('#area').innerHTML='<p class="msg">لا توجد بيانات كافية لهذا المستوى بعد.<br>ضعي ملفات البيانات في مجلد <b dir="ltr">english-data/</b> بجوار هذه الصفحة.</p>'}
+
+function gameMatch(){
+  const ws=DB[level].words;if(ws.length<6)return noData();
+  const box=$('#area');let ok=0,bad=0,round=0;
+  function next(){
+    round++;box.replaceChildren();
+    const set=shuffle(ws).slice(0,6);
+    const st=document.createElement('div');st.className='stat';
+    const upd=()=>st.textContent=`الجولة ${round} · ✓ ${ok} · ✗ ${bad}`;upd();
+    const grid=document.createElement('div');grid.className='grid2';
+    const L=document.createElement('div'),R=document.createElement('div');L.className=R.className='col';
+    grid.append(L,R);box.append(st,grid);
+    let sel=null,left=set.length;
+    function pick(b,w,side){
+      if(!sel||sel.side===side){if(sel)sel.b.classList.remove('sel');sel={b,w,side};b.classList.add('sel');return}
+      if(sel.w===w){
+        ok++;sel.b.classList.replace('sel','done');b.classList.add('done');sel=null;left--;upd();
+        if(!left){const n=mk('الجولة التالية ←','go');n.onclick=next;box.append(n)}
+      }else{
+        bad++;const a=sel.b;a.classList.remove('sel');sel=null;
+        [a,b].forEach(x=>x.classList.add('bad'));setTimeout(()=>[a,b].forEach(x=>x.classList.remove('bad')),400);upd();
+      }
+    }
+    shuffle(set).forEach(w=>{const b=mk(w.en,'en');b.dir='ltr';b.onclick=()=>pick(b,w,'en');L.append(b)});
+    shuffle(set).forEach(w=>{const b=mk(w.ar);b.onclick=()=>pick(b,w,'ar');R.append(b)});
+  }
+  next();
+}
+
+function gameSent(){
+  const ss=DB[level].sentences;if(!ss.length)return noData();
+  const box=$('#area');let ok=0,bad=0,q=0,last=null;
+  function next(){
+    q++;box.replaceChildren();
+    let s;do{s=ss[Math.random()*ss.length|0]}while(ss.length>1&&s===last);last=s;
+    const st=document.createElement('div');st.className='stat';
+    const upd=()=>st.textContent=`السؤال ${q} · ✓ ${ok} · ✗ ${bad}`;upd();
+    const p=document.createElement('p');p.className='sent';p.dir='ltr';p.textContent=s.en.replace('___','_____');
+    box.append(st,p);
+    shuffle(s.options).forEach(o=>{
+      const b=mk(o,'en');b.dir='ltr';
+      b.onclick=()=>{
+        box.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.textContent===s.answer)x.classList.add('right')});
+        if(o===s.answer)ok++;else{bad++;b.classList.add('bad')}
+        upd();p.textContent=s.en.replace('___',s.answer);
+        const fb=document.createElement('p');fb.className='ar';fb.textContent=s.ar;
+        const n=mk('التالي ←','go');n.onclick=next;box.append(fb,n);
+      };
+      box.append(b);
+    });
+  }
+  next();
+}
+load();
+</script>
+</body>
+</html>
