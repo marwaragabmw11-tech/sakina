@@ -1,0 +1,440 @@
+accept|يقبل
+agree|يوافق
+allow|يسمح
+apologise|يعتذر
+appear|يظهر
+bake|يخبز
+belong|ينتمي
+blow|ينفخ
+boil|يغلي
+break|يكسر
+breathe|يتنفس
+burn|يحرق
+call|يتصل / ينادي
+cancel|يلغي
+celebrate|يحتفل
+chat|يدردش
+check|يتحقق
+compare|يقارن
+complain|يشتكي
+continue|يستمر
+copy|ينسخ
+cover|يغطي
+crash|يصطدم
+create|يبتكر / ينشئ
+cry|يبكي
+deliver|يوصّل
+describe|يصف
+destroy|يدمّر
+die|يموت
+discover|يكتشف
+discuss|يناقش
+dive|يغوص
+download|يحمّل
+dream|يحلم
+dry|يجفّف
+earn|يكسب
+employ|يوظّف
+end|ينتهي
+enter|يدخل
+escape|يهرب
+exchange|يتبادل
+exercise|يتمرّن
+expect|يتوقع
+fail|يفشل
+fit|يناسب
+fly|يطير
+fold|يطوي
+gather|يجتمع
+hide|يختبئ
+hit|يضرب
+hold|يمسك
+hug|يعانق
+hunt|يصطاد
+imagine|يتخيل
+introduce|يقدّم / يعرّف
+invent|يخترع
+lead|يقود / يتزعم
+lift|يرفع
+listen|يستمع
+live|يعيش
+lock|يقفل
+look|ينظر
+mean|يعني
+measure|يقيس
+mix|يخلط
+notice|يلاحظ
+obey|يطيع
+offer|يعرض
+order|يطلب
+pack|يحزم
+paint|يرسم بالألوان
+pass|يمرّ / ينجح
+pick|يقطف / يلتقط
+pour|يصبّ
+pray|يصلي
+press|يضغط
+promise|يعد
+protect|يحمي
+pull|يسحب
+reach|يصل إلى
+reply|يردّ
+rest|يرتاح
+ride|يركب
+ring|يرنّ
+rise|يرتفع
+roll|يتدحرج
+rub|يفرك
+run|يركض
+sail|يبحر
+search|يبحث
+seem|يبدو
+sell|يبيع
+serve|يخدم / يقدّم الطعام
+shake|يهزّ
+shine|يلمع
+show|يُري / يعرض
+shut|يغلق
+sit|يجلس
+slide|ينزلق
+smell|يشمّ
+solve|يحلّ
+stand|يقف
+steal|يسرق
+stop|يتوقف
+surprise|يفاجئ
+taste|يتذوق
+thank|يشكر
+touch|يلمس
+trust|يثق
+wake|يستيقظ
+wave|يلوّح
+wish|يتمنى
+accident|حادث
+advice|نصيحة
+adult|بالغ
+alarm|منبّه
+ambulance|سيارة إسعاف
+ankle|كاحل
+apple|تفاحة
+appointment|موعد
+area|منطقة
+art|فن
+artist|فنان
+baby|طفل رضيع
+back|ظهر
+bakery|مخبز
+balcony|شرفة
+banana|موز
+basket|سلة
+battery|بطارية
+beard|لحية
+bell|جرس
+belt|حزام
+bill|فاتورة
+biscuit|بسكويت
+blanket|بطانية
+blood|دم
+boot|جزمة
+border|حدود
+boss|رئيس العمل
+bowl|وعاء
+brain|دماغ
+branch|فرع / غصن
+brush|فرشاة
+bucket|دلو
+button|زر
+cabbage|ملفوف
+candle|شمعة
+card|بطاقة
+carpet|سجادة
+castle|قلعة
+cave|كهف
+ceiling|سقف
+centre|مركز
+chair|كرسي
+chance|فرصة / احتمال
+cheek|خد
+chest|صدر
+chocolate|شوكولاتة
+cinema|سينما
+circle|دائرة
+coin|عملة معدنية
+colour|لون
+corner|زاوية
+cotton|قطن
+crowd|حشد
+cup|فنجان
+curtain|ستارة
+danger|خطر
+date|تاريخ
+dentist|طبيب أسنان
+dictionary|قاموس
+diet|نظام غذائي
+dish|طبق طعام
+distance|مسافة
+drawer|درج
+drink|مشروب
+engineer|مهندس
+entrance|مدخل
+envelope|مغلف
+exit|مخرج
+fan|مروحة / معجب
+fence|سياج
+fire|نار
+flag|علم
+flight|رحلة طيران
+fork|شوكة
+fridge|ثلاجة
+furniture|أثاث
+gate|بوابة
+goal|هدف
+gold|ذهب
+grass|عشب
+guest|ضيف
+guide|مرشد
+gym|نادٍ رياضي
+hall|قاعة
+hammer|مطرقة
+headache|صداع
+helmet|خوذة
+hobby|هواية
+hole|حفرة
+honey|عسل
+hour|ساعة زمنية
+idea|فكرة
+insect|حشرة
+invitation|دعوة
+iron|حديد / مكواة
+jacket|سترة
+jewellery|مجوهرات
+journey|رحلة
+kid|طفل
+knife|سكين
+ladder|سلّم
+leaf|ورقة شجر
+leg|رجل
+lemon|ليمون
+level|مستوى
+light|ضوء
+line|خط
+lip|شفة
+list|قائمة
+luggage|أمتعة
+machine|آلة
+magazine|مجلة
+manager|مدير
+match|مباراة
+meal|وجبة
+menu|قائمة طعام
+metal|معدن
+middle|وسط
+minute|دقيقة
+mirror|مرآة
+mistake|خطأ
+mobile|جوال
+monkey|قرد
+mouse|فأر
+moment|لحظة
+newspaper|جريدة
+noise|ضوضاء
+nurse|ممرض
+ocean|محيط
+onion|بصل
+orange|برتقالة
+oven|فرن
+package|طرد
+page|صفحة
+pain|ألم
+pair|زوج من شيئين
+paper|ورق
+pencil|قلم رصاص
+pepper|فلفل
+piano|بيانو
+pillow|وسادة
+pilot|طيار
+place|مكان
+plant|نبات
+plastic|بلاستيك
+pocket|جيب
+price|سعر
+prize|جائزة
+queen|ملكة
+rabbit|أرنب
+radio|راديو
+receipt|إيصال
+recipe|وصفة طعام
+rice|أرز
+rock|صخرة
+roof|سقف المنزل
+rope|حبل
+rule|قاعدة
+sand|رمل
+scarf|وشاح
+scissors|مقص
+screen|شاشة
+seat|مقعد
+secret|سر
+shelf|رف
+ship|سفينة
+shoulder|كتف
+sign|علامة / لافتة
+size|مقاس / حجم
+smoke|دخان
+soap|صابون
+sock|جورب
+song|أغنية
+space|فضاء / مساحة
+speed|سرعة
+spoon|ملعقة
+square|ساحة / مربع
+stairs|درج
+star|نجمة
+stomach|معدة
+stone|حجر
+storm|عاصفة
+story|قصة
+stranger|غريب عن المكان
+subject|مادة دراسية / موضوع
+suitcase|حقيبة سفر
+supermarket|سوبرماركت
+sweater|سترة صوفية
+tail|ذيل
+tent|خيمة
+theatre|مسرح
+thing|شيء
+throat|حلق
+tiger|نمر
+tooth|سن
+towel|منشفة
+tower|برج
+traffic|مرور
+trip|رحلة قصيرة
+trousers|بنطال
+tunnel|نفق
+umbrella|مظلة
+uniform|زي موحد
+voice|صوت
+wallet|محفظة
+wedding|زفاف
+weekend|عطلة نهاية الأسبوع
+weight|وزن
+wheel|عجلة
+wing|جناح
+wood|خشب
+wool|صوف
+world|عالم
+zoo|حديقة حيوان
+alive|حي
+asleep|نائم
+awake|مستيقظ
+awful|فظيع
+beautiful|جميل
+bitter|مرّ
+blind|أعمى
+brave|شجاع
+bright|ساطع
+broken|مكسور
+calm|هادئ
+cheerful|بشوش
+clear|واضح
+common|شائع
+cool|رائع
+curly|مجعّد
+deaf|أصم
+deep|عميق
+different|مختلف
+easy|سهل
+elderly|مسنّ
+electric|كهربائي
+equal|متساوٍ
+exact|دقيق
+fair|عادل
+false|كاذب / خاطئ
+fat|سمين
+flat|مسطّح
+fresh|طازج
+gentle|رقيق
+glad|مسرور
+golden|ذهبي
+hard|صعب / صلب
+high|مرتفع
+honest|صادق
+hot|ساخن
+huge|ضخم
+large|كبير
+late|متأخر
+local|محلي
+long|طويل
+loud|عالٍ
+low|منخفض
+main|رئيسي
+natural|طبيعي
+neat|مرتّب
+nervous|متوتر
+new|جديد
+nice|لطيف
+normal|عادي
+old|قديم / كبير في السن
+only|وحيد
+perfect|مثالي
+pleasant|ممتع
+pleased|مسرور
+poor|فقير
+popular|شعبي / محبوب
+possible|ممكن
+private|خاص
+proud|فخور
+public|عام
+pure|نقي
+real|حقيقي
+round|مستدير
+rude|وقح
+sad|حزين
+same|نفس
+scared|مذعور
+sharp|حاد
+short|قصير
+simple|بسيط
+slim|نحيف
+slow|بطيء
+small|صغير
+smooth|ناعم
+soft|طري
+sour|حامض
+special|مميز
+spicy|حار الطعم
+straight|مستقيم
+sweet|حلو
+tall|طويل القامة
+thick|سميك
+thin|رفيع
+tiny|صغير جدًا
+true|صحيح
+typical|نموذجي
+unhappy|تعيس
+usual|معتاد
+warm|دافئ
+weak|ضعيف
+wild|بري
+wonderful|رائع
+wrong|خاطئ
+Monday|الاثنين
+Tuesday|الثلاثاء
+Wednesday|الأربعاء
+Thursday|الخميس
+Friday|الجمعة
+Saturday|السبت
+Sunday|الأحد
+January|يناير
+February|فبراير
+March|مارس
+April|أبريل
+May|مايو
+June|يونيو
+July|يوليو
+August|أغسطس
+September|سبتمبر
+October|أكتوبر
+November|نوفمبر
+December|ديسمبر
