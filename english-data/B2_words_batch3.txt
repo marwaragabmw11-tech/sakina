@@ -1,0 +1,250 @@
+incredible|لا يُصدق
+indifferent|غير مبالٍ
+inevitable|حتمي
+influential|مؤثر
+initial|مبدئي، أولي
+innovative|مبتكر
+insecure|غير واثق، غير آمن
+intense|شديد، مكثف
+intimate|حميم
+irritated|متضايق
+irrelevant|لا صلة له بالموضوع
+legitimate|مشروع، قانوني
+liberal|متحرر، ليبرالي
+literal|حرفي
+logical|منطقي
+loyal|وفيّ
+magnificent|رائع، فخم
+marginal|هامشي
+mature|ناضج
+mere|مجرد
+miserable|بائس
+moderate|معتدل
+modest|متواضع
+moral|أخلاقي، عبرة
+mutual|متبادل
+naive|ساذج
+neat|مرتب، أنيق
+neutral|محايد
+noble|نبيل
+notable|جدير بالملاحظة
+numerous|عديد
+obsessed|مهووس
+optimistic|متفائل
+optional|اختياري
+outstanding|بارز، معلّق
+overall|إجمالي، عمومًا
+overwhelming|ساحق، طاغٍ
+passionate|شغوف
+passive|سلبي، خامل
+persistent|مثابر، مُلحّ
+pessimistic|متشائم
+plausible|معقول، قابل للتصديق
+precise|دقيق
+predictable|متوقع
+preliminary|تمهيدي
+prime|رئيسي، أولي
+principal|رئيسي، مدير
+prior|سابق
+productive|منتج
+profound|عميق
+prominent|بارز
+prosperous|مزدهر
+radical|جذري، متطرف
+rational|عقلاني
+realistic|واقعي
+reckless|متهور
+redundant|زائد عن الحاجة، مُسرّح من العمل
+remarkable|لافت، استثنائي
+remote|نائي، عن بعد
+resentful|مستاء، ناقم
+respectable|محترم
+respective|كلٌّ على حدة
+restless|قلق، لا يهدأ
+rigid|جامد، متصلب
+robust|متين، قوي
+rural|ريفي
+satisfactory|مُرضٍ
+scarce|نادر، شحيح
+selfish|أناني
+sophisticated|متطور، راقٍ
+spontaneous|عفوي
+stable|مستقر
+steady|ثابت، منتظم
+straightforward|واضح، مباشر
+stubborn|عنيد
+subtle|خفي، دقيق
+superficial|سطحي
+superior|متفوق، أعلى
+supportive|داعم
+suspicious|مرتاب، مثير للريبة
+temporary|مؤقت
+tense|متوتر
+thorough|شامل، دقيق
+thoughtful|مراعٍ، متأمل
+tremendous|هائل
+trivial|تافه
+ultimate|نهائي، مطلق
+unbearable|لا يُطاق
+uncomfortable|غير مريح
+unique|فريد
+unprecedented|غير مسبوق
+urban|حضري
+vague|غامض، مبهم
+valid|صالح، سليم منطقيًا
+vast|شاسع
+vital|حيوي، ضروري
+vivid|حيّ، زاهٍ
+vulnerable|ضعيف، عرضة للأذى
+weird|غريب
+widespread|واسع الانتشار
+worthwhile|جدير بالاهتمام
+abruptly|فجأة، بحدة
+accordingly|وفقًا لذلك
+admittedly|من المسلّم به
+allegedly|حسب الادعاء
+approximately|تقريبًا
+consequently|نتيجة لذلك
+considerably|بشكل كبير
+deliberately|عمدًا
+entirely|كليًا
+furthermore|علاوة على ذلك
+hence|ومن ثم
+inevitably|حتمًا
+initially|في البداية
+merely|مجرد، فقط
+moreover|علاوة على ذلك
+nevertheless|ومع ذلك
+nonetheless|ومع ذلك
+notably|خصوصًا، على نحو لافت
+presumably|على الأرجح، يُفترض
+primarily|في المقام الأول
+relatively|نسبيًا
+seemingly|ظاهريًا
+significantly|بشكل ملحوظ
+subsequently|لاحقًا، فيما بعد
+thereby|وبذلك
+thus|وهكذا، لذا
+ultimately|في نهاية المطاف
+undoubtedly|بلا شك
+whereas|في حين أن
+applicant|متقدم لوظيفة
+apprentice|متدرب مهني
+bankruptcy|إفلاس
+bonus|مكافأة مالية
+candidate|مرشح
+client|عميل
+commerce|تجارة
+competitor|منافس
+consumer|مستهلك
+corporation|مؤسسة، شركة كبرى
+dismissal|فصل من العمل
+entrepreneur|رائد أعمال
+enterprise|مشروع تجاري، مبادرة
+expenditure|إنفاق
+freelance|مستقل في العمل
+headquarters|مقر رئيسي
+inflation|تضخم
+inventory|مخزون، جرد
+investor|مستثمر
+invoice|فاتورة تجارية
+lease|عقد إيجار
+merger|اندماج شركات
+negotiator|مفاوض
+outsource|يُسند العمل لجهة خارجية
+partnership|شراكة
+pension|معاش تقاعد
+promotion|ترقية، ترويج
+recruitment|توظيف
+retirement|تقاعد
+shareholder|مساهم
+shift|نوبة عمل، تحوّل
+supervisor|مشرف
+supplier|مورّد
+tax|ضريبة
+turnover|حجم المبيعات، دوران العمالة
+vacancy|وظيفة شاغرة
+wage|أجر
+warehouse|مستودع
+asylum|لجوء
+ballot|اقتراع، ورقة تصويت
+bureaucracy|بيروقراطية
+cabinet|مجلس الوزراء، خزانة
+census|تعداد سكاني
+coalition|ائتلاف
+constitution|دستور
+council|مجلس
+diplomat|دبلوماسي
+embassy|سفارة
+federal|اتحادي
+minister|وزير
+parliament|برلمان
+petition|عريضة
+referendum|استفتاء
+regime|نظام حكم
+sanction|عقوبة، يُقرّ
+sovereignty|سيادة
+treaty|معاهدة
+verdict|حكم قضائي
+acid rain|المطر الحمضي
+biodiversity|التنوع البيولوجي
+carbon|كربون
+deforestation|إزالة الغابات
+emission|انبعاث
+endangered|مهدد بالانقراض
+extinction|انقراض
+fossil fuel|وقود أحفوري
+habitat|موطن طبيعي
+landfill|مكب نفايات
+organic|عضوي
+pesticide|مبيد حشري
+renewable|متجدد
+sustainable|مستدام
+toxic|سام
+waste disposal|التخلص من النفايات
+algorithm|خوارزمية
+artificial intelligence|الذكاء الاصطناعي
+automation|أتمتة
+bandwidth|عرض النطاق الترددي
+database|قاعدة بيانات
+digital|رقمي
+encryption|تشفير
+gadget|أداة إلكترونية صغيرة
+hacker|مخترق، هاكر
+interface|واجهة
+malware|برمجيات خبيثة
+network|شبكة
+privacy|خصوصية
+prototype|نموذج أولي
+specification|مواصفات
+storage|تخزين
+upgrade|ترقية، يُحدّث
+virtual|افتراضي
+broadcast|يبث، بث
+censorship|رقابة
+circulation|انتشار، توزيع
+coverage|تغطية إعلامية
+editorial|افتتاحية
+headline|عنوان رئيسي
+publication|منشور، نشر
+sensational|مثير، مبالغ فيه
+subscriber|مشترك
+viewer|مشاهد
+cardiac|قلبي
+diagnosis|تشخيص
+dose|جرعة
+epidemic|وباء
+immune|منيع، مناعي
+nutrition|تغذية
+obesity|سمنة
+remedy|علاج، دواء
+side effect|أثر جانبي
+therapy|علاج
+vaccine|لقاح
+well-being|عافية، رفاه
+archaeology|علم الآثار
+astronomy|علم الفلك
+biology|علم الأحياء
+chemistry|الكيمياء
+physics|الفيزياء
+economics|علم الاقتصاد

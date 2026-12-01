@@ -1,0 +1,250 @@
+draw|يرسم
+count|يعد، يحسب
+want|يريد
+need|يحتاج
+like|يحب، يعجبه
+love|يحب
+hate|يكره
+prefer|يفضّل
+hope|يأمل
+wish|يتمنى
+feel|يشعر
+eat|يأكل
+drink|يشرب
+bake|يخبز
+wash|يغسل
+clean|ينظف
+tidy|يرتب
+sleep|ينام
+wake up|يستيقظ
+get up|ينهض من الفراش
+sit|يجلس
+stand|يقف
+walk|يمشي
+run|يجري
+jump|يقفز
+swim|يسبح
+fly|يطير
+climb|يتسلق
+fall|يسقط
+ride|يركب
+drive|يقود السيارة
+travel|يسافر
+arrive|يصل
+leave|يغادر، يترك
+return|يعود
+stay|يبقى، يقيم
+live|يعيش، يسكن
+move|يتحرك، ينتقل
+carry|يحمل
+bring|يُحضر
+send|يرسل
+receive|يستلم
+buy|يشتري
+sell|يبيع
+pay|يدفع
+spend|ينفق، يقضي وقتًا
+cost|يكلّف
+borrow|يستعير، يقترض
+lend|يُعير، يُقرض
+open|يفتح
+close|يغلق
+shut|يغلق بإحكام
+begin|يبدأ
+finish|ينهي
+stop|يتوقف
+continue|يستمر
+wait|ينتظر
+try|يحاول
+use|يستخدم
+find|يجد
+lose|يفقد، يخسر
+keep|يحتفظ
+put|يضع
+show|يُظهر، يعرض
+choose|يختار
+decide|يقرر
+agree|يوافق
+call|يتصل، ينادي
+meet|يقابل، يلتقي
+visit|يزور
+invite|يدعو
+join|ينضم
+play|يلعب، يعزف
+win|يفوز
+sing|يغني
+laugh|يضحك
+smile|يبتسم
+cry|يبكي
+shout|يصرخ
+enjoy|يستمتع
+relax|يسترخي
+rest|يرتاح
+check|يتحقق، يراجع
+mean|يعني
+change|يغيّر
+grow|ينمو، يزرع
+build|يبني
+break|يكسر
+fix|يصلح
+cut|يقطع
+turn|يدير، يستدير
+push|يدفع
+pull|يسحب
+throw|يرمي
+catch|يمسك، يلتقط
+hold|يمسك
+touch|يلمس
+kiss|يقبّل
+hug|يعانق
+dress up|يتأنق
+wear|يرتدي
+brush|يفرّش، ينظف بالفرشاة
+fill|يملأ
+empty|فارغ
+order|يطلب
+happen|يحدث
+seem|يبدو
+become|يصبح
+believe|يصدّق، يؤمن
+guess|يخمّن
+explain|يشرح
+describe|يصف
+repeat|يكرر
+practise|يتمرن
+improve|يحسّن
+pass|ينجح في، يمرّر
+fail|يفشل، يرسب
+miss|يفتقد، يفوته
+hurry|يستعجل
+worry|يقلق
+die|يموت
+kill|يقتل
+hurt|يؤلم، يجرح
+feed|يُطعم
+share|يشارك
+thank|يشكر
+welcome|يرحّب
+sorry|آسف
+please|من فضلك
+thanks|شكرًا
+hello|مرحبًا
+goodbye|مع السلامة
+yes|نعم
+no|لا
+good|جيد
+bad|سيئ
+big|كبير
+small|صغير
+little|قليل، صغير
+large|واسع، كبير
+long|طويل
+short|قصير
+tall|طويل القامة
+high|عالٍ، مرتفع
+low|منخفض
+new|جديد
+old|قديم، عجوز
+young|صغير السن، شاب
+fast|سريع
+slow|بطيء
+early|مبكر
+late|متأخر
+easy|سهل
+difficult|صعب
+hard|صلب، صعب
+soft|ناعم، لين
+heavy|ثقيل
+light|خفيف، ضوء
+full|ممتلئ
+cheap|رخيص
+expensive|غالٍ
+rich|غني
+poor|فقير، مسكين
+happy|سعيد
+sad|حزين
+angry|غاضب
+tired|متعب
+hungry|جائع
+thirsty|عطشان
+afraid|خائف
+bored|يشعر بالملل
+boring|ممل
+interesting|ممتع، مثير للاهتمام
+excited|متحمس
+surprised|مندهش
+busy|مشغول
+free|حر، مجاني
+ready|جاهز، مستعد
+sure|متأكد
+wrong|خطأ، خاطئ
+true|صحيح، حقيقي
+false|خاطئ، زائف
+same|نفس الشيء، مماثل
+different|مختلف
+beautiful|جميل
+pretty|جميل، لطيف المظهر
+ugly|قبيح
+nice|لطيف
+kind|طيب، نوع
+friendly|ودود
+funny|مضحك
+lovely|رائع، جميل
+great|عظيم، رائع
+wonderful|رائع
+terrible|فظيع
+dirty|متسخ
+quiet|هادئ
+loud|عالي الصوت
+dark|مظلم، داكن
+bright|ساطع، لامع
+dry|جاف
+wet|مبلل
+thin|نحيف، رفيع
+fat|سمين، دهون
+strong|قوي
+weak|ضعيف
+healthy|صحي، بصحة جيدة
+ill|مريض
+sick|مريض
+well|بصحة جيدة، جيدًا
+fine|بخير، جيد
+safe|آمن
+dangerous|خطير
+famous|مشهور
+favourite|مفضّل
+important|مهم
+possible|ممكن
+closed|مغلق
+always|دائمًا
+usually|عادةً
+often|غالبًا
+sometimes|أحيانًا
+never|أبدًا
+ever|في أي وقت، قطّ
+again|مرة أخرى
+also|أيضًا
+too|أيضًا، أكثر من اللازم
+very|جدًا
+really|حقًا
+quite|إلى حد ما، تمامًا
+only|فقط
+just|للتو، فقط
+still|ما زال
+already|بالفعل
+yet|بعد، حتى الآن
+soon|قريبًا
+now|الآن
+then|ثم، حينئذ
+later|لاحقًا
+here|هنا
+there|هناك
+everywhere|في كل مكان
+somewhere|في مكان ما
+together|معًا
+alone|وحيد، بمفرده
+maybe|ربما
+perhaps|لعل، ربما
+almost|تقريبًا
+enough|كافٍ
+carefully|بحذر، بعناية

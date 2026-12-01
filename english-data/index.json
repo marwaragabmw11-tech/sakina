@@ -1,0 +1,69 @@
+{
+ "format": "word|translation ; sentence|answer|wrong1|wrong2|wrong3|translation",
+ "levels": {
+  "A2": {
+   "words": [
+    "A2_words_batch1.txt",
+    "A2_words_batch2.txt",
+    "A2_words_batch3.txt",
+    "A2_words_batch4.txt"
+   ],
+   "sentences": [
+    "A2_sentences_batch1.txt",
+    "A2_sentences_batch2.txt",
+    "A2_sentences_batch3.txt",
+    "A2_sentences_batch4.txt"
+   ],
+   "wordCount": 1000,
+   "sentenceCount": 500
+  },
+  "B1": {
+   "words": [
+    "B1_words_batch1.txt",
+    "B1_words_batch2.txt",
+    "B1_words_batch3.txt",
+    "B1_words_batch4.txt"
+   ],
+   "sentences": [
+    "B1_sentences_batch1.txt",
+    "B1_sentences_batch2.txt",
+    "B1_sentences_batch3.txt",
+    "B1_sentences_batch4.txt"
+   ],
+   "wordCount": 1000,
+   "sentenceCount": 500
+  },
+  "B2": {
+   "words": [
+    "B2_words_batch1.txt",
+    "B2_words_batch2.txt",
+    "B2_words_batch3.txt",
+    "B2_words_batch4.txt"
+   ],
+   "sentences": [
+    "B2_sentences_batch1.txt",
+    "B2_sentences_batch2.txt",
+    "B2_sentences_batch3.txt",
+    "B2_sentences_batch4.txt"
+   ],
+   "wordCount": 1000,
+   "sentenceCount": 500
+  },
+  "C1": {
+   "words": [
+    "C1_words_batch1.txt",
+    "C1_words_batch2.txt",
+    "C1_words_batch3.txt",
+    "C1_words_batch4.txt"
+   ],
+   "sentences": [
+    "C1_sentences_batch1.txt",
+    "C1_sentences_batch2.txt",
+    "C1_sentences_batch3.txt",
+    "C1_sentences_batch4.txt"
+   ],
+   "wordCount": 1000,
+   "sentenceCount": 500
+  }
+ }
+}

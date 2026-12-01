@@ -1,0 +1,250 @@
+sociology|علم الاجتماع
+laboratory|مختبر
+microscope|مجهر
+molecule|جزيء
+particle|جسيم
+specimen|عينة
+telescope|تلسكوب
+thesis|أطروحة
+anecdote|حكاية قصيرة طريفة
+biography|سيرة ذاتية
+chapter|فصل في كتاب
+climax|ذروة
+fiction|خيال أدبي
+genre|نوع أدبي
+manuscript|مخطوطة
+narrative|سرد، رواية
+novel|رواية
+plot|حبكة، مؤامرة
+poetry|شِعر
+protagonist|بطل القصة
+sequel|جزء ثانٍ، تتمة
+symbol|رمز
+tragedy|مأساة
+architecture|عمارة، هندسة معمارية
+craft|حرفة
+masterpiece|تحفة فنية
+sculpture|منحوتة
+pottery|فخار
+landscape|منظر طبيعي
+portrait|صورة شخصية
+a piece of cake|أمر في غاية السهولة
+break the ice|يكسر الجمود
+hit the books|يذاكر بجد
+on the other hand|من ناحية أخرى
+in the long run|على المدى البعيد
+at first sight|من النظرة الأولى
+by heart|عن ظهر قلب
+out of the blue|فجأة ودون توقع
+once in a while|بين الحين والآخر
+take for granted|يعتبره أمرًا مسلّمًا به
+keep in mind|يضع في اعتباره
+make sense|يكون منطقيًا
+make up your mind|يحسم قراره
+on the whole|إجمالًا
+under pressure|تحت الضغط
+up to date|محدَّث، مواكب
+out of date|قديم، منتهي الصلاحية
+in charge of|مسؤول عن
+in advance|مسبقًا
+for good|إلى الأبد، نهائيًا
+by no means|بأي حال من الأحوال
+as a result|نتيجة لذلك
+in other words|بعبارة أخرى
+to some extent|إلى حدٍّ ما
+take part in|يشارك في
+take place|يحدث، يقام
+pay attention|ينتبه
+catch up with|يلحق بـ
+get along with|ينسجم مع
+run out|ينفد
+give away|يتبرع، يفشي سرًا
+hand in|يسلّم
+look down on|يحتقر
+make out|يفهم بصعوبة، يتبيّن
+pass away|يتوفى
+put forward|يطرح اقتراحًا
+stick to|يلتزم بـ
+think over|يتمعّن في
+wear out|يُبلي، يُنهك
+abolish|يلغي قانونًا
+acclaim|يشيد، إشادة
+admiration|إعجاب
+adversity|شدة، محنة
+allergic|مصاب بالحساسية
+ally|حليف
+amateur|هاوٍ
+ancestor|سلف، جدّ
+anonymous|مجهول الهوية
+apparent|ظاهر، واضح
+applause|تصفيق
+arbitrary|تعسفي، اعتباطي
+assert|يؤكد، يجزم
+astonished|مذهول
+attribute|يعزو، سمة
+backlash|ردّ فعل عنيف
+bewildered|حائر، مشدوه
+blunt|صريح بفظاظة، غير حاد
+bribe|رشوة
+brutal|وحشي
+calculation|حساب، عملية حسابية
+cancellation|إلغاء
+casualty|ضحية حادث
+charity|جمعية خيرية، صدقة
+clash|اشتباك، يتعارض
+cluster|مجموعة متقاربة، عنقود
+commission|عمولة، لجنة
+commute|يتنقل يوميًا للعمل
+compatible|متوافق
+complement|يكمّل
+complexity|تعقيد
+component|مكوّن، جزء
+compulsive|قهري
+conceive|يتصوّر، يحمل جنينًا
+confidential|سري
+conscience|ضمير
+conscious|واعٍ
+consensus|إجماع
+contradict|يناقض
+convey|ينقل، يعبّر عن
+cooperative|متعاون
+counterpart|نظير
+courteous|مهذب، لبق
+crisis|أزمة
+cruelty|قسوة
+curiosity|فضول
+cynical|متهكم، متشكك
+deadly|مميت
+decisive|حاسم
+defect|عيب، خلل
+deficit|عجز مالي
+delegate|يفوّض، مندوب
+deliberation|تداول، تأنٍّ
+density|كثافة
+deprive|يحرم
+descend|ينحدر، ينزل
+deteriorate|يتدهور
+detour|طريق التفافي
+devastating|مدمّر
+dimension|بُعد
+diplomatic|دبلوماسي، لبق
+disposable|يُستعمل مرة واحدة
+dispute|نزاع
+distorted|مشوَّه
+distress|ضيق، كرب
+drastic|جذري، صارم
+elevate|يرفع، يرتقي
+eloquent|فصيح، بليغ
+embrace|يحتضن، يتبنى
+eminent|مرموق، بارز
+endorse|يؤيد، يصادق على
+entitled|يحق له، بعنوان
+envious|حسود
+erode|يتآكل
+erupt|يثور، ينفجر
+evacuate|يُخلي
+exaggeration|مبالغة
+excel|يتفوق
+exotic|غريب، أجنبي ساحر
+exploit|يستغل
+fatigue|إرهاق
+fragrance|عطر، رائحة زكية
+fraud|احتيال
+gratitude|امتنان
+grief|حزن شديد
+grim|قاتم، متجهم
+hinder|يعيق
+humiliate|يُذل، يهين
+hygiene|نظافة صحية
+ideology|أيديولوجيا
+imitate|يقلّد
+immense|هائل
+impair|يضعف، يتلف
+impulse|اندفاع، دافع مفاجئ
+inclined|ميّال إلى
+incompetent|غير كفء
+indispensable|لا غنى عنه
+induce|يحث، يسبب
+inferior|أدنى
+infinite|لانهائي
+inhabitant|ساكن، مقيم
+inquiry|استفسار، تحقيق
+insert|يُدخل
+intact|سليم، لم يُمس
+intellectual|فكري، مثقف
+interfere|يتدخل
+intimidate|يُرهب
+invaluable|لا يقدّر بثمن
+irony|سخرية، مفارقة
+irritable|سريع الانفعال
+landmark|معلم بارز
+lifelong|مدى الحياة
+linger|يتلكأ، يبقى طويلًا
+manifest|يُظهر، جلي
+mediocre|متواضع المستوى
+mentor|مرشد، موجّه
+merit|جدارة، يستحق
+meticulous|دقيق جدًا، متأنٍّ
+mischief|أذى، شقاوة
+mourn|ينعى، يحزن على
+myth|خرافة، أسطورة
+notorious|سيئ السمعة
+nurture|يرعى، ينمّي
+offspring|ذرية، نسل
+ongoing|مستمر، جارٍ
+outbreak|تفشٍّ، اندلاع
+outrage|غضب شديد
+overdue|متأخر عن موعده
+paradox|مفارقة
+peer|نظير، زميل
+persevere|يثابر
+petty|تافه
+pioneer|رائد
+pledge|تعهد، يتعهد
+precaution|احتياط
+prestige|هيبة، مكانة
+prevail|يسود، ينتصر
+proficient|بارع، متمكن
+prolong|يطيل
+prone|عرضة لـ
+prosecute|يقاضي
+provoke|يستفز، يثير
+pursuit|سعي
+query|استفسار
+rebellion|تمرد
+reconcile|يصالح، يوفّق بين
+refine|ينقّي، يصقل
+rehabilitation|إعادة تأهيل
+reinforcement|تعزيز
+relentless|لا يلين، متواصل
+remorse|ندم
+renowned|مشهور، ذائع الصيت
+retaliate|ينتقم، يرد بالمثل
+rigorous|صارم، دقيق
+ruthless|عديم الرحمة
+scrutiny|تدقيق، فحص
+setback|انتكاسة
+shrink|ينكمش
+solitude|عزلة، خلوة
+sparkle|يتلألأ
+spectacular|مذهل
+stain|بقعة، يلطخ
+stern|صارم، متجهم
+strive|يجاهد، يسعى بجد
+summit|قمة
+surplus|فائض
+suspense|تشويق، ترقّب
+swift|سريع
+tedious|مملّ، رتيب
+thrive|يزدهر
+timid|خجول، جبان
+tranquil|هادئ، ساكن
+trigger|يُطلق، يثير
+undermine|يقوّض
+unanimous|بالإجماع
+upbringing|تنشئة، تربية
+uproar|ضجة، هياج
+vain|مغرور، عبثي
+versatile|متعدد المواهب
+vigorous|نشيط، قوي
+wary|حذر، متوجس

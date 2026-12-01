@@ -1,0 +1,250 @@
+achieve|يحقق
+admire|يُعجب بـ
+admit|يعترف
+advise|ينصح
+afford|يقدر على تحمّل التكلفة
+allow|يسمح
+announce|يعلن
+apologise|يعتذر
+appear|يظهر
+apply|يتقدم بطلب
+argue|يتجادل
+arrange|يرتب، ينظم
+attach|يُرفق، يربط
+attend|يحضر
+avoid|يتجنب
+beat|يهزم، يضرب
+behave|يتصرف
+belong|ينتمي
+blow|ينفخ، يهب
+boil|يغلي
+burn|يحرق، يحترق
+calculate|يحسب
+cancel|يلغي
+celebrate|يحتفل
+charge|يتقاضى، يشحن
+chat|يدردش
+cheat|يغش
+collect|يجمع
+communicate|يتواصل
+compare|يقارن
+complain|يشتكي
+complete|يكمل
+concentrate|يركز
+connect|يوصل، يربط
+consider|يفكر في، يعتبر
+contain|يحتوي
+control|يتحكم
+copy|ينسخ
+correct|يصحح
+create|يخلق، يبتكر
+damage|يُتلف، يضر
+deal with|يتعامل مع
+deliver|يوصّل، يسلّم
+depend|يعتمد
+design|يصمم
+destroy|يدمر
+develop|يطوّر
+disagree|يختلف في الرأي
+disappear|يختفي
+discover|يكتشف
+discuss|يناقش
+divide|يقسّم
+download|ينزّل
+earn|يكسب
+encourage|يشجع
+enter|يدخل
+escape|يهرب
+exchange|يتبادل
+exist|يوجد
+expect|يتوقع
+experience|يختبر، يمر بتجربة
+explore|يستكشف
+express|يعبّر
+fit|يناسب مقاسًا، لائق بدنيًا
+float|يطفو
+fold|يطوي
+follow|يتبع
+forgive|يسامح
+freeze|يتجمد
+frighten|يُخيف
+gain|يكسب، يكتسب
+greet|يحيّي
+guard|يحرس، حارس
+hang|يعلّق
+hide|يختبئ، يُخفي
+hire|يستأجر، يوظف
+identify|يحدد، يتعرف على
+imagine|يتخيل
+include|يشمل
+increase|يزيد
+inform|يُبلغ
+injure|يصيب بجرح
+install|يثبّت
+intend|ينوي
+introduce|يقدّم، يعرّف
+invent|يخترع
+involve|يتضمن، يُشرك
+iron|يكوي
+judge|يحكم على
+kick|يركل
+knock|يطرق
+lie|يكذب، يستلقي
+lift up|يرفع
+lock|يقفل
+manage|يدير، يتمكن من
+mention|يذكر
+mix|يخلط
+notice|يلاحظ
+obey|يطيع
+offer|يعرض
+organise|ينظم
+pack|يحزم الأمتعة
+perform|يؤدي
+persuade|يقنع
+pick|يختار، يقطف
+point at|يشير إلى
+pour|يصب
+predict|يتنبأ
+prepare|يجهّز
+pretend|يتظاهر
+prevent|يمنع
+print|يطبع
+produce|ينتج
+promise|يعد، وعد
+protect|يحمي
+prove|يثبت
+provide|يوفر
+publish|ينشر
+punish|يعاقب
+raise|يرفع، يربّي
+reach|يصل إلى
+realise|يدرك
+recognise|يتعرف على
+recommend|يوصي، يرشّح
+record|يسجّل
+recover|يتعافى
+reduce|يقلل
+refuse|يرفض
+regret|يندم
+rely on|يعتمد على
+remain|يبقى
+remind|يذكّر
+remove|يزيل
+rent|يستأجر، إيجار
+repair|يصلح
+replace|يستبدل
+report|يُبلغ عن، تقرير
+request|يطلب، طلب
+require|يتطلب
+rescue|ينقذ
+reserve|يحجز
+respect|يحترم
+respond|يستجيب
+retire|يتقاعد
+review|يراجع
+ring up|يتصل هاتفيًا
+risk|يخاطر
+rob|يسرق بالقوة
+rush|يندفع، يتعجل
+save|يدخر، ينقذ
+scream|يصرخ بحدة
+search|يبحث
+serve|يخدم، يقدم الطعام
+set up|يُنشئ، يجهّز
+settle|يستقر، يسوّي
+shake|يهز
+shine|يلمع، يسطع
+shoot|يطلق النار، يصوّر
+sign|يوقّع، علامة
+smoke|يدخن، دخان
+solve|يحل
+sort out|يرتب، يحل
+spread|ينشر، ينتشر
+steal|يسرق
+stick|يلصق، عصا
+store|يخزن
+succeed|ينجح
+suffer|يعاني
+suggest|يقترح
+supply|يزوّد
+support|يدعم
+suppose|يفترض
+surprise|يفاجئ، مفاجأة
+survive|ينجو
+switch on|يشغّل
+switch off|يطفئ
+take off|يخلع، تقلع الطائرة
+tear|يمزق، دمعة
+tie|يربط
+translate|يترجم
+treat|يعالج، يعامل
+trust|يثق
+unlock|يفتح القفل
+upload|يرفع ملفًا
+vote|يصوّت
+warn|يحذّر
+waste|يضيّع، يهدر
+weigh|يزن
+whisper|يهمس
+wonder|يتساءل
+worry about|يقلق بشأن
+wrap|يغلّف
+look after|يعتني بـ
+look for|يبحث عن
+look forward to|يتطلع إلى
+find out|يكتشف، يعرف
+give up|يستسلم، يقلع عن
+go on|يستمر
+grow up|يكبر، ينشأ
+pick up|يلتقط، يقلّ شخصًا
+put on|يرتدي
+turn down|يرفض، يخفض الصوت
+turn up|يحضر، يرفع الصوت
+fill in|يملأ استمارة
+check in|يسجل الوصول
+carry on|يواصل
+come back|يعود
+get on|يركب، يتفاهم
+get off|ينزل من
+run out of|ينفد منه
+break down|يتعطل
+call back|يعاود الاتصال
+cheer up|يُبهج، يبتهج
+ability|قدرة
+access|وصول، إمكانية الدخول
+accommodation|سكن، إقامة
+account|حساب
+achievement|إنجاز
+action|فعل، تصرف
+activity|نشاط
+advantage|ميزة
+adventure|مغامرة
+advertisement|إعلان
+advice|نصيحة
+agency|وكالة
+agreement|اتفاق
+aim|هدف، غاية
+amount|كمية، مبلغ
+appointment|موعد
+argument|جدال، حجة
+army|جيش
+arrival|وصول
+article|مقال
+attempt|محاولة
+attention|انتباه
+attitude|موقف، سلوك
+audience|جمهور
+average|متوسط
+background|خلفية
+balance|توازن، رصيد
+behaviour|سلوك
+benefit|فائدة
+blame|لوم
+border|حدود
+brain|مخ، دماغ
+budget|ميزانية
+career|مسيرة مهنية
+cause|سبب
+celebration|احتفال
+century|قرن
