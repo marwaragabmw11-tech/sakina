@@ -231,6 +231,7 @@ svg text{paint-order:stroke;stroke:var(--card);stroke-width:4px}
 .contread{margin-bottom:16px;border-inline-start:4px solid var(--teal)}
 .scg h3{margin:10px 0 0;color:var(--teal)}.scres{display:flex;gap:14px;align-items:center;border:2px solid;border-radius:14px;padding:10px 14px;margin:10px 0}.scnum{font-size:2.2rem;font-weight:800;line-height:1}.qopt.on{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal) inset}
 .ensent{font-size:1.2rem;line-height:1.7;text-align:left;font-family:Literata,Georgia,serif;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}.ensent .blank{display:inline-block;min-width:70px;border-bottom:2px solid var(--deep2);text-align:center;padding:0 4px;font-weight:700}.ensent .blank.good{color:var(--teal);border-color:var(--teal)}.ensent .blank.bad{color:var(--warn);border-color:var(--warn)}.enopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#enLv .chip small{opacity:.7;margin-inline-start:4px}
+.updbar{position:fixed;inset-inline:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:60;display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--card);border:1.5px solid var(--teal);border-radius:14px;padding:10px 14px;box-shadow:0 6px 24px rgba(0,0,0,.18)}
 </style>
 </head>
 <body>
@@ -1097,7 +1098,9 @@ addEventListener("offline",()=>toast("أنتِ بلا إنترنت الآن، و
 if(!IN_CLAUDE&&"serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){
  const l=document.createElement("link");l.rel="manifest";l.href="manifest.webmanifest";document.head.appendChild(l);
  const a=document.createElement("link");a.rel="apple-touch-icon";a.href="icons/icon-192.png";document.head.appendChild(a);
- navigator.serviceWorker.register("sw.js").then(()=>refreshOff()).catch(e=>console.warn(e));
+ let hadCtrl=!!navigator.serviceWorker.controller;
+ navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{refreshOff();document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{})})}).catch(e=>console.warn(e));
+ navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!hadCtrl){hadCtrl=true;return}if($("#updBar"))return;const d=document.createElement("div");d.id="updBar";d.className="updbar";d.innerHTML=`<span>نسخة جديدة من سكينة جاهزة</span><button class="btn small" type="button">حدّثي الآن</button>`;d.querySelector("button").onclick=()=>location.reload();document.body.appendChild(d)});
  try{if(navigator.storage&&navigator.storage.persisted)navigator.storage.persisted().then(p=>{if(!p&&hasAnyData())navigator.storage.persist()})}catch(e){}}
 /* ---------- boot ---------- */
 loadLocal();refreshHave();renderHero();renderToday();renderComposerTypes();show(location.hash.slice(1)||"today");setSync();
