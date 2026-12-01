@@ -1,0 +1,250 @@
+inept|أخرق، غير كفء
+inertia|جمود، قصور ذاتي
+inexorable|حتمي، لا يُرد
+infallible|معصوم من الخطأ
+inference|استدلال
+infer|يستنتج
+inflict|يُلحق (أذى)
+infringe|ينتهك
+ingenious|بارع، عبقري
+inherent|متأصل
+inhibit|يكبح
+innate|فطري
+innocuous|غير مؤذٍ
+innuendo|تلميح مسيء
+insatiable|لا يشبع
+inscrutable|غامض، يتعذر فهمه
+insidious|خبيث، يتسلل خفية
+insinuate|يلمّح
+insolent|وقح
+instigate|يحرّض، يبادر بـ
+insurmountable|لا يمكن التغلب عليه
+intangible|غير ملموس
+intermittent|متقطع
+intractable|مستعصٍ
+intricate|معقد، دقيق التفاصيل
+intrinsic|جوهري، ذاتي
+intuitive|حدسي
+inundate|يُغرق، يغمر
+invoke|يستحضر، يستشهد بـ
+irrefutable|لا يُدحض
+irrevocable|لا رجعة فيه
+jeopardise|يعرّض للخطر
+judicious|حكيم، رشيد
+juxtapose|يضع جنبًا إلى جنب
+laborious|شاق، مضنٍ
+lament|يرثي، ينوح
+latent|كامن
+laudable|جدير بالثناء
+lavish|سخي، مترف
+lax|متساهل
+lethargic|خامل، فاتر
+leverage|نفوذ، يستفيد من
+lucid|واضح، صافي الذهن
+lucrative|مربح
+magnanimous|كريم النفس، متسامح
+malevolent|حاقد، شرير
+malicious|خبيث، كيدي
+malleable|طيّع، قابل للتشكيل
+mandate|تفويض، يفرض
+mandatory|إلزامي
+meagre|هزيل، ضئيل
+mediate|يتوسط
+mitigate|يخفف من حدة
+momentous|بالغ الأهمية
+mundane|عادي، دنيوي
+myriad|عدد لا يحصى
+nebulous|ضبابي، مبهم
+negligent|مهمل
+negligible|ضئيل، لا يُعتد به
+nonchalant|غير مكترث
+nostalgic|حنيني
+novice|مبتدئ
+nuance|فارق دقيق
+nullify|يُبطل
+obliterate|يمحو
+oblivious|غافل
+obscure|غامض، مغمور
+obsolete|متقادم، مهجور
+obstinate|عنيد
+ominous|مشؤوم، منذر بالسوء
+onerous|مرهق، ثقيل
+opaque|معتم، غامض
+opportune|في الوقت المناسب
+opulent|فاخر
+ostensibly|ظاهريًا
+ostentatious|متباهٍ
+oust|يطيح بـ
+overt|علني، صريح
+palpable|ملموس، واضح
+paramount|ذو أهمية قصوى
+pariah|منبوذ
+partisan|متحزب، منحاز
+paucity|قلة، ندرة
+pedantic|متحذلق
+pejorative|ازدرائي
+penchant|ميل، ولع
+perennial|دائم، معمّر
+perfunctory|سطحي، شكلي
+peripheral|هامشي، طرفي
+perjury|شهادة زور
+pernicious|ضار، مهلك
+perpetuate|يُديم، يخلّد
+perplexing|محيّر
+pertinent|وثيق الصلة
+pervasive|منتشر، متغلغل
+philanthropy|العمل الخيري
+pivotal|محوري
+placate|يسترضي، يهدّئ
+plagiarism|سرقة أدبية
+plethora|وفرة مفرطة
+poignant|مؤثر، مؤلم
+polarise|يستقطب، يُحدث انقسامًا
+ponder|يتأمل، يتفكر
+pragmatic|براغماتي، عملي
+precarious|محفوف بالمخاطر
+precedent|سابقة
+precipitate|يعجّل، متسرع
+preclude|يحول دون
+predicament|مأزق
+predominant|سائد
+preeminent|بارز، متفوق
+premise|فرضية، مقدمة منطقية
+premonition|هاجس، شعور مسبق
+preoccupied|منشغل البال
+prerequisite|شرط مسبق
+prevalent|منتشر، سائد
+pristine|نقي، بكر
+proclivity|نزعة، ميل
+prodigious|هائل، مذهل
+proliferate|يتكاثر، ينتشر
+prolific|غزير الإنتاج
+propensity|ميل، نزعة
+propagate|ينشر، يروّج
+proponent|مؤيد، داعية
+prosaic|عادي، مبتذل
+protracted|مطوّل
+provisional|مؤقت
+proximity|قرب
+prudent|حصيف، متعقّل
+punitive|عقابي
+quandary|حيرة، مأزق
+quell|يقمع، يهدّئ
+querulous|كثير الشكوى
+rampant|متفشٍّ
+ramification|تبعة، تشعّب
+rapport|علاقة ودية، تفاهم
+ratify|يصادق على
+rebuke|يوبّخ
+recalcitrant|متمرد، عصيّ
+reciprocate|يبادل، يرد بالمثل
+reclusive|منعزل
+rectify|يصحح
+redress|ينصف، يعالج
+reiterate|يكرر، يؤكد مجددًا
+relinquish|يتخلى عن
+reminiscent|يذكّر بـ
+remuneration|أجر، مكافأة
+renounce|يتخلى عن، يتبرأ من
+replenish|يجدد المخزون
+repudiate|ينكر، يرفض
+rescind|يلغي
+resilient|مرن، صامد
+resolute|حازم، عازم
+resurgence|انبعاث، عودة النشاط
+reticent|كتوم، متحفظ
+retrospect|استرجاع، نظرة إلى الوراء
+revere|يُجلّ
+rhetoric|بلاغة، خطاب منمّق
+rudimentary|بدائي، أولي
+sagacious|حكيم، ثاقب الرأي
+salient|بارز، أهم
+sanctimonious|متظاهر بالتقوى
+scathing|لاذع
+scrupulous|دقيق، ذو ضمير
+scrutinise|يدقق، يفحص
+secular|علماني، دنيوي
+sedentary|خامل، كثير الجلوس
+serene|هادئ، صافٍ
+sporadic|متفرق، متقطع
+spurious|زائف
+squander|يبدد
+stagnant|راكد
+staunch|ثابت، مخلص
+stoic|رواقي، صبور
+stringent|صارم
+stymie|يعرقل
+subjugate|يُخضع
+subsequent|لاحق
+subsidise|يدعم ماليًا
+substantiate|يثبت بالدليل
+succinct|موجز، مقتضب
+superfluous|زائد عن الحاجة
+supersede|يحل محل
+surmount|يتغلب على
+surreptitious|خفي، متستر
+susceptible|عرضة لـ، سريع التأثر
+sycophant|متملق
+synergy|تآزر
+synthesis|تركيب، توليف
+tacit|ضمني
+tangible|ملموس
+tantamount|بمثابة، يعادل
+tenacious|مثابر، متشبث
+tentative|مبدئي، متردد
+tenuous|واهٍ، ضعيف
+terse|مقتضب
+thwart|يحبط، يُفشل
+tirade|خطبة لاذعة
+torpid|خامل
+tortuous|ملتوٍ، معقد
+transcend|يتجاوز، يسمو على
+transient|عابر، مؤقت
+trepidation|وجل، رهبة
+truncate|يبتر، يقتطع
+ubiquitous|موجود في كل مكان
+unequivocal|قاطع، لا لبس فيه
+unfathomable|لا يُسبر غوره
+unilateral|أحادي الجانب
+unscrupulous|عديم الضمير
+untenable|لا يمكن الدفاع عنه
+upheaval|اضطراب، تحوّل كبير
+usurp|يغتصب (سلطة)
+utilitarian|نفعي، عملي
+vacillate|يتردد، يتذبذب
+validate|يصادق على، يثبت صحة
+venerable|موقّر، جليل
+veracity|صدق، دقة
+verbose|مسهب، كثير الكلام
+viable|قابل للتطبيق
+vicarious|بالنيابة، غير مباشر
+vigilant|يقظ
+vindicate|يبرّئ، يثبت صواب
+virtuous|فاضل
+vociferous|صاخب، شديد الاعتراض
+volatile|متقلب، سريع التبخر
+voracious|نهم
+wane|يتضاءل، يخبو
+wanton|عابث، متعمد بلا مبرر
+whimsical|نزوي، غريب الطابع
+wistful|حزين حنيني
+zealous|متحمس، غيور
+zenith|ذروة، أوج
+acquaint|يعرّف، يطلع
+adjudicate|يفصل في نزاع
+aggregate|إجمالي، مجموع
+allocation|تخصيص
+amalgamate|يدمج
+annotate|يعلّق على نص، يشرح
+antithesis|نقيض
+apex|قمة
+appraisal|تقييم
+apprehend|يقبض على، يدرك
+archetype|نموذج أصلي
+aspire|يطمح
+assimilate|يستوعب، يندمج
+attrition|استنزاف، تناقص تدريجي
+axiom|بديهية
+cardinal|أساسي، رئيسي
+causal|سببي
+coalesce|يندمج، يلتئم

@@ -1,0 +1,250 @@
+seed|بذرة
+crop|محصول
+harvest|حصاد
+wildlife|الحياة البرية
+species|نوع، فصيلة
+rainforest|غابة مطيرة
+earthquake|زلزال
+flood|فيضان
+drought|جفاف
+lightning|برق
+thunder|رعد
+heatwave|موجة حر
+rainbow|قوس قزح
+breeze|نسيم
+shade|ظل
+atmosphere|جو، غلاف جوي
+battery|بطارية
+cable|كابل، سلك
+charger|شاحن
+keyboard|لوحة مفاتيح
+laptop|حاسوب محمول
+screen|شاشة
+software|برمجيات
+app|تطبيق
+file|ملف
+folder|مجلد
+printer|طابعة
+username|اسم المستخدم
+wifi|شبكة لاسلكية
+signal|إشارة
+headphones|سماعات رأس
+video|فيديو
+blog|مدونة
+podcast|بودكاست
+social media|وسائل التواصل الاجتماعي
+advert|إعلان
+brand|علامة تجارية
+bargain|صفقة رابحة
+refund|استرداد المال
+queue|طابور
+trolley|عربة التسوق
+counter|منضدة البيع
+ingredient|مكوّن
+portion|حصة، جزء
+vegetarian|نباتي
+appetite|شهية
+allergy|حساسية
+ambulance|سيارة إسعاف
+bandage|ضمادة
+cure|علاج، شفاء
+operation|عملية جراحية
+pill|حبة دواء
+prescription|وصفة طبية
+symptom|عرض مرضي
+treatment|علاج
+wound|جرح
+virus|فيروس
+infection|عدوى
+recovery|تعافٍ
+exercise bike|دراجة التمارين
+destination|وجهة
+customs|الجمارك
+crossing|معبر
+motorway|طريق سريع
+route|طريق، مسار
+sightseeing|مشاهدة المعالم
+souvenir|تذكار
+timetable|جدول المواعيد
+reservation|حجز
+reception|مكتب الاستقبال
+visa|تأشيرة
+currency|عملة
+board|لوح، مجلس
+grade|درجة، صف دراسي
+certificate|شهادة
+diploma|دبلوم
+lecture|محاضرة
+term|فصل دراسي، مصطلح
+essay|مقال إنشائي
+report card|شهادة الدرجات
+headteacher|مدير المدرسة
+pupil|تلميذ
+graduate|خريج
+scholarship|منحة دراسية
+relative|قريب (من الأقارب)
+partner|شريك
+couple|زوجان
+stranger|غريب
+generation gap|فجوة الأجيال
+childhood|طفولة
+marriage|زواج
+funeral|جنازة
+anniversary|ذكرى سنوية
+ceremony|احتفال رسمي
+apology|اعتذار
+compliment|إطراء، مجاملة
+joke|نكتة
+gossip|نميمة، ثرثرة
+rumour|إشاعة
+kindness|لطف
+courage|شجاعة
+anger|غضب
+happiness|سعادة
+sadness|حزن
+loneliness|وحدة
+jealousy|غيرة
+dream|حلم
+nightmare|كابوس
+wish list|قائمة الأمنيات
+accept|يقبل
+accuse|يتهم
+add|يضيف
+adapt|يتكيف
+advertise|يعلن عن منتج
+aim at|يستهدف
+appreciate|يقدّر
+approve|يوافق على
+attack|يهاجم
+attract|يجذب
+bend|ينحني، يثني
+bite|يعض
+bleed|ينزف
+bother|يزعج
+breathe|يتنفس
+bury|يدفن
+chase|يطارد
+cheer|يهتف، يشجع
+chew|يمضغ
+combine|يجمع بين
+compete|يتنافس
+confirm|يؤكد
+convince|يقنع
+crash|يصطدم
+cross|يعبر
+deny|ينكر
+deserve|يستحق
+determine|يحدد
+dig|يحفر
+disturb|يزعج، يقاطع
+dive|يغوص
+doubt|يشك، شك
+drag|يجر
+drop|يسقط شيئًا، يُسقط
+educate|يثقف، يعلّم
+employ|يوظف
+establish|يؤسس
+estimate|يقدّر، تقدير
+examine|يفحص
+expand|يتوسع
+explode|ينفجر
+export|يصدّر
+extend|يمدد
+fasten|يربط، يثبّت
+fetch|يجلب
+flow|يتدفق
+focus|يركز، تركيز
+gather|يجمع، يتجمع
+glance|يلقي نظرة سريعة
+govern|يحكم
+grab|يمسك بقوة
+handle|يتعامل مع، مقبض
+heal|يشفى، يُشفي
+hit|يضرب
+hunt|يصطاد
+ignore|يتجاهل
+import|يستورد
+indicate|يشير إلى
+interrupt|يقاطع
+investigate|يحقق في
+join in|يشارك
+jog|يركض ببطء
+lead|يقود
+lean|يتكئ، يميل
+measure|يقيس
+melt|يذوب
+nod|يومئ برأسه
+observe|يلاحظ، يراقب
+obtain|يحصل على
+occur|يحدث
+operate|يشغّل، يجري عملية
+overcome|يتغلب على
+owe|يدين بـ
+participate|يشارك
+permit|يسمح، تصريح
+possess|يمتلك
+praise|يمدح
+pronounce|ينطق
+propose|يقترح، يخطب
+purchase|يشتري، شراء
+qualify|يتأهل
+react|يتفاعل
+recycle|يعيد التدوير
+reflect|يعكس، يتأمل
+register|يسجّل
+reject|يرفض
+relate|يربط، يرتبط
+release|يطلق سراح، يُصدر
+resist|يقاوم
+rise|يرتفع
+roll|يتدحرج، يلف
+satisfy|يُرضي
+scare|يُخيف
+scratch|يخدش، يحك
+select|يختار
+separate|يفصل، منفصل
+shave|يحلق
+slip|ينزلق
+smash|يحطم
+sneeze|يعطس
+spill|يسكب، ينسكب
+split|يقسم، ينقسم
+squeeze|يعصر
+stare|يحدّق
+starve|يتضور جوعًا
+stretch|يمد، يتمدد
+strike|يضرب، يُضرب عن العمل
+struggle|يكافح
+swallow|يبتلع
+swing|يتأرجح
+tease|يمازح، يغيظ
+threaten|يهدد
+tick|يضع علامة صح
+tour|يجول، جولة
+trade|يتاجر، تجارة
+transfer|ينقل، تحويل
+trap|يحبس، فخ
+unite|يوحّد
+urge|يحث
+vary|يتنوع
+wander|يتجول
+wipe|يمسح
+yell|يصيح
+apart from|بصرف النظر عن
+according to|وفقًا لـ
+due to|بسبب
+instead of|بدلًا من
+in spite of|على الرغم من
+as well as|بالإضافة إلى
+in order to|من أجل أن
+so that|لكي
+even though|حتى لو، مع أن
+as soon as|بمجرد أن
+by the way|بالمناسبة
+in fact|في الحقيقة
+at least|على الأقل
+at last|أخيرًا
+on purpose|عن قصد
+in time|في الوقت المناسب
+on time|في الموعد المحدد
+for example|على سبيل المثال

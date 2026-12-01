@@ -1,0 +1,250 @@
+quickly|بسرعة
+slowly|ببطء
+quietly|بهدوء
+easily|بسهولة
+badly|بشكل سيئ
+suddenly|فجأة
+finally|أخيرًا
+probably|على الأرجح
+of course|بالطبع
+in|في
+on|على
+at|عند، في
+under|تحت
+over|فوق، أكثر من
+above|أعلى من
+below|أسفل من
+behind|خلف
+between|بين
+next to|بجانب
+near|قريب من
+opposite|مقابل
+inside|داخل
+outside|خارج
+into|إلى داخل
+out of|خارج من
+through|عبر، من خلال
+across|عبر، على الجانب الآخر
+along|على طول
+around|حول
+up|أعلى، فوق
+down|أسفل
+from|من
+to|إلى
+with|مع
+without|بدون
+for|لـ، من أجل
+about|عن، حوالي
+before|قبل
+after|بعد
+during|أثناء
+until|حتى
+since|منذ
+ago|منذ، مضى
+by|بواسطة، بجانب
+and|و
+but|لكن
+or|أو
+because|لأن
+so|لذلك، جدًا
+if|إذا
+when|عندما، متى
+while|بينما
+than|من (في المقارنة)
+what|ماذا، ما
+who|من
+where|أين
+why|لماذا
+how|كيف
+which|أي، الذي
+whose|لمن
+everyone|الجميع
+someone|شخص ما
+nobody|لا أحد
+everything|كل شيء
+something|شيء ما
+nothing|لا شيء
+anything|أي شيء
+each|كل واحد
+every|كل
+all|كل، جميع
+both|كلا
+some|بعض
+any|أي
+many|كثير (للمعدود)
+much|كثير (لغير المعدود)
+few|قليل
+more|أكثر
+most|معظم، الأكثر
+less|أقل
+other|آخر
+another|آخر، واحد آخر
+own|خاص، يملك
+pair|زوج من الشيء
+group|مجموعة
+piece|قطعة
+type|نوع
+size|مقاس، حجم
+shape|شكل
+circle|دائرة
+square|مربع، ميدان
+line|خط، طابور
+point|نقطة
+list|قائمة
+form|استمارة، شكل
+address|عنوان
+postcard|بطاقة بريدية
+stamp|طابع بريد
+envelope|مظروف
+message|رسالة
+text message|رسالة نصية
+conversation|محادثة
+uniform|زي موحد
+pyjamas|ملابس النوم
+handbag|حقيبة يد
+wallet|محفظة
+purse|محفظة نسائية
+necklace|عقد، قلادة
+earring|قرط
+glasses|نظارة
+sunglasses|نظارة شمسية
+comb|مشط
+toothbrush|فرشاة أسنان
+toothpaste|معجون أسنان
+shampoo|شامبو
+shower|دش، استحمام
+bath|حوض الاستحمام، حمّام
+toilet|مرحاض
+sink|حوض الغسيل
+tap|صنبور
+light bulb|مصباح كهربائي
+gate|بوابة
+fence|سور
+lift|مصعد
+balcony|شرفة
+garage|مرأب، جراج
+basement|قبو
+upstairs|في الطابق العلوي
+downstairs|في الطابق السفلي
+pillow|وسادة
+blanket|بطانية
+sheet|ملاءة، ورقة
+pan|مقلاة
+pot|قدر، إناء
+kettle|غلاية
+oven|فرن
+microwave|ميكروويف
+washing machine|غسالة
+rubbish|قمامة
+bin|سلة المهملات
+neighbourhood|حي
+area|منطقة
+centre|مركز
+metre|متر
+kilometre|كيلومتر
+kilo|كيلوغرام
+litre|لتر
+pound|جنيه، رطل
+dollar|دولار
+sale|تخفيضات، بيع
+shopping|التسوق
+bookshop|مكتبة لبيع الكتب
+chemist|صيدلية، صيدلي
+butcher|جزار
+hairdresser|مصفف شعر
+clinic|عيادة
+police station|قسم الشرطة
+fire station|محطة إطفاء
+bus stop|موقف الحافلات
+car park|موقف سيارات
+petrol|بنزين
+platform|رصيف المحطة
+seat|مقعد
+luggage|أمتعة
+suitcase|حقيبة سفر
+tent|خيمة
+camping|التخييم
+picnic|نزهة خلوية
+zoo|حديقة الحيوان
+playground|ملعب أطفال
+stadium|استاد، ملعب
+swimming pool|حمام سباحة
+gym|صالة رياضية
+race|سباق
+prize|جائزة
+winner|فائز
+goal|هدف
+score|نتيجة، يحرز
+cards|ورق اللعب
+chess|الشطرنج
+puzzle|أحجية، لغز
+magazine|مجلة
+newspaper|جريدة
+programme|برنامج
+channel|قناة
+concert|حفلة موسيقية
+festival|مهرجان
+Eid|العيد
+Ramadan|رمضان
+prayer|صلاة، دعاء
+pray|يصلي، يدعو
+job interview|مقابلة عمل
+salary|راتب
+sunrise|شروق الشمس
+sunset|غروب الشمس
+storm|عاصفة
+fog|ضباب
+temperature|درجة الحرارة
+degree|درجة
+ocean|محيط
+wave|موجة
+coast|ساحل
+city centre|وسط المدينة
+nut|حبة مكسرات، جوزة
+pepper|فلفل
+garlic|ثوم
+cucumber|خيار
+lettuce|خس
+pear|كمثرى
+peach|خوخ
+watermelon|بطيخ
+mango|مانجو
+olive|زيتون
+flour|دقيق
+pasta|معكرونة
+pizza|بيتزا
+burger|برغر
+ice cream|آيس كريم، مثلجات
+jam|مربى
+yoghurt|زبادي
+lemonade|ليموناضة
+lamb|لحم ضأن، حمل
+beef|لحم بقري
+steak|شريحة لحم
+recipe|وصفة طعام
+chef|طاهٍ، شيف
+frog|ضفدع
+fox|ثعلب
+wolf|ذئب
+whale|حوت
+dolphin|دولفين
+shark|سمك القرش
+spider|عنكبوت
+ant|نملة
+parrot|ببغاء
+owl|بومة
+eagle|نسر
+tail|ذيل
+wing|جناح
+feather|ريشة
+nest|عش
+zero|صفر
+eleven|أحد عشر
+twelve|اثنا عشر
+twenty|عشرون
+fifty|خمسون
+million|مليون
+dozen|دستة، اثنا عشر
+quarter|ربع
+midnight|منتصف الليل
+noon|الظهر

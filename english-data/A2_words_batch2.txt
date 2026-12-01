@@ -1,0 +1,250 @@
+sunny|مشمس
+rainy|ممطر
+city|مدينة
+town|بلدة
+village|قرية
+country|بلد، ريف
+street|شارع
+road|طريق
+bridge|جسر
+corner|زاوية، ناصية
+building|مبنى
+school|مدرسة
+university|جامعة
+hospital|مستشفى
+bank|بنك
+post office|مكتب البريد
+library|مكتبة عامة
+museum|متحف
+park|حديقة عامة
+cinema|سينما
+theatre|مسرح
+hotel|فندق
+airport|مطار
+station|محطة
+church|كنيسة
+mosque|مسجد
+office|مكتب
+factory|مصنع
+farm|مزرعة
+beach|شاطئ
+sea|بحر
+river|نهر
+lake|بحيرة
+mountain|جبل
+hill|تل
+forest|غابة
+desert|صحراء
+island|جزيرة
+field|حقل
+tree|شجرة
+flower|زهرة
+grass|عشب
+plant|نبات
+leaf|ورقة شجر
+stone|حجر
+sand|رمل
+animal|حيوان
+dog|كلب
+cat|قطة
+horse|حصان
+cow|بقرة
+sheep|خروف
+goat|ماعز
+camel|جمل
+bird|طائر
+duck|بطة
+rabbit|أرنب
+mouse|فأر
+lion|أسد
+tiger|نمر
+elephant|فيل
+monkey|قرد
+bear|دب
+snake|ثعبان
+insect|حشرة
+bee|نحلة
+butterfly|فراشة
+pet|حيوان أليف
+car|سيارة
+bus|حافلة، أتوبيس
+train|قطار
+plane|طائرة
+bicycle|دراجة
+motorbike|دراجة نارية
+taxi|سيارة أجرة
+boat|قارب
+ship|سفينة
+ticket|تذكرة
+passport|جواز سفر
+trip|رحلة قصيرة
+holiday|عطلة، إجازة
+journey|رحلة، مشوار
+map|خريطة
+tourist|سائح
+driver|سائق
+traffic|حركة المرور
+class|فصل دراسي، حصة
+classroom|فصل، غرفة الدراسة
+lesson|درس
+teacher|معلم
+student|طالب
+homework|واجب منزلي
+exam|امتحان
+test|اختبار
+book|كتاب
+notebook|دفتر
+pen|قلم حبر
+pencil|قلم رصاص
+paper|ورق
+page|صفحة
+word|كلمة
+sentence|جملة
+letter|رسالة، حرف
+dictionary|قاموس
+question|سؤال
+answer|إجابة
+subject|مادة دراسية، موضوع
+maths|الرياضيات
+science|العلوم
+history|التاريخ
+geography|الجغرافيا
+English|اللغة الإنجليزية
+language|لغة
+computer|حاسوب
+phone|هاتف
+email|بريد إلكتروني
+internet|الإنترنت
+website|موقع إلكتروني
+photo|صورة فوتوغرافية
+camera|كاميرا
+television|تلفاز
+radio|راديو
+music|موسيقى
+song|أغنية
+film|فيلم
+game|لعبة
+sport|رياضة
+football|كرة القدم
+tennis|التنس
+swimming|السباحة
+team|فريق
+player|لاعب
+ball|كرة
+match|مباراة
+hobby|هواية
+party|حفلة
+job|وظيفة
+work|عمل
+doctor|طبيب
+nurse|ممرضة
+dentist|طبيب أسنان
+engineer|مهندس
+farmer|مزارع
+cook|طباخ، يطبخ
+police officer|ضابط شرطة
+pilot|طيار
+artist|فنان
+singer|مغنٍّ
+writer|كاتب
+manager|مدير
+secretary|سكرتير
+shop assistant|بائع في متجر
+boss|رئيس في العمل
+company|شركة
+meeting|اجتماع
+flight|رحلة طيران
+weekday|يوم عمل
+calendar|تقويم
+diary|مذكرة يومية، أجندة
+plan|خطة
+idea|فكرة
+problem|مشكلة
+mistake|خطأ
+reason|سبب
+example|مثال
+fact|حقيقة
+story|قصة
+news|أخبار
+information|معلومات
+thing|شيء
+place|مكان
+way|طريق، طريقة
+end|نهاية
+start|بداية، يبدأ
+part|جزء
+side|جانب
+top|قمة، أعلى
+bottom|قاع، أسفل
+middle|منتصف، وسط
+front|أمام، واجهة
+left|يسار
+right|يمين، صحيح
+north|شمال
+south|جنوب
+east|شرق
+west|غرب
+world|عالم
+earth|الأرض
+moon|قمر
+star|نجمة
+fire|نار
+air|هواء
+ice|جليد
+health|صحة
+illness|مرض
+medicine|دواء
+headache|صداع
+cough|سعال
+toothache|ألم الأسنان
+fever|حمى
+accident|حادث
+help|مساعدة، يساعد
+danger|خطر
+gift|هدية
+present|هدية، الحاضر
+card|بطاقة
+toy|لعبة أطفال
+doll|دمية
+picture|صورة، لوحة
+painting|لوحة مرسومة
+paint|طلاء، دهان
+guitar|جيتار
+piano|بيانو
+dance|رقصة
+noise|ضجيج
+sound|صوت
+voice|صوت الإنسان
+smell|رائحة
+taste|طعم، مذاق
+colourful|ملون، زاهي الألوان
+be|يكون
+have|يملك، لديه
+do|يفعل
+go|يذهب
+come|يأتي
+get|يحصل على
+make|يصنع
+take|يأخذ
+give|يعطي
+see|يرى
+look|ينظر
+hear|يسمع
+listen|يستمع
+say|يقول
+tell|يخبر، يحكي
+speak|يتكلم
+talk|يتحدث
+ask|يسأل
+reply|يرد
+know|يعرف
+think|يفكر، يظن
+understand|يفهم
+remember|يتذكر
+forget|ينسى
+learn|يتعلم
+teach|يعلّم
+study|يدرس، يذاكر
+read|يقرأ
+write|يكتب
+spell|يتهجى

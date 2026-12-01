@@ -1,0 +1,250 @@
+catastrophe|كارثة
+chaos|فوضى
+circumstance|ظرف
+claim|ادعاء، يدّعي
+collaboration|تعاون
+commitment|التزام
+compassion|رحمة، تعاطف
+compensation|تعويض
+concept|مفهوم
+conclusion|استنتاج، خاتمة
+conflict|صراع، نزاع
+consequence|عاقبة، نتيجة
+conservation|حفظ، صون
+consumption|استهلاك
+context|سياق
+controversy|جدل
+conviction|قناعة، إدانة
+corruption|فساد
+credibility|مصداقية
+criteria|معايير
+criticism|نقد
+debate|مناظرة، نقاش
+debt|دَين
+decade|عقد (عشر سنوات)
+deficiency|نقص
+democracy|ديمقراطية
+dependence|اعتماد، تبعية
+depression|اكتئاب، كساد
+destiny|قدر، مصير
+dignity|كرامة
+dilemma|معضلة
+disaster|كارثة
+discipline|انضباط
+discrimination|تمييز
+diversity|تنوع
+emphasis|تركيز، تأكيد
+empathy|تقمص وجداني، تعاطف
+encouragement|تشجيع
+endurance|قدرة على التحمل
+enthusiasm|حماس
+equality|مساواة
+ethics|أخلاقيات
+exception|استثناء
+expansion|توسع
+expectation|توقع
+expertise|خبرة
+exposure|تعرّض
+feature|سمة، ميزة
+feedback|تغذية راجعة، ملاحظات
+flexibility|مرونة
+framework|إطار
+frustration|إحباط
+fulfilment|تحقيق الذات، إشباع
+funding|تمويل
+guilt|شعور بالذنب
+hardship|مشقة
+harmony|انسجام
+heritage|تراث
+hierarchy|تسلسل هرمي
+hostility|عداء
+humanity|الإنسانية
+hypothesis|فرضية
+identity|هوية
+immigration|هجرة إلى بلد
+impact|تأثير
+implication|تبعة، دلالة
+incentive|حافز
+incident|حادثة
+inequality|عدم المساواة
+infrastructure|بنية تحتية
+initiative|مبادرة
+innovation|ابتكار
+insight|بصيرة، فهم عميق
+inspiration|إلهام
+integrity|نزاهة
+intention|نية
+interaction|تفاعل
+intervention|تدخّل
+investment|استثمار
+isolation|عزلة
+journalism|صحافة
+legacy|إرث
+legislation|تشريع
+liability|مسؤولية قانونية، عبء
+literacy|محو الأمية، القدرة على القراءة
+majority|أغلبية
+mechanism|آلية
+minority|أقلية
+misconception|مفهوم خاطئ
+motivation|دافعية
+negotiation|تفاوض
+nostalgia|حنين إلى الماضي
+notion|فكرة، مفهوم
+objective|هدف، موضوعي
+obligation|التزام، واجب
+obstacle|عقبة
+occupation|مهنة، احتلال
+outcome|نتيجة، حصيلة
+output|إنتاج، مُخرَج
+overview|نظرة عامة
+participation|مشاركة
+perception|إدراك، تصوّر
+perspective|منظور
+phenomenon|ظاهرة
+philosophy|فلسفة
+policy|سياسة
+portfolio|ملف أعمال
+potential|إمكانات، محتمل
+preference|تفضيل
+prejudice|تحامل، حكم مسبق
+priority|أولوية
+procedure|إجراء
+proportion|نسبة
+prospect|احتمال، أفق
+protest|احتجاج
+psychology|علم النفس
+qualification|مؤهل
+recession|ركود اقتصادي
+recognition|اعتراف، تقدير
+reform|إصلاح
+refugee|لاجئ
+regulation|لائحة، تنظيم
+reliability|موثوقية
+reputation|سمعة
+resentment|استياء
+resilience|مرونة نفسية، صمود
+resistance|مقاومة
+resolution|قرار، عزم
+revenue|إيرادات
+revolution|ثورة
+routine|روتين
+scandal|فضيحة
+scope|نطاق
+sector|قطاع
+self-esteem|تقدير الذات
+sequence|تسلسل
+shortage|نقص
+significance|أهمية
+stability|استقرار
+stereotype|صورة نمطية
+strategy|استراتيجية
+strength|قوة
+summary|ملخص
+surgery|جراحة
+survey|استطلاع، مسح
+sympathy|تعاطف، مواساة
+tendency|ميل، نزعة
+tension|توتر
+threat|تهديد
+tolerance|تسامح، تحمّل
+transition|انتقال، مرحلة انتقالية
+transparency|شفافية
+trend|اتجاه، صيحة
+uncertainty|عدم يقين
+unemployment|بطالة
+urgency|إلحاح
+variation|تباين
+venture|مشروع مغامر
+victim|ضحية
+violence|عنف
+virtue|فضيلة
+vision|رؤية، بصر
+vulnerability|هشاشة، ضعف
+welfare|رفاه، رعاية اجتماعية
+wisdom|حكمة
+workload|عبء العمل
+workplace|مكان العمل
+abstract|مجرّد
+absurd|سخيف، غير معقول
+academic|أكاديمي
+acceptable|مقبول
+adequate|كافٍ، ملائم
+affordable|في المتناول ماليًا
+aggressive|عدواني
+alert|يقظ، منتبه
+alternative|بديل
+ambitious|طموح
+appealing|جذاب
+appropriate|مناسب، لائق
+approximate|تقريبي
+arrogant|متكبر، متعجرف
+artificial|اصطناعي
+ashamed|خجلان، يشعر بالعار
+authentic|أصيل، حقيقي
+automatic|آلي
+awkward|محرج، أخرق
+bitter|مرّ
+bold|جريء
+brief|موجز
+casual|غير رسمي، عَرَضي
+cautious|حذر
+chronic|مزمن
+civil|مدني، مهذب
+coherent|متماسك
+competent|كفء
+competitive|تنافسي
+comprehensive|شامل
+compulsory|إلزامي
+consistent|ثابت، متسق
+constant|دائم، ثابت
+constructive|بنّاء
+contemporary|معاصر
+controversial|مثير للجدل
+conventional|تقليدي، متعارف عليه
+crucial|حاسم، بالغ الأهمية
+cultural|ثقافي
+decent|لائق، محترم
+deliberate|متعمد
+dependent|معتمد على
+determined|عازم، مصمم
+devoted|مخلص، متفانٍ
+distinct|متميز، واضح
+domestic|منزلي، محلي
+dramatic|دراماتيكي، حاد
+dull|باهت، ممل
+eccentric|غريب الأطوار
+economic|اقتصادي
+economical|موفّر، اقتصادي في الإنفاق
+effective|فعّال
+elaborate|مفصّل، متقن
+eligible|مؤهل، مستحق
+enormous|هائل
+enthusiastic|متحمس
+ethical|أخلاقي
+evident|جلي، واضح
+exceptional|استثنائي
+excessive|مفرط
+explicit|صريح
+fake|مزيف
+fascinating|ساحر، مثير للاهتمام
+feasible|ممكن التنفيذ
+fierce|شرس
+financial|مالي
+fragile|هش
+frank|صريح
+frustrated|محبط
+fundamental|جوهري، أساسي
+furious|غاضب جدًا
+gifted|موهوب
+gloomy|كئيب
+gorgeous|فاتن
+gradual|تدريجي
+graceful|رشيق، أنيق
+harsh|قاسٍ
+hostile|عدائي
+hesitant|متردد
+identical|متطابق
+idle|خامل، عاطل
+ignorant|جاهل
+inadequate|غير كافٍ

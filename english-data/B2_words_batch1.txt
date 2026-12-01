@@ -1,0 +1,250 @@
+abandon|يهجر، يتخلى عن
+absorb|يمتص
+abuse|يسيء استخدام، إساءة
+accelerate|يسرّع
+accommodate|يستوعب، يُسكن
+accompany|يرافق
+accomplish|ينجز
+accumulate|يتراكم، يجمع
+acknowledge|يعترف بـ، يُقرّ
+acquire|يكتسب
+adjust|يعدّل، يتأقلم
+adopt|يتبنى
+advocate|يدعو إلى، يناصر
+allocate|يخصص
+alter|يغيّر، يعدّل
+amend|يعدّل نصًا
+analyse|يحلل
+anticipate|يتوقع
+appeal|يناشد، يستهوي
+assess|يقيّم
+assign|يكلّف، يُسند
+assist|يساعد
+assume|يفترض
+assure|يطمئن، يؤكد
+attain|يبلغ، ينال
+boost|يعزز، يرفع
+breed|يربّي، يتكاثر
+browse|يتصفح
+cease|يتوقف
+cherish|يعتز بـ
+clarify|يوضح
+classify|يصنّف
+collapse|ينهار
+commit|يرتكب، يلتزم
+compensate|يعوّض
+compile|يجمع ويصنّف
+comply|يمتثل
+compose|يؤلف، يتكوّن
+comprehend|يستوعب
+compromise|يتنازل، حل وسط
+conceal|يُخفي
+concede|يُقرّ، يتنازل
+conclude|يستنتج، يختتم
+conduct|يجري، يدير
+confess|يعترف
+confront|يواجه
+consent|يوافق، موافقة
+conserve|يحافظ على
+consist|يتكوّن
+constitute|يشكّل
+construct|يشيّد
+consult|يستشير
+consume|يستهلك
+contribute|يساهم
+convert|يحوّل
+cooperate|يتعاون
+cope|يتأقلم، يتدبّر
+criticise|ينتقد
+cultivate|يزرع، ينمّي
+decline|يرفض، ينخفض
+dedicate|يكرّس
+defeat|يهزم، هزيمة
+defend|يدافع
+define|يعرّف، يحدد
+delete|يحذف
+demonstrate|يبرهن، يتظاهر
+depart|يغادر
+derive|يستمد، يشتق
+detect|يكتشف، يرصد
+devote|يكرّس
+diminish|يتضاءل
+disclose|يكشف عن
+discourage|يثبّط
+dismiss|يصرف، يرفض
+display|يعرض
+dispose of|يتخلص من
+distinguish|يميّز
+distract|يشتت الانتباه
+distribute|يوزّع
+dominate|يهيمن
+donate|يتبرع
+draft|يصوغ مسودة، مسودة
+eliminate|يقضي على، يستبعد
+emerge|يظهر، يبرز
+emphasise|يؤكد على
+enable|يمكّن
+encounter|يصادف، لقاء
+endure|يتحمل
+enhance|يحسّن، يعزز
+enrol|يلتحق، يسجّل
+ensure|يضمن
+evaluate|يقيّم
+evolve|يتطور
+exaggerate|يبالغ
+exceed|يتجاوز
+exclude|يستبعد
+execute|ينفذ
+exhibit|يعرض، يُظهر
+expose|يكشف، يعرّض
+extract|يستخرج
+facilitate|يسهّل
+fade|يتلاشى، يبهت
+flourish|يزدهر
+forbid|يحظر
+foresee|يتوقع مسبقًا
+formulate|يصوغ
+fulfil|يحقق، يفي بـ
+generate|يولّد
+grasp|يدرك، يمسك بإحكام
+guarantee|يضمن، ضمان
+hesitate|يتردد
+highlight|يبرز، يسلط الضوء على
+illustrate|يوضح بالأمثلة
+impose|يفرض
+impress|يُبهر
+inherit|يرث
+initiate|يبادر، يبدأ
+insist|يصر
+inspire|يُلهم
+integrate|يدمج، يندمج
+interpret|يفسّر، يترجم شفهيًا
+justify|يبرر
+launch|يطلق، يدشّن
+maintain|يحافظ على، يصون
+manipulate|يتلاعب
+maximise|يزيد إلى أقصى حد
+minimise|يقلل إلى أدنى حد
+modify|يعدّل
+monitor|يراقب
+motivate|يحفّز
+negotiate|يتفاوض
+neglect|يهمل
+nominate|يرشّح
+oppose|يعارض
+outline|يوجز، مخطط
+overlook|يغفل عن، يطل على
+overwhelm|يغمر، يربك
+perceive|يدرك
+persist|يُصر، يستمر
+portray|يصوّر
+postpone|يؤجل
+precede|يسبق
+preserve|يحفظ
+presume|يفترض
+proceed|يمضي قدمًا
+prohibit|يحظر
+promote|يروّج، يرقّي
+pursue|يسعى وراء
+quote|يقتبس
+recall|يتذكر، يستدعي
+reckon|يظن، يقدّر
+recruit|يجنّد، يوظف
+refer|يشير إلى، يحيل
+regulate|ينظم
+reinforce|يعزز
+reluctant|متردد، غير راغب
+renew|يجدد
+represent|يمثّل
+resign|يستقيل
+resolve|يحل، يعزم
+restore|يستعيد، يرمم
+restrict|يقيّد
+retain|يحتفظ بـ
+reveal|يكشف
+revise|يراجع، ينقّح
+sacrifice|يضحي، تضحية
+seek|يسعى، يبحث عن
+seize|يغتنم، يستولي
+simplify|يبسّط
+specialise|يتخصص
+specify|يحدد
+stimulate|يحفّز، ينشّط
+strengthen|يقوّي
+submit|يقدّم، يخضع
+substitute|يستبدل، بديل
+sufficient|كافٍ
+summarise|يلخّص
+surrender|يستسلم
+suspect|يشتبه، مشتبه به
+sustain|يُديم، يتحمل
+tackle|يعالج مشكلة، يتصدى
+tolerate|يتحمل
+transform|يحوّل
+undergo|يخضع لـ، يمر بـ
+undertake|يتولى، يتعهد
+uphold|يدعم، يؤيد
+utilise|يستخدم
+verify|يتحقق من
+withdraw|ينسحب، يسحب
+witness|يشهد، شاهد
+yield|يُنتج، يستسلم
+back up|يدعم، يأخذ نسخة احتياطية
+bring about|يُحدث، يتسبب في
+bring up|يربّي، يثير موضوعًا
+call off|يلغي
+carry out|ينفّذ
+come across|يصادف
+come up with|يبتكر، يأتي بفكرة
+cut down on|يقلّل من
+fall out|يتخاصم
+get over|يتعافى من
+get rid of|يتخلص من
+give in|يستسلم
+go through|يمر بتجربة صعبة
+hold on|ينتظر، يتمسك
+keep up with|يواكب
+let down|يخذل
+look into|يحقق في
+look up to|يحترم ويقتدي بـ
+make up|يختلق، يتصالح
+point out|يشير إلى، يلفت النظر
+put off|يؤجل
+put up with|يتحمّل
+run into|يصادف فجأة
+set off|ينطلق
+show off|يتباهى
+stand for|يرمز إلى
+take after|يشبه أحد الوالدين
+take over|يتولى، يستولي
+take up|يبدأ هواية
+turn out|يتضح، يتبين
+work out|يحل، يتمرن
+abundance|وفرة
+accountability|مساءلة
+accuracy|دقة
+acquisition|اكتساب، استحواذ
+adolescence|مراهقة
+affection|مودة، حنان
+aftermath|عواقب، ما بعد الحدث
+agenda|جدول أعمال
+aggression|عدوان
+alliance|تحالف
+ambition|طموح
+analysis|تحليل
+anxiety|قلق
+appliance|جهاز منزلي
+approach|نهج، يقترب
+approval|موافقة
+aspect|جانب
+assessment|تقييم
+asset|أصل، ميزة
+assumption|افتراض
+authority|سلطة
+awareness|وعي
+bias|تحيّز
+boundary|حدّ، تخم
+breakthrough|إنجاز مهم، اختراق
+burden|عبء
+campaign|حملة
+capacity|سعة، قدرة

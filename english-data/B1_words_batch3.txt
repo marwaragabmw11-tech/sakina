@@ -1,0 +1,250 @@
+elderly|مسن
+electric|كهربائي
+embarrassed|محرج
+emotional|عاطفي
+empty-handed|خالي الوفاض
+entire|كامل
+equal|متساوٍ
+essential|ضروري
+exact|دقيق تمامًا
+excellent|ممتاز
+exhausted|منهك
+exciting|مثير
+extra|إضافي
+extreme|متطرف، شديد
+fair|عادل
+familiar|مألوف
+fantastic|رائع
+fashionable|عصري، على الموضة
+flexible|مرن
+foreign|أجنبي
+formal|رسمي
+fortunate|محظوظ
+frequent|متكرر
+fresh|طازج
+frightened|مذعور
+frozen|مجمّد
+generous|كريم
+gentle|لطيف، رقيق
+genuine|حقيقي، أصيل
+glad|مسرور
+global|عالمي
+grateful|ممتن
+guilty|مذنب
+helpful|مفيد، متعاون
+honest|صادق، أمين
+horrible|مروّع
+huge|ضخم
+humble|متواضع
+ideal|مثالي
+illegal|غير قانوني
+impatient|نافد الصبر
+impressive|مُبهر
+independent|مستقل
+individual|فردي
+informal|غير رسمي
+innocent|بريء
+international|دولي
+jealous|غيور
+lazy|كسول
+legal|قانوني
+likely|محتمل
+local|محلي
+lonely|وحيد يشعر بالوحدة
+loose|فضفاض
+lucky|محظوظ
+mad|مجنون، غاضب
+main|رئيسي
+major|كبير، رئيسي
+medical|طبي
+mental|عقلي، ذهني
+minor|ثانوي، بسيط
+missing|مفقود
+modern|حديث
+narrow|ضيق
+natural|طبيعي
+necessary|ضروري
+negative|سلبي
+nervous|متوتر
+normal|طبيعي، عادي
+obvious|واضح
+official|رسمي
+online|عبر الإنترنت
+ordinary|عادي
+original|أصلي
+patient|صبور، مريض
+peaceful|مسالم، هادئ
+perfect|مثالي
+personal|شخصي
+physical|جسدي
+pleasant|لطيف، ممتع
+polite|مهذب
+popular|شائع، محبوب
+positive|إيجابي
+powerful|قوي
+practical|عملي
+previous|سابق
+private|خاص
+professional|محترف، مهني
+proud|فخور
+pure|نقي
+rare|نادر
+reasonable|معقول
+recent|حديث، أخير
+regular|منتظم
+relaxed|مسترخٍ
+relevant|ذو صلة
+reliable|موثوق
+responsible|مسؤول
+rough|خشن، صعب
+rude|وقح
+sensible|عاقل، حكيم
+sensitive|حساس
+serious|جاد، خطير
+severe|شديد
+sharp|حاد
+shy|خجول
+silly|سخيف
+similar|مشابه
+simple|بسيط
+sincere|مخلص، صادق
+skilled|ماهر
+smart|ذكي، أنيق
+smooth|أملس
+social|اجتماعي
+solid|صلب
+spare|احتياطي، زائد
+special|خاص، مميز
+specific|محدد
+spicy|حار، متبّل
+stressful|مُرهق، مسبب للتوتر
+strict|صارم
+stupid|غبي
+successful|ناجح
+sudden|مفاجئ
+suitable|مناسب
+sweet|حلو
+talented|موهوب
+terrified|مرتعب
+thick|سميك
+tight|ضيق، محكم
+traditional|تقليدي
+typical|نموذجي، معتاد
+unfair|ظالم، غير عادل
+unhappy|غير سعيد
+unusual|غير عادي
+upset|مستاء، منزعج
+urgent|عاجل
+useful|مفيد
+useless|عديم الفائدة
+valuable|قيّم، ثمين
+various|متنوع
+violent|عنيف
+visible|مرئي
+wide|واسع
+wild|بري، متوحش
+willing|مستعد، راغب
+wise|حكيم
+worried|قلق
+worth|يستحق، قيمة
+accidentally|عن طريق الخطأ
+actually|في الواقع
+anyway|على أي حال
+apart|منفصل، بعيد
+especially|خصوصًا
+eventually|في النهاية
+exactly|بالضبط
+extremely|للغاية
+fairly|إلى حد ما، بإنصاف
+generally|بشكل عام
+gradually|تدريجيًا
+hardly|بالكاد
+honestly|بصراحة
+immediately|فورًا
+instead|بدلًا من ذلك
+lately|مؤخرًا
+mainly|بشكل رئيسي
+nearly|تقريبًا
+otherwise|وإلا
+particularly|خصوصًا
+properly|بشكل صحيح
+rarely|نادرًا
+recently|مؤخرًا
+seriously|بجدية
+simply|ببساطة
+slightly|قليلًا
+straight|مباشرة، مستقيم
+surely|بالتأكيد
+therefore|لذلك
+though|مع أن، ومع ذلك
+unfortunately|للأسف
+whenever|كلما
+whether|إذا ما، سواء
+although|على الرغم من أن
+unless|إلا إذا
+despite|على الرغم من
+however|ومع ذلك
+besides|إلى جانب
+except|باستثناء
+towards|نحو
+within|داخل، في غضون
+beyond|ما وراء
+against|ضد
+among|بين (أكثر من اثنين)
+throughout|طوال، في كل أنحاء
+per|لكل
+via|عن طريق
+whatever|أيًا كان
+wherever|أينما
+architect|مهندس معماري
+accountant|محاسب
+author|مؤلف
+businessman|رجل أعمال
+captain|قبطان، قائد
+cashier|أمين الصندوق
+designer|مصمم
+director|مدير، مخرج
+editor|محرر
+electrician|كهربائي
+instructor|مدرب
+lawyer|محامٍ
+mechanic|ميكانيكي
+musician|موسيقي
+officer|ضابط، موظف
+photographer|مصوّر
+plumber|سبّاك
+politician|سياسي
+president|رئيس
+receptionist|موظف استقبال
+reporter|مراسل
+sailor|بحّار
+scientist|عالِم
+soldier|جندي
+surgeon|جرّاح
+tour guide|مرشد سياحي
+tutor|مدرس خصوصي
+vet|طبيب بيطري
+apartment block|عمارة سكنية
+castle|قلعة
+cave|كهف
+cottage|كوخ ريفي
+court|محكمة، ملعب
+gallery|معرض فني
+harbour|ميناء
+palace|قصر
+prison|سجن
+resort|منتجع
+ruins|أطلال
+temple|معبد
+tower|برج
+tunnel|نفق
+valley|وادٍ
+waterfall|شلال
+cliff|جرف
+countryside|الريف
+pond|بركة
+rock|صخرة
+soil|تربة
+wood|خشب، غابة صغيرة
+branch|غصن، فرع
+root|جذر

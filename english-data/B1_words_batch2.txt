@@ -1,0 +1,250 @@
+challenge|تحدٍّ
+chance|فرصة
+character|شخصية
+choice|اختيار
+citizen|مواطن
+climate|مناخ
+coach|مدرب، حافلة سياحية
+colleague|زميل
+comfort|راحة
+comment|تعليق
+community|مجتمع
+competition|مسابقة، منافسة
+condition|حالة، شرط
+confidence|ثقة
+connection|اتصال، صلة
+contact|تواصل، جهة اتصال
+content|محتوى
+contract|عقد
+cost of living|تكلفة المعيشة
+course|دورة دراسية
+crime|جريمة
+crowd|حشد
+culture|ثقافة
+custom|عادة، تقليد
+data|بيانات
+deadline|موعد نهائي
+decision|قرار
+delay|تأخير
+department|قسم
+departure|مغادرة
+detail|تفصيل
+device|جهاز
+diet|نظام غذائي
+difference|فرق، اختلاف
+difficulty|صعوبة
+direction|اتجاه
+disadvantage|عيب
+discount|خصم
+discussion|نقاش
+disease|مرض
+distance|مسافة
+duty|واجب
+economy|اقتصاد
+education|تعليم
+effect|أثر
+effort|جهد
+election|انتخابات
+electricity|كهرباء
+emergency|طوارئ
+emotion|عاطفة، شعور
+employee|موظف
+employer|صاحب العمل
+energy|طاقة
+entrance|مدخل
+environment|بيئة
+equipment|معدات
+event|حدث، فعالية
+evidence|دليل
+exercise|تمرين
+exhibition|معرض
+experiment|تجربة علمية
+expert|خبير
+explanation|شرح، تفسير
+failure|فشل
+fashion|موضة
+fear|خوف
+feeling|شعور
+fee|رسوم
+fight|قتال، شجار
+figure|رقم، شكل
+fitness|لياقة
+flavour|نكهة
+freedom|حرية
+fuel|وقود
+fun|متعة
+furniture|أثاث
+future|مستقبل
+generation|جيل
+goods|بضائع
+government|حكومة
+growth|نمو
+guide|مرشد، دليل
+habit|عادة
+height|ارتفاع، طول
+heat|حرارة
+honesty|صدق، أمانة
+host|مضيف
+household|أهل البيت
+image|صورة
+income|دخل
+industry|صناعة
+influence|تأثير
+injury|إصابة
+instruction|تعليمات
+insurance|تأمين
+interest|اهتمام، فائدة مالية
+interview|مقابلة
+invitation|دعوة
+issue|قضية، مسألة
+journalist|صحفي
+knowledge|معرفة
+law|قانون
+leader|قائد
+level|مستوى
+licence|رخصة
+lifestyle|نمط حياة
+link|رابط
+loan|قرض
+location|موقع
+luck|حظ
+material|مادة، خامة
+memory|ذاكرة، ذكرى
+method|طريقة، أسلوب
+mind|عقل
+mood|مزاج
+nature|طبيعة
+nation|أمة
+opinion|رأي
+opportunity|فرصة
+pain|ألم
+password|كلمة المرور
+patience|صبر
+payment|دفع، دفعة
+peace|سلام
+performance|أداء
+period|فترة
+permission|إذن
+personality|شخصية
+planet|كوكب
+pleasure|متعة، سرور
+pollution|تلوث
+population|سكان
+position|موقع، منصب
+poverty|فقر
+power|قوة، سلطة
+practice|ممارسة، تمرين
+pressure|ضغط
+pride|فخر
+process|عملية
+product|منتج
+profit|ربح
+progress|تقدم
+project|مشروع
+proof|برهان
+public|عامة الناس
+purpose|غرض
+quality|جودة
+quantity|كمية
+rate|معدل
+receipt|إيصال
+relationship|علاقة
+religion|دين
+research|بحث
+resource|مورد
+result|نتيجة
+reward|مكافأة
+rule|قاعدة
+safety|سلامة
+scene|مشهد
+schedule|جدول زمني
+secret|سر
+security|أمن
+sense|حاسة، معنى
+service|خدمة
+silence|صمت
+situation|موقف، وضع
+skill|مهارة
+society|مجتمع
+solution|حل
+source|مصدر
+speech|خطاب، كلام
+speed|سرعة
+spirit|روح
+staff|طاقم الموظفين
+standard|مستوى، معيار
+statement|بيان، تصريح
+step|خطوة
+stress|توتر، ضغط
+structure|بنية، هيكل
+success|نجاح
+suggestion|اقتراح
+surface|سطح
+system|نظام
+talent|موهبة
+target|هدف
+task|مهمة
+technology|تكنولوجيا
+theme|موضوع، فكرة رئيسية
+theory|نظرية
+tool|أداة
+topic|موضوع
+tradition|تقليد
+truth|حقيقة
+value|قيمة
+view|منظر، رأي
+volunteer|متطوع
+wealth|ثروة
+weight|وزن
+youth|شباب
+able|قادر
+absent|غائب
+accurate|دقيق
+active|نشيط
+actual|فعلي
+additional|إضافي
+amazing|مذهل
+ancient|قديم جدًا، عتيق
+annoyed|منزعج
+annoying|مزعج
+anxious|قلق
+attractive|جذاب
+available|متاح
+aware|مدرك، واعٍ
+awful|فظيع
+basic|أساسي
+brave|شجاع
+brilliant|بارع، رائع
+broad|عريض
+calm|هادئ
+capable|قادر، كفء
+careful|حذر
+careless|مهمل
+certain|متأكد، معيّن
+challenging|مليء بالتحدي
+cheerful|مبتهج
+clever|ذكي
+comfortable|مريح
+common|شائع
+complicated|معقد
+confident|واثق
+confused|مرتبك، حائر
+confusing|محيّر
+convenient|مناسب، ملائم
+creative|مبدع
+crowded|مزدحم
+cruel|قاسٍ
+curious|فضولي
+current|حالي
+daily|يومي
+deep|عميق
+delicious|لذيذ
+depressed|مكتئب
+desperate|يائس
+direct|مباشر
+disappointed|محبط، خائب الأمل
+disgusting|مقرف
+due|مستحق، متوقع
+eager|متلهف
+educational|تعليمي
+efficient|فعّال، كفء

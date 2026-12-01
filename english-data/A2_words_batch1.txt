@@ -1,0 +1,250 @@
+mother|أم
+father|أب
+parent|والد، أحد الوالدين
+brother|أخ
+sister|أخت
+son|ابن
+daughter|ابنة
+baby|طفل رضيع
+child|طفل
+grandmother|جدة
+grandfather|جد
+uncle|عم، خال
+aunt|عمة، خالة
+cousin|ابن العم أو الخال
+husband|زوج
+wife|زوجة
+family|عائلة، أسرة
+friend|صديق
+neighbour|جار
+guest|ضيف
+boy|ولد، صبي
+girl|بنت، فتاة
+man|رجل
+woman|امرأة
+person|شخص
+people|ناس، أشخاص
+teenager|مراهق
+adult|شخص بالغ
+name|اسم
+age|عمر، سن
+birthday|عيد ميلاد
+wedding|حفل زفاف
+head|رأس
+face|وجه
+eye|عين
+ear|أذن
+nose|أنف
+mouth|فم
+tooth|سن
+hair|شعر
+neck|رقبة
+shoulder|كتف
+arm|ذراع
+hand|يد
+finger|إصبع
+leg|ساق، رجل
+foot|قدم
+knee|ركبة
+back|ظهر
+stomach|معدة، بطن
+heart|قلب
+skin|جلد، بشرة
+blood|دم
+body|جسم
+house|بيت، منزل
+home|بيت، موطن
+flat|شقة
+room|غرفة
+kitchen|مطبخ
+bedroom|غرفة نوم
+bathroom|حمام
+garden|حديقة
+door|باب
+window|نافذة
+wall|حائط، جدار
+floor|أرضية، طابق
+roof|سقف، سطح
+stairs|درج، سلالم
+table|طاولة
+chair|كرسي
+bed|سرير
+sofa|أريكة
+cupboard|خزانة
+shelf|رف
+lamp|مصباح
+mirror|مرآة
+clock|ساعة حائط
+carpet|سجادة
+curtain|ستارة
+key|مفتاح
+towel|منشفة
+soap|صابون
+fridge|ثلاجة
+cooker|موقد، بوتاجاز
+cup|فنجان، كوب
+glass|كوب زجاجي، زجاج
+plate|طبق
+bowl|وعاء، سلطانية
+knife|سكين
+fork|شوكة
+spoon|ملعقة
+bottle|زجاجة
+box|صندوق، علبة
+bag|حقيبة، كيس
+food|طعام
+breakfast|فطور
+lunch|غداء
+dinner|عشاء
+meal|وجبة
+bread|خبز
+butter|زبدة
+cheese|جبن
+egg|بيضة
+milk|حليب
+water|ماء
+juice|عصير
+tea|شاي
+coffee|قهوة
+sugar|سكر
+salt|ملح
+rice|أرز
+meat|لحم
+chicken|دجاج
+fish|سمك
+soup|حساء، شوربة
+salad|سلطة
+sandwich|شطيرة، ساندويتش
+cake|كعكة
+biscuit|بسكويت
+chocolate|شوكولاتة
+fruit|فاكهة
+apple|تفاحة
+banana|موزة
+orange|برتقالة
+grape|حبة عنب
+lemon|ليمونة
+strawberry|فراولة
+vegetable|خضار
+potato|بطاطس
+tomato|طماطم
+onion|بصل
+carrot|جزر
+bean|فاصوليا، حبة بقول
+oil|زيت
+honey|عسل
+dessert|حلوى بعد الطعام
+snack|وجبة خفيفة
+menu|قائمة الطعام
+restaurant|مطعم
+café|مقهى
+waiter|نادل
+bill|فاتورة، حساب
+shop|متجر، محل
+market|سوق
+supermarket|سوبر ماركت
+bakery|مخبز
+price|سعر
+money|مال، نقود
+coin|عملة معدنية
+cash|نقود سائلة
+customer|زبون
+clothes|ملابس
+shirt|قميص
+T-shirt|تي شيرت
+dress|فستان
+skirt|تنورة
+trousers|بنطلون
+jeans|بنطلون جينز
+jacket|سترة، جاكيت
+coat|معطف
+sweater|كنزة صوفية
+shoe|حذاء
+sock|جورب
+boot|حذاء طويل، جزمة
+hat|قبعة
+scarf|وشاح
+glove|قفاز
+belt|حزام
+pocket|جيب
+button|زر
+umbrella|مظلة
+watch|ساعة يد
+ring|خاتم
+colour|لون
+red|أحمر
+blue|أزرق
+green|أخضر
+yellow|أصفر
+black|أسود
+white|أبيض
+brown|بني
+grey|رمادي
+pink|وردي
+purple|بنفسجي
+one|واحد
+two|اثنان
+three|ثلاثة
+four|أربعة
+five|خمسة
+six|ستة
+seven|سبعة
+eight|ثمانية
+nine|تسعة
+ten|عشرة
+hundred|مئة
+thousand|ألف
+first|أول
+second|ثانٍ، ثانية زمنية
+third|ثالث
+half|نصف
+number|رقم، عدد
+time|وقت، مرة
+minute|دقيقة
+hour|ساعة زمنية
+day|يوم
+week|أسبوع
+month|شهر
+year|سنة
+morning|صباح
+afternoon|بعد الظهر
+evening|مساء
+night|ليل، ليلة
+today|اليوم
+tomorrow|غدًا
+yesterday|أمس
+weekend|عطلة نهاية الأسبوع
+Monday|الاثنين
+Tuesday|الثلاثاء
+Wednesday|الأربعاء
+Thursday|الخميس
+Friday|الجمعة
+Saturday|السبت
+Sunday|الأحد
+January|يناير
+February|فبراير
+March|مارس
+April|أبريل
+May|مايو
+June|يونيو
+July|يوليو
+August|أغسطس
+September|سبتمبر
+October|أكتوبر
+November|نوفمبر
+December|ديسمبر
+spring|الربيع
+summer|الصيف
+autumn|الخريف
+winter|الشتاء
+weather|طقس
+sun|شمس
+rain|مطر
+snow|ثلج
+wind|رياح
+cloud|سحابة
+sky|سماء
+hot|حار، ساخن
+cold|بارد
+warm|دافئ
+cool|منعش، لطيف البرودة

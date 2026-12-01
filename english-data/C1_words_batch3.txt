@@ -1,0 +1,250 @@
+codify|يقنّن، يصنّف
+cogitate|يتأمل بعمق
+commodity|سلعة
+compartmentalise|يجزّئ إلى أقسام
+complementary|مكمّل
+conceptualise|يصوغ مفهومًا
+configuration|تهيئة، ترتيب
+consortium|اتحاد شركات
+contextualise|يضع في سياقه
+correlation|ارتباط إحصائي
+criterion|معيار
+critique|نقد تحليلي
+curriculum|منهج دراسي
+deductive|استنتاجي
+demographic|ديموغرافي، سكاني
+denote|يدل على
+dichotomy|ثنائية، انقسام
+didactic|تعليمي، وعظي
+discourse|خطاب، حديث
+dissertation|أطروحة
+empirical|تجريبي
+epistemology|نظرية المعرفة
+equilibrium|توازن
+evoke|يستحضر، يثير
+exacting|متطلب، صارم
+exponential|أُسّي، متسارع
+facet|وجه، جانب
+fluctuation|تذبذب
+fundamentally|جوهريًا
+generic|عام، غير مخصص
+heuristic|استكشافي، قاعدة تقريبية
+hypothetical|افتراضي
+ideological|أيديولوجي
+inception|بداية، نشأة
+incremental|تدريجي، تراكمي
+inductive|استقرائي
+inextricably|على نحو لا ينفصم
+interdisciplinary|متعدد التخصصات
+intrinsically|جوهريًا، في ذاته
+juncture|منعطف، مرحلة حرجة
+legitimacy|شرعية
+methodology|منهجية
+milieu|وسط، بيئة
+modality|طريقة، نمط
+mutually|بشكل متبادل
+notwithstanding|على الرغم من
+objectivity|موضوعية
+optimal|أمثل
+orthodox|تقليدي، أرثوذكسي
+paradigm|نموذج، إطار فكري
+parameter|معيار، مُعامل
+plausibility|معقولية
+postulate|يفترض، مسلّمة
+pragmatism|البراغماتية، النزعة العملية
+predominantly|في الغالب
+proposition|اقتراح، قضية منطقية
+qualitative|نوعي
+quantitative|كمّي
+rationale|مبرر منطقي
+reciprocity|المعاملة بالمثل
+reductive|اختزالي
+replicate|يكرر، يستنسخ
+rigour|صرامة، دقة
+schema|مخطط ذهني
+segregate|يعزل، يفصل
+semantic|دلالي
+socioeconomic|اجتماعي اقتصادي
+stratify|يقسّم إلى طبقات
+subjective|ذاتي
+subordinate|تابع، مرؤوس
+supplementary|إضافي، تكميلي
+symbiotic|تكافلي
+systematic|منهجي
+taxonomy|تصنيف
+tenet|مبدأ، عقيدة
+theoretical|نظري
+trajectory|مسار
+validity|صلاحية، صحة
+variable|متغير
+whereby|بموجبه، الذي به
+abject|بائس، مزرٍ
+accede|يوافق، يعتلي
+admonition|تحذير، موعظة
+adroit|ماهر
+adulation|تملق مفرط
+affable|بشوش، لطيف
+alacrity|حماسة، مسارعة
+amiss|خطأ، غير مناسب
+anachronism|مفارقة تاريخية
+animosity|عداوة
+antipathy|نفور
+apprise|يُعلم، يطلع
+approbation|استحسان
+ardent|متحمس، متقد
+ascribe|ينسب
+aspersion|افتراء، تشويه سمعة
+assuage|يهدّئ، يخفف
+avarice|جشع
+beguile|يسحر، يخدع
+bellicose|عدواني، ميّال للحرب
+beseech|يتوسل
+blithe|مبتهج، غير مكترث
+boisterous|صاخب، مرح
+brazen|وقح، صفيق
+burgeon|ينمو بسرعة
+cacophony|نشاز، ضجيج
+camaraderie|زمالة، رفقة
+castigate|يوبّخ بشدة
+chagrin|غيظ، خيبة
+charlatan|دجّال
+chicanery|خداع، تحايل
+circumspect|حذر، متبصّر
+clemency|رأفة، عفو
+cliché|عبارة مبتذلة
+commiserate|يواسي
+complacency|رضا عن الذات مفرط
+conciliatory|تصالحي
+condescending|متعالٍ
+confound|يحيّر، يربك
+consternation|ذعر، فزع
+contrite|نادم، تائب
+conviviality|بشاشة، أنس
+copious|غزير
+countenance|يقرّ، ملامح الوجه
+covert|خفي، سرّي
+craven|جبان
+credulous|سريع التصديق
+cryptic|غامض، ملغز
+cursory|سريع، سطحي
+dauntless|لا يهاب
+debacle|فشل ذريع
+decorum|لياقة، آداب
+defunct|بائد، متوقف
+deleterious|ضار
+demure|محتشم، رزين
+denigrate|يحط من قدر
+despondent|يائس، مكتئب
+destitute|معدم
+diatribe|هجوم كلامي لاذع
+diffident|خجول، قليل الثقة
+dilapidated|متداعٍ
+dilatory|مماطل
+disconcerting|مقلق، مربك
+disdain|ازدراء
+disgruntled|ساخط
+disingenuous|غير صادق، مخادع
+disparage|يستخف بـ
+dispel|يبدد
+dissuade|يثني عن
+docile|طيّع
+dour|عابس، صارم
+eccentricity|غرابة أطوار
+effervescent|فوّار، مفعم بالحيوية
+effusive|مسرف في إظهار العاطفة
+elated|مبتهج جدًا
+emphatic|قاطع، مؤكَّد
+enervate|يُضعف، يُنهك
+engender|يولّد، يسبب
+enmesh|يورّط
+enthral|يأسر، يسحر
+entice|يغري
+entrenched|راسخ
+epiphany|لحظة إدراك مفاجئ
+equivocal|ملتبس، مراوغ
+estrange|يُبعد، يُنفّر
+euphemism|تلطيف لفظي
+exasperation|سخط، غيظ
+exhilarating|مبهج، منعش
+exorbitant|باهظ
+expedient|ملائم، وسيلة مؤقتة
+extol|يمدح، يمجّد
+facetious|هازل في غير موضعه
+fallible|قابل للخطأ
+fathom|يسبر غور، يفهم
+feign|يتظاهر
+felicitous|موفّق، في محله
+fervour|حماسة، اتقاد
+flamboyant|مبهرج، استعراضي
+flaunt|يتباهى بـ
+fledgling|ناشئ، حديث العهد
+flippant|مستخف، غير جاد
+forthright|صريح، مباشر
+fortuitous|عرضي، بالمصادفة
+frivolous|تافه، طائش
+furtive|خلسة، متكتم
+gauche|أخرق اجتماعيًا
+genial|ودود، بشوش
+gratuitous|بلا مبرر
+gravitate|ينجذب نحو
+guile|مكر، دهاء
+hapless|سيئ الحظ
+harangue|خطبة طويلة غاضبة
+haughty|متغطرس
+hiatus|انقطاع، فجوة
+histrionic|مسرحي، مبالغ فيه
+hubris|غرور مفرط
+idyllic|مثالي هادئ
+illustrious|لامع، شهير
+imbue|يُشبع، يغرس
+immaculate|نظيف تمامًا، بلا عيب
+impasse|طريق مسدود
+impassive|جامد الملامح
+impertinent|وقح، غير لائق
+imperturbable|رابط الجأش
+impervious|منيع، لا يتأثر
+impetuous|متهور، مندفع
+implacable|عنيد، لا يُسترضى
+importune|يُلحّ
+impugn|يطعن في
+inane|سخيف، فارغ
+incandescent|متوهج، شديد الغضب
+incredulous|غير مصدّق
+indefatigable|لا يكلّ
+indignation|سخط
+indulgent|متساهل، مدلِّل
+ineffable|لا يوصف
+inexplicable|لا يمكن تفسيره
+infamy|خزي، سوء سمعة
+ingratiate|يتزلف
+inimical|معادٍ، ضار
+iniquity|ظلم، إثم
+innocuously|دون أذى
+insipid|تافه، بلا طعم
+insouciant|لا مبالٍ
+intransigent|متصلب، لا يتنازل
+intrepid|مقدام
+inveterate|متأصل، مزمن
+irascible|سريع الغضب
+itinerant|متجول
+jubilant|مبتهج، جذلان
+judiciously|بحكمة
+lacklustre|باهت، فاتر
+languid|متراخٍ، خامل
+largesse|سخاء
+lethargy|خمول، فتور
+levity|خفة، استخفاف
+listless|فاتر الهمة
+loquacious|ثرثار
+lugubrious|كئيب، حزين
+magnate|قطب، ثري نافذ
+maladroit|أخرق
+malaise|توعك، ضيق عام
+mendacious|كاذب
+mercurial|متقلب
+meritocracy|نظام الجدارة
+mollify|يهدّئ، يلطّف
+morose|متجهم، كئيب
+munificent|سخي جدًا
+nefarious|شرير، آثم
+nonplussed|مرتبك، حائر
